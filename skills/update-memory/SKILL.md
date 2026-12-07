@@ -10,7 +10,7 @@ You are updating the user's job-search memory. Two files in the user's folder ho
 
 ## Where your files live
 
-All your data lives in your job-search folder, `${CLAUDE_PROJECT_DIR}`. If that variable is empty, use the current working folder and tell the user which folder you chose. If that folder is the plugin folder or a copy of it, write nothing and ask the user to open their Job Search folder (see "Which folder a skill uses" in `workspace-layout.md`). The binding contract is `${CLAUDE_PLUGIN_ROOT}/references/workspace-layout.md`. Read it if a path below is unclear.
+All your data lives in your job-search folder, `${CLAUDE_PROJECT_DIR}`. If that variable is empty or was not replaced by a real path, use the current working folder and tell the user which folder you chose. If that folder is the plugin folder or a copy of it, write nothing and ask the user to open their Job Search folder (see "Which folder a skill uses" in `workspace-layout.md`). The binding contract is `${CLAUDE_PLUGIN_ROOT}/references/workspace-layout.md`. Read it if a path below is unclear.
 
 - Never read or write the user's data under `${CLAUDE_PLUGIN_ROOT}`. That folder is replaced on every plugin update. Only method files (skills, references, docs) are read from there.
 - If `me/profile.md` does not exist, say so and offer to run `onboard-me` first.
