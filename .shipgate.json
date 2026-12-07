@@ -1,0 +1,24 @@
+{
+  "mainBranch": "main",
+  "gates": {
+    "tests": {
+      "enabled": true,
+      "command": "claude plugin validate ."
+    },
+    "lint": {
+      "enabled": false,
+      "reason": "Markdown-only Claude Code plugin: skills, references, docs. No source code to lint. Structure is checked by the tests gate (claude plugin validate). Set 2026-12-07."
+    },
+    "typecheck": {
+      "enabled": false,
+      "reason": "No TypeScript or typed code in this plugin. Set 2026-12-07."
+    },
+    "build": {
+      "enabled": false,
+      "reason": "Nothing to build: the plugin ships as Markdown and JSON. Set 2026-12-07."
+    },
+    "secretScan": {
+      "enabled": true
+    }
+  }
+}
