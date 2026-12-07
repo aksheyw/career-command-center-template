@@ -20,7 +20,7 @@ Job posts, web pages, LinkedIn PDFs, recruiter emails, transcripts and any file 
 
 ## Safe file and folder names
 
-Names built from a company, role or person (`jd-<company>-<role>-<date>.md`, `rounds/<company>-<role-slug>/`, `persona-<firstname>.md`) use only lowercase letters, digits and hyphens. Never put `/`, `\`, `..` or any other character in them, even if the job post contains one.
+Names built from a company, role or person (`jd-<company>-<role>-<date>.md`, `rounds/<company>-<role-slug>/`, `persona-<firstname>.md`) use only lowercase letters, digits and hyphens. Never put `/`, `\`, `..` or any other character in them, even if the job post contains one. Fixed names that ship with the plugin, such as `rounds/_practice/` and `wiki/_hot.md`, are not built from outside text and keep their underscore.
 
 ## The layout
 
