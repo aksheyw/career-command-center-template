@@ -1,98 +1,58 @@
-# GitHub Repo Pattern — Resume, Email, Cover Letter
+# Public work in your resume and emails (GitHub, portfolio, publications)
 
-When and how to surface your public GitHub work in application materials. Most relevant for AI / engineering-flavored PM roles, where a public repo is concrete proof of "I ship."
+**This is optional, and off by default.** Most users can skip it. Use it only if you have public work that proves what the target role needs: code on GitHub, a portfolio site, published papers or articles, recorded talks.
 
----
+It matters most for roles where hiring managers want to see work, not just read about it: some product, data, marketing, design and consulting roles. For most sales, finance, operations and HR roles, a strong resume bullet does more.
 
-## Where the GitHub link goes
-
-### Resume — always (if you have any public repos worth surfacing)
-
-- Contact line, alongside email + LinkedIn + phone + portfolio
-- Format: `github.com/{{handle}}` (no `https://`, ATS-readable, saves space)
-- Side projects / AI Product Building section bullets — call out specific repos by name with concrete proof points
-
-### Cover letter — conditional
-
-- Mention in para 3 (the role-specific fit paragraph) when the role values AI / builder skills
-- Lead with the **most role-relevant repo by name**, not a generic "see my GitHub"
-- Tie GitHub work to other building proof (certifications, side projects) so the repos read as evidence of consistent practice
-
-### Email body — conditional + section-headed for AI roles
-
-- For AI / builder-flavored referrals, use a dedicated **GitHub:** subsection with 2-3 bullets naming specific repos
-- Bold the section heading in Gmail (Cmd+B)
-- Pair with a **Certifications:** subsection grouping certs by university / provider
+Your links and project names come from `${CLAUDE_PROJECT_DIR}/me/profile.md`. Never type them into this file.
 
 ---
 
-## The introduction pattern
+## Where the link goes
+
+### Resume
+- Contact line, next to email, phone and LinkedIn. Write it short (`github.com/{{handle}}`, no `https://`).
+- In the optional "Projects or other work" section, name one to three specific items, each with a concrete fact.
+
+### Cover letter (only when it helps)
+- In the paragraph about fit for the role, name the single most relevant item. Not "see my GitHub".
+
+### Referral email (only when it helps)
+- A short bold heading (for example "Public projects:") and two or three lines, each naming one item and one fact about it.
+
+---
+
+## The pattern
 
 ```
-Open-source AI products (GitHub: github.com/{{handle}}) built on my own time, including:
-- {{repo1}}: {{one-line description with concrete signal — scope, scale, technical detail}}
-- {{repo2}}: {{one-line description}}
-- {{repo3}}: {{one-line description}}
-
-Closed-source projects include {{list with sources / tools — e.g., "a personal AI
-assistant using {{framework}}, {{another project}}, and {{another}}"}}. Open to
-demo during our conversation.
+{{Kind of work}} I've built in my own time ({{link}}), including:
+- {{item 1}}: {{one line with a concrete fact: what it does, who uses it, how big}}
+- {{item 2}}: {{one line}}
 ```
 
-Why this works:
-
-- **Opens with action ("I ship AI products"), not "I have a GitHub"** — shipping is the differentiator
-- **Names 2-3 specific repos with one-line proof points** — each repo earns its mention with a concrete fact
-- **Closed-source projects with offer to demo** — flags work that isn't on GitHub but happened, hedges the depth without overcommitting
+Why it works: it names specific items, each one backed by a fact a reader can check.
 
 ---
 
-## Picking which repos to feature for a given role
+## Picking what to show
 
-| Role flavor | Lead repo | Second repo |
-|---|---|---|
-| AI / agentic PM | {{your strongest AI repo}} | {{methodology / framework repo}} |
-| Generic senior PM (non-AI) | {{case-study / portfolio repo}} | {{personal site if it's a meaningful build}} |
-| Fintech / consumer apps | {{your shipped fintech-flavored repo}} | {{portfolio}} |
-| Content / video / brand | {{your content-flavored repo}} | {{portfolio}} |
-
-The repo names above are placeholders that stay as illustration — swap in your own when *generating* a resume or
-email (pull them from your profile / data files), not by editing this committed methodology file. Re-rank as you
-ship new repos.
+Pick the one or two items closest to the role. Re-pick for every application. More is not better.
 
 ---
 
-## Defensibility rules for repo claims
+## Rules for claims about public work
 
-- **Numbers in repo descriptions must match the GitHub README verbatim.** If your repo says "14 production bugs during initial use," use that phrase — not "14 bugs across my side projects" (drift).
-- **Counts must match the actual code.** If a toolkit has 7 agents, don't say "8" or "several." Recruiters will check.
-- **Don't claim "open source" unless the repo is actually public.** Verify via `gh repo view` or browsing github.com/{{handle}} before each application.
-- **Re-verify visibility before each send.** Repos that were public when written may have been turned private since.
-- **Repo name capitalization matters** — match the actual GitHub repo name exactly. If a recruiter searches GitHub, only the exact form will match.
-
----
-
-## What to avoid
-
-- ❌ "GitHub portfolio" (vague — name what's there)
-- ❌ "Active GitHub presence" (AI-cliche)
-- ❌ Listing 5+ repos — pick 1-2 most relevant per role, mention "more at github.com/{{handle}}" if needed
-- ❌ Coupling repos with vague claims like "showcasing my engineering skills" — name the specific capability
-- ❌ Mentioning private repos by name (only public is forwardable to a recruiter)
+- **Numbers must match the project's own page word for word.** If the page says "used by 40 teams", do not write "used by 50".
+- **Counts must match reality.** If a tool has 7 parts, do not say 8 or "several".
+- **Only call something "public" or "open source" if it is public today.** Check the link before every send.
+- **Use the exact project name** as it appears on the page, including capitals.
+- **If you cite someone else's project** (for example its number of stars), check the number on the day you send, and round down.
 
 ---
 
-## Star-count claims
+## Avoid
 
-If you cite star counts on third-party projects (e.g., "{{ProjectName}} 360K stars"):
-
-- Verify the actual star count via WebFetch on the repo URL **before sending**
-- Use a slightly conservative round-down ("360K" when actual is 369K)
-- A recruiter will GitHub-search any star count claim within 10 seconds of reading
-
----
-
-## Related references
-
-- `referral_email_pattern.md` — full forwardable email pattern with GitHub section
-- `star-stories.md` — the underlying career stories that GitHub work supplements
+- "Active GitHub presence" or "strong portfolio" with nothing named.
+- Listing five or more items.
+- Vague claims like "showcasing my skills". Name the skill and the proof.
+- Naming private work as if a recruiter could look at it.

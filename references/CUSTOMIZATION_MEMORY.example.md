@@ -1,260 +1,128 @@
-# CUSTOMIZATION MEMORY — EXAMPLE skeleton (committed)
+# Learnings: what worked and what did not
 
-**Purpose:** Remember what works for which types of roles. Every application teaches you something — your real copy is where the learning compounds.
-
-> **This is the committed EXAMPLE skeleton — placeholders only, safe to commit.** Your real file lives at
-> `references/CUSTOMIZATION_MEMORY.md`, which is **git-ignored** so your real data never reaches a public repo.
+> **Where this file lives.** This is the starting shape of your learnings file. Your real copy is `wiki/learnings.md` in your own job-search folder. The `update-memory` and `track-application` skills copy this shape there the first time they need it. After that they only add to your copy. The copy inside the plugin is never written to, and is replaced on every plugin update. See `references/workspace-layout.md`.
 >
-> **To use it:** copy this file to `references/CUSTOMIZATION_MEMORY.md` and fill in the copy —
-> `cp references/CUSTOMIZATION_MEMORY.example.md references/CUSTOMIZATION_MEMORY.md`. Fill the `.md`, never this `.example.md`.
+> In v2 this file was called `CUSTOMIZATION_MEMORY.md`. If you have a filled v2 copy, `onboard-me` copies it to `wiki/learnings.md`. It never moves or deletes the old file.
 
-**Update (the copy):** After each application outcome (screen / reject / interview / offer). Use the `update-memory` skill to add entries.
+**Purpose.** Remember what works for which kind of role. Every application teaches you something. This is where the lessons add up.
 
-> ⚠️ **PRIVACY.** Once filled, `CUSTOMIZATION_MEMORY.md` accumulates real company names, recruiter
-> interactions, and what worked for whom. The git-ignore keeps it local even in a public repo. If you want to
-> version your filled files, keep the whole clone in a **private standalone repo** — not a fork; GitHub forks of a public repo stay public (see the README "Privacy" section). Keep this `.example.md` placeholder-only.
+**Privacy.** Your copy builds up real company names, recruiter replies and what worked for whom. Keep it in your own folder. Never put it in a public repo.
 
----
+**Honesty.** Write only what happened. If you do not know why something worked, write "reason unknown". One application is a data point, not a rule. Pay figures never go here; they live in `_private/`.
 
-## PERMANENT SESSION LEARNINGS
-
-Cross-cutting rules you've discovered that apply to ALL future applications. Update this section when a learning generalizes beyond one company.
-
-### Example structure (delete and replace with your own as you accumulate):
-
-- **{{Topic — e.g., "Cover letter structure"}}:** {{What you learned, in 2-3 sentences. Why it works. When to apply.}}
-- **{{Topic — e.g., "Resume order for AI companies"}}:** {{Specific finding. Source: which application taught you this.}}
-
-Add entries here only after a pattern is confirmed across 2+ applications. One application = data point, not pattern.
+Delete the `{{...}}` examples as you add real entries.
 
 ---
 
-## STRATEGIC FOCUS PILLARS — by role type
+## Permanent learnings
 
-Pre-built positioning pillars per company type. Pick the matching set when starting a new application.
+Rules that apply to every future application. Add one here only after it has held across two or more applications. Say which applications taught it.
 
-### {{Role type 1 — e.g., AI/Agentic Roles}}
-
-1. **{{Pillar name}}:** {{One-line approach/theme statement, no metrics here — metrics go in Experience bullets}}
-2. **{{Pillar name}}:** {{Theme}}
-3. **{{Pillar name}}:** {{Theme}}
-4. **{{Pillar name}}:** {{Theme}}
-
-### {{Role type 2 — e.g., Consumer Scale}}
-
-(same structure — 4 pillars, theme-only, no overlap with Summary)
+- **{{Topic, e.g. "Cover letter length"}}:** {{What you learned, in two or three sentences. When to use it. Which applications showed it.}}
 
 ---
 
-## OUTREACH MESSAGING RULES
+## Successful Patterns
 
-Discovered patterns about what tone and structure works for each outreach channel.
+What is working, grouped by your role types from `me/targets.md` (plus `Other`).
 
-### Warm referral messages (LinkedIn)
+### {{Role type, e.g. "Enterprise sales" or "Controllership"}}
 
-- {{Rule learned from a real conversation}}
-- {{Rule learned from a real conversation}}
+**What worked:**
+- {{What you emphasised, and the application that showed it}}
 
-### Cold TA-head messages (LinkedIn / Email)
-
-- {{Rule}}
-- {{Rule}}
-
-### Email follow-ups (after LinkedIn response)
-
-- {{Rule}}
-
-### Always before finalizing
-
-- Run the humanizer skill
-- {{Other pre-send checks you've learned}}
-
----
-
-## APPLICATION LOG
-
-Every application logged in chronological order. The `track-application` skill updates this table.
-
-| Date | Company | Role | Channel | Status | Outcome notes |
-|------|---------|------|---------|--------|---------------|
-| {{Date}} | {{Company}} | {{Role}} | {{Cold / Warm / Recruiter}} | {{Applied / Screening / Interview / Offer / Rejected}} | {{What happened, who responded}} |
-
-Keep entries to one row each — detailed learnings go in "Successful Patterns" below.
-
----
-
-## SUCCESSFUL PATTERNS
-
-What's working, organized by company type.
-
-### {{Company Type — e.g., AI-First Companies}}
-
-**Successful customizations:**
-- {{What worked, with the application that proved it}}
-
-**What to emphasize:**
-- {{Pattern}}
+**What to lead with:**
 - {{Pattern}}
 
-**Keywords that work:**
-- {{Keywords mirrored from JDs that got screens}}
-
-**Screen rate:** {{X% — applications to screens}}
-
----
-
-### {{Company Type — e.g., Consumer Scale}}
-
-(same structure)
-
----
-
-### {{Company Type — e.g., Enterprise / B2B}}
-
-(same structure)
-
----
-
-### {{Company Type — e.g., Fintech}}
-
-(same structure)
-
----
-
-### {{Company Type — e.g., Conversational AI / Voice AI}}
-
-(same structure)
-
----
-
-## BY ROLE FOCUS
-
-What changes per role type even within the same company type.
-
-### {{Focus — e.g., AI Product Management}}
-
-**What works:**
-- {{Pattern}}
-
-**Resume order:**
-1. {{Section}}
-2. {{Section}}
-3. {{Section}}
-
----
-
-### {{Focus — e.g., Platform / Infrastructure}}
-
-(same structure)
-
----
-
-### {{Focus — e.g., Emerging Markets}}
-
-(same structure)
-
----
-
-### {{Focus — e.g., Director / Leadership Roles}}
-
-(same structure)
-
----
-
-## UNSUCCESSFUL PATTERNS
-
-What didn't work — preserved so you don't repeat mistakes.
-
-### What didn't work:
-
-- {{Pattern + the application where it failed + why}}
-
-### Over-emphasized:
-
-- {{What you tried that recruiters didn't care about}}
-
-### Under-emphasized:
-
-- {{What you should have led with but didn't}}
-
-### Missing:
-
-- {{Gaps you've discovered in your own profile through rejections}}
-
----
-
-## KEYWORD LIBRARY
-
-High-performance keywords organized by category. Add to these as you see them mirrored back in recruiter responses.
-
-### Scale
+**Words from job descriptions that got replies:**
 - {{Keyword}}
 
-### AI / Technical
-- {{Keyword}}
+### Other
 
-### Leadership
-- {{Keyword}}
-
-### Strategic
-- {{Keyword}}
-
-### Customer journey (for AI / product roles)
-- {{Keyword}}
+(same shape)
 
 ---
 
-## OPENING HOOK VARIATIONS
+## Unsuccessful Patterns
 
-Tested cover-letter / outreach openers by company type. Each one needs at least one application to validate.
+What did not work, kept so you do not repeat it.
 
-### For AI companies:
+### {{Role type}}
 
-"{{Hook here}}"
+**What did not work:**
+- {{Pattern, the application where it failed, and why if known}}
 
-### For consumer companies:
+**Over-emphasised:**
+- {{What you led with that recruiters did not care about}}
 
-"{{Hook here}}"
+**Under-emphasised:**
+- {{What you should have led with}}
 
-### For platform companies:
-
-"{{Hook here}}"
-
-### For conversational AI companies:
-
-"{{Hook here}}"
-
-**Test and learn which hooks get screens.**
+**Gaps the rejections showed:**
+- {{Gap, and whether it is real or a framing problem}}
 
 ---
 
-## INTERVIEW PREP LEARNINGS
+## Screen Rate
 
-### Questions that came up:
-- {{Question}} → {{Which story you used}}
+Applications to first real reply, by role type and by source. Write the count beside every rate, for example "2 of 9". If a count is 0, write "insufficient data", never "0%".
 
-### Strong answers:
-- {{Question}} → {{What worked, why}}
-
-### Weak answers:
-- {{Question}} → {{What to improve next time}}
+| Role type or source | Applied | Got a reply | Rate |
+|---------------------|---------|-------------|------|
+| {{e.g. "Enterprise sales"}} | {{n}} | {{n}} | {{"2 of 9" or "insufficient data"}} |
 
 ---
 
-## MONTHLY REVIEW
+## Outreach rules
 
-### Month 1 learnings:
-*[After Week 4 — what patterns are emerging?]*
+What tone and shape worked for each kind of message.
 
-### Month 2 learnings:
-*[After Week 8 — what's the current screen rate? What's working consistently?]*
+### Recruiters and headhunters
+- {{Rule learned from a real reply}}
 
-### Month 3 learnings:
-*[After Week 12 — pipeline assessment, strategic adjustments]*
+### Warm advocates (people who know your work)
+- {{Rule}}
+
+### Alumni and weak ties
+- {{Rule}}
+
+### Hiring managers
+- {{Rule}}
+
+### Before sending anything
+- Run the `humanizer` skill last, on the exact text you will send.
+- {{Other checks you have learned}}
 
 ---
 
-**Started:** {{Date}}
-**Last Updated:** {{Date}}
-**Purpose:** Learn from every application, optimize future ones.
-**Goal:** {{Your specific target — e.g., "Increase screen rate from baseline to 30% by Week 8"}}
+## Opening lines that got replies
+
+Cover letter or message openers. Each one needs at least one real reply before it counts.
+
+- **{{Role type or channel}}:** "{{Opening line}}" ({{which application, and what came back}})
+
+---
+
+## Interview learnings
+
+For a single round, the `debrief` skill writes the detail into that round's folder. Only patterns that repeat across rounds come here.
+
+### Questions that keep coming up
+- {{Question}}: {{which story you used}}
+
+### Answers that worked
+- {{Question}}: {{what worked, and why you think so}}
+
+### Answers to fix
+- {{Question}}: {{what to change next time}}
+
+---
+
+## Monthly review
+
+- **Month 1:** {{What patterns are starting to show?}}
+- **Month 2:** {{Reply rate so far, with counts. What works every time?}}
+- **Month 3:** {{Is the pipeline healthy? What will you change?}}
+
+**Started:** {{DATE}}
+**Last updated:** {{DATE}}

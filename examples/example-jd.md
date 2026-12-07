@@ -1,6 +1,6 @@
-# Example JD — the one Jane Doe's example resume targets
+# Example JD, the one Jane Doe's example resume targets
 
-> Fictional job description used to demonstrate how `/career-cc:apply` tailors a resume against specific JD language. Pair this with [`EXAMPLE_PROFILE.md`](EXAMPLE_PROFILE.md) and [`jane-doe-resume.pdf`](jane-doe-resume.pdf) — same plugin, end-to-end output.
+> Fictional job description used to demonstrate how `/career-cc:apply` tailors a resume against specific JD language. Pair this with [`EXAMPLE_PROFILE.md`](EXAMPLE_PROFILE.md) and [`jane-doe-resume.pdf`](jane-doe-resume.pdf), same plugin, end-to-end output.
 
 ---
 
@@ -9,7 +9,7 @@
 
 Northstar AI is a Series B AI infrastructure company building the deployment + observability layer for enterprise LLM applications. Our customers ship production AI features at Fortune 500 scale; we make that fast, debuggable, and safe.
 
-We're hiring a Director of Product for the AI Platform — the surface that exposes our LLM routing, eval harness, and inference observability to customer teams. You'll own roadmap, GTM partnership with sales/marketing, and a team of 4-6 PMs.
+We're hiring a Director of Product for the AI Platform, the surface that exposes our LLM routing, eval harness, and inference observability to customer teams. You'll own roadmap, GTM partnership with sales/marketing, and a team of 4-6 PMs.
 
 ## What you'll do
 
@@ -18,7 +18,7 @@ We're hiring a Director of Product for the AI Platform — the surface that expo
 - Partner with engineering leadership on the platform-vs-feature decisions that compound across every customer integration
 - Lead pricing strategy for usage-based AI infrastructure (per-token + per-request hybrid)
 - Co-own enterprise partnerships with cloud and data-platform vendors (3-5 strategic deals/year)
-- Drive measurable ARR attribution on every surface you ship — no surface launches without an ARR target and a measurement plan
+- Drive measurable ARR attribution on every surface you ship, no surface launches without an ARR target and a measurement plan
 - Translate ambiguous enterprise customer requirements into shipped surfaces; protect platform integrity from one-off customer asks
 
 ## What we're looking for
@@ -26,7 +26,7 @@ We're hiring a Director of Product for the AI Platform — the surface that expo
 - 8+ years product management; 2+ years at Director level
 - B2B SaaS background with revenue infrastructure or developer tooling experience
 - Demonstrated track record shipping AI/ML features end-to-end (own PRD + model selection + GTM, not just feature spec)
-- Technical depth — comfortable in API contracts, latency tradeoffs, deployment architecture
+- Technical depth, comfortable in API contracts, latency tradeoffs, deployment architecture
 - Pricing/packaging chops for usage-based SKUs (per-token, per-request, or per-event)
 - Hands-on PM hiring + people leadership; built and grew a team across multiple surfaces
 - Strong written communication; can write a PRD that holds up under engineering scrutiny
@@ -50,4 +50,4 @@ We're hiring a Director of Product for the AI Platform — the surface that expo
 
 ---
 
-**Northstar AI is an equal-opportunity employer.** We hire on signal, not pedigree — show us shipped product surfaces with attributable revenue impact.
+**Northstar AI is an equal-opportunity employer.** We hire on signal, not pedigree, show us shipped product surfaces with attributable revenue impact.

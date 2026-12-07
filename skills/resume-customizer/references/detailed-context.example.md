@@ -1,231 +1,98 @@
-# DETAILED CONTEXT — EXAMPLE skeleton (committed)
+# Background: blank template
 
-**When to read:** For comprehensive background — work history depth, certifications, side projects, personality assessments.
-**Core skill file:** `${CLAUDE_PLUGIN_ROOT}/skills/resume-customizer/SKILL.md`
+> **This is a blank template that ships with the plugin. Never fill it in here.**
+> Your real file lives at `${CLAUDE_PROJECT_DIR}/me/background.md`, in your own job-search folder. When you are ready, ask Claude to start that file from this template. Anything written inside the plugin folder is lost on the next update.
 
-> **This is the committed EXAMPLE skeleton — placeholders only, safe to commit.** Your real file lives at
-> `skills/resume-customizer/references/detailed-context.md`, which is **git-ignored** so your real data never reaches a public repo.
->
-> **To use it:** copy this file to `detailed-context.md` in the same folder and fill in the copy —
-> `cp skills/resume-customizer/references/detailed-context.example.md skills/resume-customizer/references/detailed-context.md`.
-> Fill the `.md`, never this `.example.md`.
+**What this file is for.** The long version of your history. `me/profile.md` holds the short facts and the verified numbers. This file holds the depth behind them. It is optional. Fill it over time.
 
-**How to fill in (the copy):** Replace placeholders with your real history. This file is the long-form version of `YOUR_PROFILE.md`'s tables — same data, more depth per achievement.
-
-> ⚠️ **PRIVACY.** Once filled, `detailed-context.md` holds your full work history, certifications, and exact
-> metrics. The git-ignore keeps it local even in a public repo. If you want to version your filled files, use a
-> **private standalone repo** — not a fork; GitHub forks of a public repo stay public (see the README "Privacy" section). Keep this `.example.md` placeholder-only.
+**The one rule.** Same facts as `me/profile.md`, more detail. If a number here differs from the profile, the skills stop and ask you which is right.
 
 ---
 
-## COMPLETE WORK HISTORY
+## WORK HISTORY
 
-### {{Current company}} — {{Current title}} ({{Start date}} - Present)
+### {{Company}}: {{Title}} ({{Month Year}} - {{Month Year}})
 
-**Platform:** {{Product or business unit}}
-**Scope:** {{Headline scale + markets}}
-**Team:** {{Composition}}
+**What the business or unit does:** {{one line}}
+**Scope:** {{team size, budget, book of business, sites, markets: whatever applies}}
+**Reporting line:** {{who you reported to, who reported to you}}
 
-#### What you OWN
+#### What I owned
+- {{area}}
+- {{area}}
 
-- {{Ownership area 1}}
-- {{Ownership area 2}}
-- {{Ownership area 3}}
+#### What I did NOT own (to avoid overclaiming)
+- {{e.g. "the P&L sat with the business head; I managed the cost budget"}}
+- {{e.g. "contracts were signed by the BD team; I led delivery after signing"}}
 
-#### What you do NOT own
+#### {{Achievement name}}
+**Context:** {{why it mattered}}
+**What I did:**
+- {{move, with method}}
+- {{move}}
+**Result:** {{raw before-and-after numbers with units, or "no number captured"}}
 
-- {{Common overclaim to avoid}}
-- {{Common overclaim to avoid}}
+[Repeat for each achievement and each role. Early roles need one or two lines only.]
 
-#### {{Achievement 1 name}}
-
-**Context:** {{Why this work mattered}}
-**Approach:**
-
-- {{Action 1 with method}}
-- {{Action 2}}
-- {{Action 3}}
-
-**Results:** {{Verified metrics from profile}}
-**Strategic impact:** {{Higher-order business outcome if any}}
-
-#### {{Achievement 2 name}}
-
-[Repeat structure]
-
-#### {{Achievement 3 name}}
-
-[Repeat structure]
+### How I left
+Your exit line lives in `me/profile.md`, next to "Current status", so every skill uses the same words. Use this space only for the longer story behind it, if you want one.
 
 ---
 
-### {{Current company}} — {{Previous title}} ({{Date range}})
+## EXPERIENCE CLARIFICATIONS
 
-[Same structure — each prior title gets its own block]
+Short notes on experience that could be read two ways, or that you are translating into a new function's words. The resume skill reads this before mapping your experience.
 
----
-
-### {{Previous company}} — {{Title progression}} ({{Date range}})
-
-**Platform:** {{Product description with scale metric}}
-
-#### {{Achievement 1}}
-
-**Context:**
-**Approach:**
-**Results:**
-
-[Repeat for each significant achievement]
-
----
-
-### {{Earlier company}} — {{Title}} ({{Date range}})
-
-- {{Single-line achievement}}
-- {{Single-line achievement}}
-
-[For early-career roles, single bullets only — no depth]
+| What I did (my words) | How I may describe it | What I must not imply | Confirmed? |
+|---|---|---|---|
+| {{e.g. "Ran the regional dealer network"}} | {{"Channel sales management, 45 dealers"}} | {{"direct enterprise sales"}} | {{yes / TO CONFIRM}} |
 
 ---
 
 ## EDUCATION
 
-### {{Graduate institution, if any}}
+### {{Institution}}
+**Degree:** {{exact name}}
+**Years:** {{..}}
+**Honours:** {{if any}}
+**How I name it on a resume:** {{decide once and keep it the same everywhere}}
 
-**Degree:** {{e.g., MBA}}
-**Duration:** {{Years}}
-**Recognition:** {{Honors / awards}}
-**Leadership:** {{Alumni board / club, if any}}
+---
 
-**Important:** Match your `YOUR_PROFILE.md` instructions for what NOT to say (e.g., if you have a part-time / executive MBA, decide once how to refer to it and apply consistently).
+## CERTIFICATIONS (full list)
 
-### {{Undergraduate institution}}
+Keep every certification here. Each resume shows only the ones that matter for that role, grouped by theme.
 
-**Degree:** {{e.g., BS Computer Science}}
-**Duration:** {{Years}}
-**Location:** {{City, Country}}
+| Certification | Issuer | Date | Theme (e.g. finance, data, leadership) | Status |
+|---|---|---|---|---|
+| {{name}} | {{issuer}} | {{date}} | {{theme}} | {{done / in progress}} |
 
 ---
 
 ## AWARDS AND RECOGNITION
 
-### {{Company}} internal awards
-
-| Award | Year | Significance |
-|-------|------|--------------|
-| {{Award name}} | {{Year}} | {{What it recognized}} |
-
-**Tip:** For resume use, aggregate cute internal awards into a single prestige-framed statement. List individual cute names here for personal reference only.
-
-### Other recognition
-
-| Award | Issuer | Year |
-|-------|--------|------|
-| {{Award}} | {{Issuer}} | {{Year}} |
+| Award | Year | What it was for | How to say it outside the company |
+|---|---|---|---|
+| {{name}} | {{year}} | {{..}} | {{e.g. "top performer award, 3 of 4 years"}} |
 
 ---
 
-## CERTIFICATIONS (complete list)
+## OPTIONAL SECTIONS (use only what applies)
 
-### For Resume (Categorized — 5 max)
+### Clients, partners or units
+{{Names you are allowed to mention, and what you did with each.}}
 
-```
-CERTIFICATIONS
-{{Category 1}}: {{Cert 1}} | {{Cert 2}} | {{Cert 3}}
-{{Category 2}}: {{Cert 4}} | {{Cert 5}}
-```
+### Projects, publications and other work
+{{Board roles, volunteering, papers, talks, side projects. One line each: what, when, a link if public.}}
 
-### Full List
+### Regulations or standards you know
+| Framework | Region | Level (deep / working / aware) |
+|---|---|---|
 
-| Certification | Issuer | Date | Status |
-|---------------|--------|------|--------|
-| {{Cert name}} | {{Issuer}} | {{Date}} | {{Completed / In Progress}} |
-
----
-
-## PERSONALITY ASSESSMENT (CliftonStrengths / StrengthsFinder / equivalent)
-
-**Top 5 ({{Assessment name}}, {{date}}):**
-
-1. **{{Strength}}** — {{Description}}
-2. **{{Strength}}** — {{Description}}
-3. **{{Strength}}** — {{Description}}
-4. **{{Strength}}** — {{Description}}
-5. **{{Strength}}** — {{Description}}
-
-**Interview application:**
-
-- "What's your leadership style?" → {{Strengths to lead with}}
-- "How do you handle ambiguity?" → {{Strengths to lead with}}
-- "How do you influence stakeholders?" → {{Strengths to lead with}}
+### Strengths assessment (if you have taken one)
+{{Name of assessment, date, top results, and one example of each in your work.}}
 
 ---
 
-## PERSONAL AI BUILDING PROJECTS (if relevant to target roles)
-
-**Framing for interviews:** {{Your one-line framing — e.g., "I don't just strategize about AI — I ship conversational AI products with my own hands."}}
-
-### Conversational AI projects
-
-#### {{Project name}}
-
-**Problem:** {{What it solves}}
-**URL:** {{If live}}
-**Status:** {{Working / Experimental}}
-**Tech:** {{Stack}}
-**Include for:** {{Which role types}}
-
-[Repeat for each project]
-
-### Production apps
-
-[Same structure — one block per app]
-
-### Experimental projects
-
-[Same structure]
-
----
-
-## PARTNERS / CUSTOMERS (if relevant to your story)
-
-### {{Partner category 1 — e.g., OEM Partners}}
-
-- {{Partner}}
-- {{Partner}}
-
-### {{Partner category 2 — e.g., Telco Partners}}
-
-- {{Partner}} ({{Region}}) — {{Status: Active / Evaluation / Past}}
-
-### Partnership scope
-
-- {{Type of work you do with partners — contract requirements, integration, GTM, etc.}}
-
----
-
-## REGULATORY FRAMEWORKS EXPERTISE (if applicable)
-
-| Framework | Region | Level |
-|-----------|--------|-------|
-| {{Framework}} | {{Region}} | {{Deep / Working / Aware}} |
-
----
-
-## MARKET / SEGMENT METRICS (if applicable)
-
-| Market / Segment | Headline Metric | Multiple vs Baseline |
-|------------------|----------------|----------------------|
-| {{Market}} | {{Metric value}} | {{Comparison}} |
-
----
-
-## VERSION HISTORY
-
-### v1.0 ({{Date}}): Initial detailed context from template.
-
-[Add version entries as you update — each change should note what triggered it: new role, new achievement, new cert, etc.]
-
----
-
-**END OF DETAILED CONTEXT REFERENCE**
+## CHANGE LOG
+- {{YYYY-MM-DD}}: {{what changed and why}}

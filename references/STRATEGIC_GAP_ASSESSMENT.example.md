@@ -1,47 +1,42 @@
-# STRATEGIC GAP ASSESSMENT — EXAMPLE skeleton (committed)
+# Strategic gap assessment: example
 
-**Core insight:** The resume customizer generates excellent documents, but recruiters call based on **positioning, narrative, and visibility** — not just resume quality. The skill handles applications you submit; it won't generate unsolicited recruiter outreach.
+> **v3 note.** Your filled copy lives in your own job-search folder at `me/gaps.md`. It is optional.
+> The `interview` skill reads `me/gaps.md` if it exists. No skill writes it for you; fill it yourself, or ask Claude to help using only your own facts.
+> If you have a filled v2 copy (`references/STRATEGIC_GAP_ASSESSMENT.md`), `onboard-me` copies it to `me/gaps.md`. It never moves or deletes the old file.
+> Never fill this example file itself. It ships with the plugin and is replaced on every update. See `references/workspace-layout.md`.
 
-This worksheet helps you find the 5-7 strategic gaps that need addressing OUTSIDE the resume to get on recruiter radars.
+**Core idea.** A good resume gets you through the door when you apply. But recruiters often call because of your positioning, your story and whether they can find you. This worksheet helps you find the five to seven gaps that sit outside the resume.
 
-> **This is the committed EXAMPLE skeleton — placeholders only, safe to commit.** Your real file lives at
-> `references/STRATEGIC_GAP_ASSESSMENT.md`, which is **git-ignored** so your real data never reaches a public repo.
->
-> **To use it:** copy this file to `references/STRATEGIC_GAP_ASSESSMENT.md` and fill in the copy —
-> `cp references/STRATEGIC_GAP_ASSESSMENT.example.md references/STRATEGIC_GAP_ASSESSMENT.md`. Fill the `.md`, never this `.example.md`.
-
-> ⚠️ **PRIVACY.** Once filled, `STRATEGIC_GAP_ASSESSMENT.md` records your honest positioning gaps, warm-intro
-> map, and network contacts. The git-ignore keeps it local even in a public repo. If you want to version your filled
-> files, keep the whole clone in a **private standalone repo** — not a fork; GitHub forks of a public repo stay public (see the README "Privacy" section). Keep this `.example.md` placeholder-only.
+**Privacy.** A filled copy holds your honest gaps and the names of people in your network. Keep it in your own folder. Never put it in a public repo.
 
 ---
 
-## HOW RECRUITERS ACTUALLY WORK
+## How recruiters usually work
 
-Reminding yourself why the resume alone isn't enough:
-
-1. They **search LinkedIn keywords** — rarely read resumes first
-2. They get **referrals from networks** — never open a resume initially
-3. They **screen profiles** asking "Is this person's narrative relevant to THIS role?"
-4. They **call only if** the answer is "this person clearly solves our problem"
+1. They **search LinkedIn by keyword.** Many do not read a resume first.
+2. They **ask their network** for names.
+3. They **scan a profile** and ask: "Is this person's story relevant to this role?"
+4. They **call** when the answer is a clear yes.
 
 ---
 
-## YOUR STRATEGIC GAPS
+## Your gaps
 
-Fill in 5-7 honest gaps. Resist the urge to soften — the worksheet is for you, not a recruiter. Mark each as Critical / Major / Important / Moderate.
+Write five to seven honest gaps. Do not soften them. This page is for you, not for a recruiter. Mark each one Critical, Major, Important or Moderate.
 
-### Gap 1: {{e.g., Positioning Ambiguity}}
+Each gap must come from your own facts. If you are not sure a gap is real, write [TO CONFIRM] next to it.
+
+### Gap 1: {{e.g. "My headline does not say what role I want"}}
 
 **Severity:** {{Critical / Major / Important / Moderate}}
 
-**The problem:** {{What recruiters see vs what would make them call. Be specific about which dimension is unclear.}}
+**The problem:** {{What a recruiter sees now, and what would make them call. Be specific.}}
 
-**The fix:** {{Concrete action to take. Not "improve LinkedIn" — say WHAT specifically to change.}}
+**The fix:** {{One concrete action. Not "improve LinkedIn". Say what to change.}}
 
 ---
 
-### Gap 2: {{e.g., No "Aha Moment"}}
+### Gap 2: {{e.g. "No clear story for why I left"}}
 
 **Severity:**
 
@@ -51,7 +46,7 @@ Fill in 5-7 honest gaps. Resist the urge to soften — the worksheet is for you,
 
 ---
 
-### Gap 3: {{e.g., Missing P&L Language}}
+### Gap 3: {{e.g. "My numbers are buried in long bullets"}}
 
 **Severity:**
 
@@ -61,7 +56,7 @@ Fill in 5-7 honest gaps. Resist the urge to soften — the worksheet is for you,
 
 ---
 
-### Gap 4: {{e.g., AI as Differentiator buried instead of led}}
+### Gap 4: {{e.g. "My titles do not match the market's words for my function"}}
 
 **Severity:**
 
@@ -71,7 +66,7 @@ Fill in 5-7 honest gaps. Resist the urge to soften — the worksheet is for you,
 
 ---
 
-### Gap 5: {{e.g., Scale Calibration}}
+### Gap 5: {{e.g. "Recruiters cannot tell my level from my profile"}}
 
 **Severity:**
 
@@ -81,7 +76,7 @@ Fill in 5-7 honest gaps. Resist the urge to soften — the worksheet is for you,
 
 ---
 
-### Gap 6: {{e.g., No Motivation Narrative}}
+### Gap 6: {{e.g. "A career switch with no bridge story"}}
 
 **Severity:**
 
@@ -91,7 +86,7 @@ Fill in 5-7 honest gaps. Resist the urge to soften — the worksheet is for you,
 
 ---
 
-### Gap 7: {{e.g., No Competitive Positioning}}
+### Gap 7: {{e.g. "No warm contacts at my target companies"}}
 
 **Severity:**
 
@@ -101,50 +96,44 @@ Fill in 5-7 honest gaps. Resist the urge to soften — the worksheet is for you,
 
 ---
 
-## ACTIONS TO GET ON RECRUITER RADAR
+## Actions outside the resume
 
-Beyond the resume — the parallel work streams that compound.
+### LinkedIn (usually the biggest lever)
 
-### LinkedIn (highest leverage)
+- **Headline:** {{The role you want next, in plain words. Keep it short; LinkedIn limits its length.}}
+- **Open to work:** {{Visible to everyone, recruiters only, or off?}}
+- **About section:** {{The first three lines show before "see more". Make them count.}}
+- **Featured:** {{One to three pieces of work you are proud of, if you have them.}}
 
-- **Headline:** {{The role you WANT, not the role you HAVE. Write it in first person, max 120 chars.}}
-- **Signal:** {{Open-to-work setting? "Currently exploring X roles" line?}}
-- **About section:** {{First 3 lines that are visible without expand — make them count}}
-- **Featured:** {{Pin 1-3 best artifacts}}
+### Being visible
 
-### Visibility
-
-- {{Specific channel — e.g., "Publish 'how to X' on LinkedIn 1x/month"}}
-- {{Conference / podcast / blog / OSS contribution plan}}
-- {{Warm intro mapping — who in your network can connect you in vs. cold outreach}}
+- {{e.g. "One short post a month on something I know well"}}
+- {{e.g. "Alumni events and chapter meetings"}}
+- {{e.g. "List five people who could introduce me to a hiring manager"}}
 
 ### Targeting
 
-- {{Specific target companies + which role-flavor matches you most strongly there}}
-- {{Tailored "here's how I'd approach your problem" case studies — pick 2-3 companies to actually do this for}}
-- {{Warm intros to hiring managers — list 5 people you'll reach out to}}
+- {{Target companies, and which of your role types fits each one}}
+- {{Two or three companies where you will write a short note on how you would approach their problem}}
 
 ---
 
-## YOUR 5-PART STRATEGY STATUS
+## Status of each workstream
 
 | Workstream | Status | Next action |
 |-----------|--------|-------------|
-| 1. LinkedIn optimization | {{NOT STARTED / IN PROGRESS / DONE}} | {{Specific next step}} |
-| 2. Network activation | {{Status}} | {{Action}} |
-| 3. Thought leadership | {{Status}} | {{Action}} |
+| 1. LinkedIn | {{Not started / In progress / Done}} | {{Next step}} |
+| 2. Network | {{Status}} | {{Action}} |
+| 3. Being visible | {{Status}} | {{Action}} |
 | 4. Targeted outreach | {{Status}} | {{Action}} |
-| 5. Resume excellence | DONE — handled by `resume-customizer` skill | Use `apply` skill per JD |
-
-**The resume skill handles #5. Parts 1-4 are also required to get unsolicited recruiter inbounds.**
+| 5. Resume | Handled by `apply` and `resume-customizer` | Run `apply` for each job description |
 
 ---
 
-## REVIEW CADENCE
+## When to review
 
-Review and update this worksheet:
-- After every 5 applications
-- When you change targets (new role-family, new geography)
-- When a recruiter gives feedback that contradicts your current positioning
+- After every five applications.
+- When your targets change (a new role type, a new city).
+- When a recruiter's feedback contradicts your current story.
 
-**Last reviewed:** {{Date}}
+**Last reviewed:** {{DATE}}

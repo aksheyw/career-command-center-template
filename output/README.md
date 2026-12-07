@@ -1,14 +1,7 @@
-# output/ — generated application documents (git-ignored)
+# output/: generated documents (git-ignored)
 
-Every tailored resume and cover letter the `apply` and `resume-customizer` skills
-generate is written **here**, into `output/`.
+In version 3, the resumes and cover letters you generate are saved in the `output/` folder of **your own Job Search folder**, not here. See [references/workspace-layout.md](../references/workspace-layout.md).
 
-**This directory is git-ignored by design.** The generated documents carry your real
-name, work history, and the target company — they are private job-search data and
-must never reach a public repo. The `.gitignore` ignores everything in `output/`
-except this README, and also ignores the generated-document filename patterns
-(`*_Resume_*.docx`, `*_CoverLetter_*.docx`, and their `.pdf` siblings) as a backstop
-in case a file is ever saved outside this directory.
+This folder exists in the plugin only as a backstop. If someone opens a clone of this repository itself as their job-search folder, generated documents land here. Everything in this folder except this README is git-ignored. The generated-document filename patterns (`*_Resume_*.docx`, `*_CoverLetter_*.docx` and their `.pdf` versions) are ignored too, in case a file is saved somewhere else.
 
-You never need to touch this file — it exists only so the (otherwise git-ignored)
-directory is present in a fresh clone, and to explain why nothing inside it is tracked.
+Generated documents carry your real name, work history and the target company. They must never reach a public repository.

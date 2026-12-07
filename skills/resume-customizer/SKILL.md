@@ -1,717 +1,436 @@
 ---
 name: resume-customizer
-description: Director-level / senior PM resume + cover letter toolkit. Generates ATS-optimized documents using verified metrics and company-type strategies. For interview prep, STAR stories, outreach templates, and salary negotiation, see the references/ folder. Personalize `references/YOUR_PROFILE.md` first.
+description: Resume and cover letter toolkit for any function (product, sales, finance, operations, consulting, marketing, HR, general management). Tailors your one canonical resume to a job by emphasis, using only your own verified facts, and audits every claim before you send it. Reads your files from your job-search folder.
 ---
 
-# Resume Customizer — Senior PM Toolkit
+# Resume customizer
 
-> **BEFORE BUILDING, MIRROR YOUR GENERIC RESUME.**
-> Once you have one, your maintained generic resume (a real `.docx` you keep current — see STEP 0
-> below) is the authoritative design benchmark. Build every tailored resume by mirroring that file —
-> render it and diff against it — NOT by copying a prior company's build script. A copied build
-> script is a *styling* starting point, never the spec; it silently drifts from your current standard.
->
-> **The one conflict rule, split by domain (these two clauses do not overlap):**
-> - **FORMAT / layout / voice / structure** — your maintained generic resume is the benchmark of
->   record. It is a real `.docx` you keep current, so on any disagreement about how the resume looks
->   or reads, **the generic wins** over this skill's templates. Templates teach style; the canonical
->   is the truth about form.
-> - **A contested factual METRIC** (a number that differs between the generic, `YOUR_PROFILE.md`, and
->   this skill) — do NOT silently pick the generic, or any copy. Re-derive the figure from the most
->   primary source (your own evidence / the verified-metrics table), fix every copy in one pass, and
->   flag the conflict to the user. A resume can carry a stale number; the primary source settles it.
+This skill tailors the user's resume and writes cover letters. It works for any function. It never invents a fact.
 
-## QUICK REFERENCE
+## Where the files are
 
-**Core function:** Generate ATS-optimized resumes and cover letters for director-level PM roles.
+Every file about the user lives in their job-search folder, `${CLAUDE_PROJECT_DIR}`. If that variable is empty, use the current working folder and tell the user which folder you chose. If that folder is the plugin folder or a copy of it, write nothing and ask the user to open their Job Search folder (see "Which folder a skill uses" in `workspace-layout.md`). Never read or write the user's data under `${CLAUDE_PLUGIN_ROOT}`; that folder is replaced on every plugin update. Full layout: `${CLAUDE_PLUGIN_ROOT}/references/workspace-layout.md`.
 
-**Reference files (use when needed):**
-- `references/star-stories.md` — your STAR stories (success + failure)
-- `references/interview-prep.md` — RCA, guesstimate, case study, questions to ask
-- `references/career-tools.md` — outreach templates, salary scripts, LinkedIn optimization, 90-day plans
-- `references/detailed-context.md` — full work history, certifications, side projects, strengths
-- `references/evaluation-framework.md` — 7-block JD scoring before generation
-- `references/story-bank-index.md` — cross-indexed STAR story selection
-- `references/github_in_resume_pattern.md` — GitHub introduction pattern
-- `references/referral_email_pattern.md` — forwardable referral email pattern
+**User files (in `${CLAUDE_PROJECT_DIR}`):**
+- `me/profile.md`: roles, dates, what the user owned, verified numbers, the **never-claim list**. The single source of truth.
+- `me/targets.md`: function, archetypes, target level, page count, cities.
+- `me/stories.md`: the story bank, with an index table on top.
+- `me/background.md`: long-form history and experience clarifications (optional).
+- `me/canonical-resume.docx` (or `.pdf` or `.md`): the one master resume.
+- `wiki/learnings.md`: what worked and what did not.
+- `output/`: every generated resume and cover letter.
+- `_private/`: pay and references. Never copied anywhere else.
 
-**Profile source:** `${CLAUDE_PLUGIN_ROOT}/references/YOUR_PROFILE.md` is the single source of truth for the user's background.
+**Method files (in `${CLAUDE_PLUGIN_ROOT}`, read-only):**
+- `references/function-archetypes.md`: starter archetypes, metrics, interview formats and bullet lengths per function.
+- `skills/resume-customizer/references/evaluation-framework.md`: JD scoring.
+- `skills/resume-customizer/references/career-tools.md`: outreach, pay talks, LinkedIn, 90-day plans.
+- `skills/resume-customizer/references/referral_email_pattern.md`: a referral email someone can forward.
+- `skills/resume-customizer/references/github_in_resume_pattern.md`: only for users with public work to show.
+- `skills/resume-customizer/references/*.example.md`: blank templates and field references for the user's own files. Never fill them here. When the user wants `me/background.md` or `me/interview-prep.md`, start it from `detailed-context.example.md` or `interview-prep.example.md`.
+
+If `me/profile.md` is missing, stop and tell the user to run onboard-me.
 
 ---
 
-## STEP 0 — START FROM CANONICAL ARTIFACT (BLOCKING)
+## BEFORE YOU WRITE A WORD
 
-**Before generating ANY resume, find and read the user's canonical generic resume on disk. Customize via minimal targeted edits to that canonical. Do not rebuild from this skill's templates.**
+1. **Read the never-claim list** in `me/profile.md`. Every item on it is banned from every output: resume, cover letter, form answer, message. Examples of what users put there: "never say I owned a P&L", "never say fluent in SQL", "never say I closed the deal; the BD team did".
+2. **Read `me/targets.md`** for the user's function, archetypes and target level.
+3. **Read the function's block** in `function-archetypes.md` only where `me/targets.md` is silent.
+4. **Read `wiki/learnings.md`**, if it exists, for what has already been tried.
 
-The skill's templates and `detailed-context.md` teach STYLE and RULES. The canonical artifact on disk is the TRUTH about content — current end dates, availability tags, header links, latest side projects, exact metric values, partner-specific phrasing already validated with real referrers. Templates drift; the canonical does not.
+If you cannot find a fact you need, write [TO CONFIRM] in its place and ask the user. Never fill a gap with something that sounds right.
 
-**Canonical paths (checked in priority order — the default needs no setup beyond dropping your file in):**
+---
 
-1. `${CLAUDE_PLUGIN_ROOT}/references/generic-resume.docx` — **the default canonical.** Drop your maintained generic resume here (it is git-ignored). This fixed path is read first, so a fresh user is never blocked on an unfilled placeholder.
-2. `${CLAUDE_PLUGIN_ROOT}/references/generic-resume.pdf` — PDF sibling at the same location, for a fast read via `pypdf`.
-3. `{{path/to/your/generic-resume.docx}}` — OPTIONAL override, only if you keep your canonical somewhere else. Leave the placeholder as-is to use the default path above. ⚠️ **A custom path must live OUTSIDE this repository** (e.g. `~/Documents/resumes/`). If you insist on a custom location inside the repo, add that exact path to `.gitignore` in the same step — only the default paths above and `output/` are ignored for you; an arbitrary in-repo path is committable.
-4. `{{path/to/prior-applications/}}<company>/` — most recent shipped customization for a similar role type. ⚠️ Same rule: keep this folder OUTSIDE the repository, or add it to `.gitignore` — prior applications are complete personal documents.
-5. If files have moved: `find ${CLAUDE_PLUGIN_ROOT}/references {{your resume folder}} -iname "*[Rr]esume*[Gg]eneric*" -o -iname "generic-resume.*"` (where `{{your resume folder}}` is a location outside this repo, per the rule above)
+## STEP 0: Start from the one canonical resume (BLOCKING)
+
+**One canonical resume is the truth. Tailor by emphasis only.** Reorder bullets, sharpen a few words, swap a few expertise terms, tilt the summary. Never rebuild the resume from scratch, from `me/background.md`, or from an older company's tailored version. Rebuilding brings back old mistakes and drops recent fixes.
+
+**Where the canonical lives.** Look in `${CLAUDE_PROJECT_DIR}/me/` for, in this order:
+1. `me/canonical-resume.docx`
+2. `me/canonical-resume.pdf`
+3. `me/canonical-resume.md`
+4. A file named in `me/profile.md` under "Canonical resume", only if that file is inside the job-search folder. Never use a file outside it, and never one under `${CLAUDE_PLUGIN_ROOT}`.
+
+If more than one exists, ask the user which one is the master. Do not pick one yourself.
 
 **Procedure:**
+1. Read the canonical in full. Do not skim.
+2. Make the tailored copy in `${CLAUDE_PROJECT_DIR}/output/`. The file type follows the master:
+   - **Word master (.docx), and the tools to edit Word files are present:** copy it to `output/<LastName>_<FirstName>_Resume_<Company>.docx` and edit the copy.
+   - **Word master, tools missing; or a PDF master; or a .md master:** use the plain path below. A PDF cannot be edited in place, so never pretend to copy a PDF into a .docx.
+3. Apply only targeted edits:
+   - Move one bullet to the top of a role if the JD calls for it.
+   - Sharpen one or two bullet openings with the JD's words, where true.
+   - Swap two or three expertise terms for JD terms the user really has.
+   - Adjust one line of the summary if the role needs a different angle.
+4. Run the **overstatement audit** (below) on every changed line.
+5. Check the page count after every edit, when you can. A five-character change can push a line onto a new page.
+6. Look at the rendered result when you can. Confirm the page count, every section in order, and working links.
+7. Check the text has no em dashes, arrows, currency symbols or curly quotes.
 
-1. Open the canonical (`.docx` via `python-docx` or `.pdf` via `pypdf`). READ IT IN FULL, do not skim.
-2. **If the default canonical (path 1) is missing or out of date:** check path 2, then the optional override (path 3), then path 4, then the `find` in path 5. If ALL fail, STOP and ask the user: *"Canonical resume not found at `references/generic-resume.docx` or the other paths. Where is the current one, or should I generate the first one now?"* Only then fall back to template-based generation from `detailed-context.md`, with an explicit warning: *"WARNING: no canonical found, building from the template summary. This will likely miss recent items like updated end dates, new side projects, and exact metric values. Proceed?"* **This is the one legitimate template-first case (a fresh install with no canonical yet). When the user approves that first resume, SAVE the approved `.docx` to `${CLAUDE_PLUGIN_ROOT}/references/generic-resume.docx` — it becomes the canonical every later run reads.**
-3. Copy the canonical to the target filename in the output directory (`${CLAUDE_PLUGIN_ROOT}/output/{{LastName}}_{{FirstName}}_Resume_{{Company}}.docx`).
-4. Apply minimal targeted edits for the JD. Typical edits:
-   - Promote one bullet to lead position if the JD demands it (e.g., the activation bullet first for a Growth PM role).
-   - Sharpen 1-2 bullet prefixes for JD-specific keywords.
-   - Swap 2-3 Expertise keywords for JD-specific terms.
-   - Adjust the Summary anchor line if positioning needs a tilt (rarely the whole Summary).
-5. After edits, diff against the canonical (`unzip -p` both `.docx` files' `word/document.xml` and `diff`). A diff **surfaces** what changed — it flags unexpected drops so you can eyeball them; it does NOT by itself prove the resume is semantically complete or that layout and hyperlinks survived.
-6. **Render the edited `.docx` to PDF and look at it** (e.g. LibreOffice `soffice --headless --convert-to pdf`, or open it). Confirm visually: 2 pages, every section present and in order, LinkedIn/portfolio hyperlinks still clickable, no layout break. This render-and-look step is what actually catches a dropped section or a broken link; the XML diff only points you at candidates.
-7. Verify ATS-clean (0 em dashes, 0 arrows, 0 currency symbols, 0 curly quotes).
+**If there is no canonical yet.** This should be rare, because `onboard-me` asks the user to approve their own resume as the master. First ask: "I can't find your master resume. Do you have a resume file you could drag into this chat? Starting from your own resume keeps the wording recruiters already liked."
+- If they supply one, first save an untouched copy of it in `sources/` (for example `sources/resume-original.docx`). Then ask: "Shall I keep this as your master resume, so every tailored version starts from it? I will save an exact copy as me/canonical-resume, with the same file type. Your original stays untouched." On a yes, copy it unchanged to `me/canonical-resume.<ext>`, keeping its type (`.docx`, `.pdf` or `.md`; pasted text becomes `.md`). Never convert or retype it. Name it in `me/profile.md` under "Canonical resume", after showing the line and getting a yes. If a `me/canonical-resume.*` file already exists, show it and ask before adding another. On a no, use it for this run only and say so. Only if they have none, offer: "Shall I build a first version from your fact sheet?" If yes, build it from `me/profile.md` using the output spec below. Mark it as a first draft. This is the one time a resume is built from scratch. When the user approves it, save it as `me/canonical-resume.docx`, or `me/canonical-resume.md` on the plain path, and name it in `me/profile.md` under "Canonical resume". Every later run starts from it.
 
-**Why this is BLOCKING:** Skipping this step causes systematic loss of validated content that a summary file cannot recover — most-recent end dates, availability tags, header links, latest side projects, exact metric values, phrasing already battle-tested with referrers. Build-from-context introduces drift; copy-and-edit preserves what is already validated.
+### The plain path (no extra software)
+
+Never ask the user to install Python, LibreOffice or any other program. Most users are not technical, and an install request is where many give up.
+
+**Check quietly what is already there.** For example `python3 -c "import docx"` (edits Word files) and `which soffice` (LibreOffice, counts pages). On a Mac, `which textutil` (built into every Mac; it can turn a simple web page file into a Word file). Use what is present. Install nothing.
+
+**If you cannot edit a Word file directly:**
+1. Read the master. Claude can read a PDF or Word file's text directly. If you cannot, ask the user to paste the text into the chat.
+2. Write the tailored resume as a clean text file: `output/<LastName>_<FirstName>_Resume_<Company>.md`. Clean means: the name as the top heading, one heading per section, dash bullets, no tables, no other symbols.
+3. If `textutil` is present, also write the same content as a simple `.html` file in `output/`, convert it with `textutil -convert docx`, and give the user the `.docx`. Say: "This is a plain-format Word file. Check the layout before you send it."
+4. Otherwise, offer the ways that keep the file on their computer first, in these words: "To get a Word file, open Word on your Mac or Windows computer. Click File, then Open, and choose this file from the output folder in your Job Search folder. If the file does not show, change the file type in that window to All Files. It opens as plain text. Format it, then save it as a Word document. On a Mac, Pages works the same way: open the file, then click File, then Export To, then Word. If Word or Pages will not open it, tell me and I will save a copy ending in .txt, which both open. You can also open your own master resume in Word and make the changes I list below."
+   - Mention Google Docs only after these, and only with this warning, in these words: "Another way is Google Docs. Uploading the file gives Google a copy of your resume, with your contact details. Only do this if you are fine with that. In Google Docs, click File, then Open, then Upload, choose this file, then click File, then Download, then Microsoft Word (.docx)."
+   - Never upload the file yourself.
+5. List exactly which lines changed from the master, so the user can make the same edits in their own file.
+6. Do not use the word "Markdown" with the user. Call it "a text version of your resume".
 
 ---
 
-## MISTAKES TO AVOID
+---
 
-### Section structure — permanent removals
+## HONESTY RULES
 
-- **No Strategic Focus section.** It duplicates Summary positioning and bores the reader. Pillars, themes, focus areas — all redundant when the Summary already anchors the narrative.
-- **No Key Achievements section.** It duplicates Experience bullets.
-- **No standalone "OEM & Telco Partnerships" section.** Fold partnership content into the role bullets where it was earned.
-- **No standalone "Earlier Career" section.** Fold early roles directly into Professional Experience with one compact bullet each.
+### Only the user's facts
 
-### STAR framework — implicit, never labeled
+- Every number, title, date, client, tool and result comes from `me/profile.md` or from the user in this conversation.
+- If the user gives a new fact, ask whether to add it to `me/profile.md` with where it came from. Then use it.
+- Never use anything on the never-claim list, or any number marked "REMOVED" or "retired".
+- If the user joined something that already existed, do not write "built from 0 to N". Write what they actually did.
+- If the user was one of several peers, say "worked with" or "co-led", not "owned".
 
-- **NEVER write `(S)`, `(T)`, `(A)`, `(R)` prefixes on resume bullets.** That reads kiddish and undermines senior positioning. STAR is an internal checklist for writing bullets, not scaffolding to display.
-- **Weave Situation, Task, Action, Result into natural narrative prose.** A good bullet opens with context, flows through action, and lands on measurable results — the reader gets STAR structure without seeing the framework.
-- **Bullet format:** bold theme prefix + flowing narrative. 40-55 words typical for senior roles with depth; 12-20 words for early career single-line bullets.
+### Numbers: raw before-and-after pairs, with units
 
-**Bad (kiddish, never do this):**
-> **Market entry (STAR):** (S) Company needed entry... (T) Build distribution... (A) Ran user research... (R) 60X growth...
+- **State the raw pair, not a derived percentage.** Write "monthly churn 4.1% to 2.6%" or "INR 12 crore to INR 19 crore in 18 months", not "improved churn 37%" or "grew 58%". A raw pair cannot be miscalculated, and an interviewer can check it in their head.
+- If a percentage is the standard measure in the field (quota attainment, win rate), keep it, but say what it is a percentage of.
+- **Keep the unit on every number:** users versus customers versus accounts, monthly versus annual, revenue versus bookings. A number that loses its unit drifts into a wrong claim across copies.
+- **Re-check numbers taken from an older resume** against `me/profile.md`. Do not trust a number because it appeared before.
+- **A guard rule can be wrong too.** If this skill, the canonical and `me/profile.md` disagree on a number, go back to the user's own evidence, fix every copy in the user's files in one pass, and tell the user.
 
-**Good (natural, senior-level):**
-> **Market entry from scratch:** Entered a new region when monetization was {Nx} the baseline market but no playbook existed. Ran user research, built a {strategy descriptor} strategy, navigated relevant compliance, and led product integration for distribution partners post-contract. Scaled {start size} to {end size} ({growth multiplier}) in {timeframe}; key metric improved {X to Y}; retention improved by {Z}.
+### Scope words that overclaim
 
-### Content and claims
+| Overclaim | Honest version | Why |
+|---|---|---|
+| "Closed the X partnership" | "Led the integration with X after the contract was signed" | Another team closed it |
+| "Owned the P&L" | "Managed an INR N crore budget within the unit's P&L" | Unless the user truly owned it |
+| "Designed the system" | "Defined the problem and worked with engineering on the design" | Engineering designed it |
+| "Grew revenue from 0 to N" | "Led the launch in [market]" | If the business already existed |
+| "Led a team of 40" | "Led a team of 6, within a 40-person function" | Direct versus wider team |
+| "The same as [famous example]" | "A similar approach to [example]" | An analogy, not an identity claim |
 
-- Do NOT invent metrics not in `YOUR_PROFILE.md`'s verified tables.
-- Do NOT claim experiences the user doesn't have.
-- Do NOT exaggerate scope or impact.
-- Do NOT use any metric the user has explicitly marked as "REMOVED" in `YOUR_PROFILE.md`.
-- Match the user's accuracy guardrails from `YOUR_PROFILE.md`'s "Never say" / "Always say" lists.
-- If the user joined an existing platform, do NOT claim "scaling from 0 to N" — clarify their actual contribution.
-- If the user is one of several peers (e.g., one GPM of many on a roadmap), use collaborative framing ("Collaborated with the broader product team to...") rather than ownership claims ("I own...").
+### Overstatement audit (right after every keyword pass)
 
-### Always verify
+Mirroring JD keywords is where claims quietly grow. After any keyword edit, check each changed line before going on:
 
-- Every metric must come from the verified tables in `YOUR_PROFILE.md`.
-- Every achievement must trace to actual experience.
-- If uncertain, use conservative framing or omit.
-- Be specific about what the user actually owns (team, markets, product areas).
+| Changed line | What it now claims | Source in me/profile.md | True at this scope? |
+|---|---|---|---|
+
+Fix or remove any line that fails. Mark anything you cannot check as [TO CONFIRM].
+
+### Per-claim audit before "final"
+
+Before calling any resume, cover letter or email final, list every claim:
+
+| Claim (quoted) | Source | Confidence | Risk |
+|---|---|---|---|
+
+Show the user every claim below 90% confidence, with a softer version or a suggestion to drop it. Say "ready" only after the user has settled those items.
+
+**Run this audit on the exported files, after the humanizer pass.** Read back the actual saved files in `output/` (the resume, the cover letter) and the final screening answers, not your working draft. A claim can come in from the master, or enter during rewriting. Every claim must trace to `me/profile.md` or `me/stories.md`. If you change anything to fix a claim, run the humanizer on the changed part only, then audit that part again.
+
+---
+
+## CAREER SWITCHERS: map your words honestly
+
+Many users are moving between functions, or from defence, government or a family business into a company role. Help them translate experience into the target function's words.
+
+1. Read "Experience clarifications" in `me/background.md`, if it exists.
+2. For each past activity the JD cares about, propose a mapping:
+
+| What the user did (their words) | Target function's word | Scope stays the same? |
+|---|---|---|
+| "Commanded a logistics battalion of 400" | "Led supply chain operations for 400 people across N sites" | Yes, if the sites and people are real |
+| "Ran the family distribution business" | "Ran a distribution business: N staff, INR X crore annual sales" | Yes, if the numbers are real |
+| "Handled key clients as a relationship manager" | "Account management for N enterprise clients" | Yes |
+
+3. **Map the word, never the scope.** A new label must not claim a bigger budget, team, authority or outcome.
+4. Show each mapping to the user and mark it [TO CONFIRM]. Once they agree, save it to "Experience clarifications" in `me/background.md`, so later runs reuse it.
 
 ---
 
 ## LANGUAGE RULES
 
-### Avoid vague language
+### Vague words to avoid
+- "Responsible for" (what did you achieve?)
+- "Worked on" (what was your part?)
+- "Helped with" (sounds junior)
+- "Led the platform" (led what, exactly?)
 
-**Never use:**
-- "Lead the platform" — lead WHAT specifically?
-- "Responsible for" — what did you ACHIEVE?
-- "Worked on" — what was YOUR contribution?
-- "Helped with" — junior language
+Use instead: "Ran [specific area] covering [scope]", "Grew [metric] from [A] to [B] by [action]", "Built [thing] that [result]", "Managed [team size] across [locations]".
 
-**Use instead:**
-- "Own [specific area] including [scope]"
-- "Drive [metric] through [action]"
-- "Built [thing] that achieved [result]"
-- "Manage [team size] across [geographies]"
+### Passive phrases banned in cover letters
+"I am exploring opportunities", "I would welcome the chance", "Please feel free to reach out", "I am open to", "I believe I would be a good fit", and "X years of experience" as a selling point (results matter, not years).
 
-### Avoid passive/weak language (cover letters)
+Use instead: "I built...", "I ran...", "Let's speak this week: {{phone}}."
 
-**Never use:**
-- "I am exploring opportunities"
-- "I would welcome the chance"
-- "I'd welcome a conversation about..." (FORBIDDEN — passive)
-- "Please feel free to reach out"
-- "I am open to"
-- "I believe I would be a good fit"
-- "X years of experience" — years don't matter, impact does
-
-**Use instead:**
-- "I own..." / "I drive..." / "I built..."
-- "Let's connect — {{phone}}." (confident close with contact)
-- "Happy to connect: {{phone}}" (action-oriented)
-- "My direct wins include..." (ownership language)
-
-### Avoid AI-sounding language
-
-**Never use:** pivotal moment, key turning point, evolving landscape, serves as a testament, underscores the importance, comprehensive, robust, streamlined, fostering, cultivating, showcasing, at its core, in order to, "Additionally" at sentence start, em dashes for emphasis.
-
-**Write like a human:** simple constructions (is/are/has), natural sentence length variation, specific over inflated, have opinions where appropriate, acknowledge uncertainty when relevant.
-
-### MANDATORY: Use Humanizer Skill
-
-Before outputting ANY resume or cover letter, Claude MUST:
-
-1. Generate the document using this skill's templates.
-2. Read `${CLAUDE_PLUGIN_ROOT}/skills/humanizer/SKILL.md`.
-3. Apply humanizer checklist to all generated text.
-4. Remove any AI-sounding patterns that slipped through.
+### AI-sounding text
+Run the humanizer skill (`${CLAUDE_PLUGIN_ROOT}/skills/humanizer/SKILL.md`) **last**, on the exact final text. Keep real industry terms. They are the user's language and the words hiring systems search for.
 
 ---
 
-## ATS COMPLIANCE (MANDATORY)
+## ATS-SAFE FORMAT
 
-### Character replacements
+An ATS (applicant tracking system) is the software that reads the resume into the employer's database.
+
+### Characters
 
 | Replace | With | Example |
-|---------|------|---------|
-| Currency symbols (₹, €) | ISO code ("INR", "EUR", "USD") | "USD 5M ARR" or "EUR 12M GMV" |
-| → (arrow) | "to" | "$10 to $15" |
-| 0→1 | "0-to-1" | Hyphenated |
-| — (em-dash) | "-" | Standard hyphen only |
+|---|---|---|
+| Currency symbols (₹, €, $) | ISO code | "INR 40 crore", "USD 5M" |
+| Arrows | "to" | "4.1% to 2.6%" |
+| "0→1" | "0-to-1" | |
+| Em dash | comma, colon or hyphen | |
+| Curly quotes | straight quotes | |
 
-### Output format — Golden Standard
+### Layout
+- **File type:** the same type as the master. A Word file when the tools allow it; otherwise the plain path in STEP 0.
+- **File name:** `<LastName>_<FirstName>_Resume_<Company>.docx` (or `.md` on the plain path), saved in `${CLAUDE_PROJECT_DIR}/output/`.
+- **Avoid:** tables, columns, text boxes, images, icons, content in headers or footers.
+- **Links:** LinkedIn (and portfolio, if any) as clickable links.
+- **Dates:** "January 2023 - March 2026". Use a real end date. Never change a real end date to "Present".
+- **Page count:** whatever `me/targets.md` says. The usual default is 2 pages for 10 or more years of experience. Treat it as a hard limit.
 
-- **File Type:** .docx (primary), PDF if requested
-- **Font:** Calibri (not Arial)
-- **Filename:** `{{LastName}}_{{FirstName}}_Resume_{{Company}}.docx`
-- **Save location:** the git-ignored `${CLAUDE_PLUGIN_ROOT}/output/` directory — always. Generated resumes and cover letters hold real personal data and must never land in a tracked path. The cover letter uses the same directory: `output/{{LastName}}_{{FirstName}}_CoverLetter_{{Company}}.docx`.
-- **Hyperlinks:** LinkedIn and portfolio must be clickable
+### Style
+The canonical resume's style wins: font, sizes, colours, margins, section order. Only when there is no canonical yet, use a plain default: one font (Calibri or Arial), 10 to 11 point body, 14 point name, bold section headings, dash bullets, normal margins.
 
-**Exact styling (match these values for golden-standard output):**
-
-- Name: size 28 (14pt), bold, color `#2E5090`
-- Contact line: size 18 (9pt), color `#555555`
-- Section headings: size 22 (11pt), bold, color `#2E5090`, bottom border (single, sz=4, color `#2E5090`, space=1)
-- Body text: size 20 (10pt), color `#1A1A1A`
-- Sub-descriptions: size 20, italic, color `#555555`
-- Role headers: size 20, title bold `#1A1A1A`, company normal, dates right-aligned via tab stop pos=9026
-
-**Page layout:** US Letter (12240 x 15840 DXA); margins top=620, right=720, bottom=620, left=720; line spacing 276 (1.15), lineRule=auto.
-
-**Bullet style:** Word ListParagraph style with numPr numbering (or dash `- ` equivalent). Bullet character: dash. Indent: left=720, hanging=360. Spacing: before=20, after=20.
-
-### What to avoid
-
-- Tables, columns, text boxes
-- Graphics, images, icons
-- Headers/footers with content
-- Special characters (use ASCII equivalents)
-- Multiple font styles
-
-### Date format
-
-Use: "January 2023 - Present". Not: "Jan 2023", not "01/2023".
-
-### 2-page limit (HARD)
-
-If exceeding 2 pages, cut in this order:
-
-1. Trim current-role bullets to 5 max (from 6).
-2. Drop second-tier achievement bullets.
-3. Condense previous-role bullets.
-4. Shorten side-project descriptions.
-5. Trim Expertise line length.
+If over the page limit, cut in this order:
+1. The weakest bullet in the current role.
+2. Second-tier bullets in older roles.
+3. Older roles down to one line each.
+4. The projects section.
+5. The expertise line.
 
 ---
 
-## PER-CLAIM DEFENSIBILITY AUDIT (MANDATORY before "final")
+## RESUME STRUCTURE
 
-### The rule
+### Default section order
+The canonical's order wins. When there is no canonical, use:
+1. **Summary** (3 to 4 lines)
+2. **Expertise** (one or two lines of keywords)
+3. **Professional Experience** (all roles, early ones folded in)
+4. **Projects or other work** (optional)
+5. **Education, Certifications, Recognition**
 
-**Before declaring any resume / email / cover letter "final" or "95% confident," build a per-claim audit table.** Each claim → source → confidence percentage. Surface anything below 90% to user before they ship.
+### Sections not to add
+- No "Key Achievements" block. It repeats Experience.
+- No "Strategic Focus" or "Core Pillars" block. It repeats the Summary.
+- No standalone "Earlier Career". Fold early roles into Experience with one line each.
 
-### Audit table format
+### Header
+```
+{{FULL NAME}}
+{{City}}, {{Country}} | {{email}} | {{phone}}
+LinkedIn: {{url}} | Portfolio: {{url, only if the user has one}}
+```
 
-| Claim | Source | Confidence | Risk |
-|---|---|---|---|
-| [each verbatim claim from draft] | [profile metric, STAR story #, public source, or USER INPUT] | [%] | [LOW / MEDIUM / HIGH] |
+### Summary (3 to 4 lines)
+Who the user is and how they work. Lead with the strongest true credential: a title, a degree, a scale fact. Few numbers here; the numbers go in Experience. Read it aloud. It should sound like a person, not a press release.
 
-### Three categories of miss to specifically watch for
+```
+{{Function and level}} with {{N}} years in {{industries}}. {{One or two sentences on how
+the user works, in their own words.}} {{One scope sentence: team, markets, budget or book
+of business, only from me/profile.md.}}
+```
 
-**1. Math errors**
+### Expertise
+One or two lines, separated by "|". Mirror the JD's exact words only where the user has real experience.
 
-- Always verify percent calculations against the underlying numbers. AND specify the metric type when a percent could be ambiguous. Example: "$10 to $15 (+25% YoY)" — clear that the percent is annualized growth, not the math result of the lifetime $5 increase. Without "YoY," readers will calculate $10→$15 lifetime as +50% and the parenthetical reads as a math error.
-- Always verify multiplier claims. Arithmetic: "{start} to N×{start}" is N times, not whatever sounds bigger. Example: "20% to 80%" is 4X (not 60% better — that's a different operation). When numbers are inherited from prior resumes, RE-VERIFY against `YOUR_PROFILE.md`. Do not trust.
-- When numbers are inherited from prior resumes, RE-VERIFY. Do not trust.
-- Keep the unit label attached to every figure (devices vs users vs DAU vs sessions vs revenue). Unit confusion is how a wrong metric becomes *self-reinforcing*: a "6M" that silently changes units survives weeks of reuse because every copy looks internally consistent.
-- **A verification rule can itself be wrong.** If a metric's guard-rule in this skill and your canonical resume / `YOUR_PROFILE.md` disagree, re-derive the number from the primary source — never let a metric's own guard become the source of truth. A wrong rule enforces the wrong number on every future generation until someone checks it against the primary.
+### Experience bullets
+- Bold theme opening, then a plain sentence: the context, what the user did, the result as a raw pair with its unit.
+- Situation, task, action and result are built in, never labelled. Never write "(S)", "(T)", "(A)", "(R)".
+- **Bullet length depends on the function.** Use the range in `me/targets.md`. If it is not set, use the default for the function in `function-archetypes.md`: for example 15 to 30 words for sales, 20 to 35 for finance, operations, marketing and HR, 30 to 50 for product, consulting and general management. Early-career roles get one line of 12 to 20 words.
+- 3 to 5 bullets for recent senior roles.
 
-**2. Scope overclaims — verbs that overstate role**
+Example (a fictional operations manager):
+> **Turnaround of a loss-making depot:** Took over a depot running 18% late deliveries and rising costs. Re-planned routes with the drivers, moved two shifts and renegotiated one carrier contract. Late deliveries 18% to 6% and cost per drop INR 142 to INR 118 within nine months.
 
-| Wrong (overclaim) | Right (honest) | Why |
-|---|---|---|
-| "Closed [partner] distribution" | "Led product integration for [partner] post-contract" | BD closes contracts; product integrates after MoU |
-| "Architected the SDK" | "Framed the architecture problem and drove the design with engineering" | Product gives problem statement; engineering designs |
-| "I own X feature/roadmap" | "Collaborated with the broader product team to ship..." | Match `YOUR_PROFILE.md`'s explicit ownership boundaries |
-| "Scaled X from 0 to N" | "Led GTM and 0-to-1 launches for [specific market/segment]" | If user joined an existing platform |
-| "The same pattern as [X]" | "A similar [structural element] to [X]" / "The kind of [X] that..." | Identity claim → analogy claim. Defensible if probed. |
+### Early-career roles
+```
+{{Title}} | {{Company}} | {{Dates}}
+- {{One line with one verified result.}}
+```
 
-**3. Inherited awkward phrasings — phrases lifted from rules/templates that read odd in context**
+### Projects or other work (optional, off by default)
+Only if the user has real work outside their jobs that matters for the target role: a published paper, a board seat, a volunteer programme, an open-source project. For public code, see `github_in_resume_pattern.md`. Name tools that are current; drop ones that are out of date.
 
-- "Our [team type] team" / "broader [team type] team" → use specific org name from profile
-- "Tight latency budget" without numbers → drop or anchor with a real number
-- Buzzword taglines as keywords ("Distributed Team Leadership") → reads as filler unless backed by specifics
-- Bare labels like "AI/ML" → fine for cert blocks; reads thin in email body. Use "AI building" or specific subfield.
+### Education
+From `me/profile.md`. Use the degree name the user chose there, the same way every time.
 
-### Process
+### Certifications: rotate by role
+- Keep the full list in `me/background.md`.
+- On each resume, show the certifications that matter for this role, grouped by theme on one or two lines.
+- Swap certifications in and out per role. There is no fixed count; show what helps, and stay within the page limit.
 
-1. Draft the content
-2. Run humanizer skill pass (em dashes, copula avoidance, AI tics)
-3. **Build the per-claim audit table**
-4. For each claim below 90% confidence: propose softening or dropping, surface to user
-5. Only after the user resolves the flagged items, declare "ready"
-6. Do NOT say "95% confidence" without having built the table
-
-### Referrer-feedback corollary
-
-If a referrer is reviewing the artifacts before forwarding, expect 4-7 iterations. Each round is more data about what the recruiter will read. **Don't lock after v1.** See `referral_email_pattern.md` for the full iteration pattern.
+### Recognition
+Group internal awards into one plain pattern, such as "Top performer award in 3 of 4 years (2021 to 2024)". Leave out internal award names that mean nothing outside the company.
 
 ---
 
 ## PRE-GENERATION CHECKLIST
 
-Before generating ANY resume or cover letter:
+### 1. Files
+- [ ] Never-claim list read
+- [ ] `me/targets.md` read: function, archetype, level, page count, bullet length
+- [ ] Canonical resume read in full
+- [ ] Tools checked quietly; plain path chosen if needed, nothing installed, and the user told how to get a Word file
 
-### Step 0: Locate Canonical Artifact (MANDATORY FIRST STEP)
+### 2. JD
+- [ ] JD saved word for word in `sources/` (the `apply` skill does this first)
+- [ ] Company, role, function, archetype
+- [ ] Discipline versus domain named
+- [ ] Top 3 must-haves, top 3 nice-to-haves
+- [ ] 8 to 10 keywords the user really matches
 
-- [ ] Read the canonical at `${CLAUDE_PLUGIN_ROOT}/references/generic-resume.docx` (the default path; or its `.pdf` sibling, or your optional override path)
-- [ ] If it is missing or unclear, run `find ${CLAUDE_PLUGIN_ROOT}/references {{your resume folder}} -iname "*[Rr]esume*[Gg]eneric*" -o -iname "generic-resume.*"` (`{{your resume folder}}` = a location OUTSIDE this repo — see STEP 0's custom-path rule)
-- [ ] READ the canonical in full via `python-docx` or `pypdf` — do NOT skim, do NOT rebuild from `detailed-context.md` memory
-- [ ] If none exists (fresh install), generate from templates ONCE, and on approval SAVE it to `${CLAUDE_PLUGIN_ROOT}/references/generic-resume.docx` so it becomes the canonical
-- [ ] Copy the canonical to the target filename in the git-ignored output directory: `${CLAUDE_PLUGIN_ROOT}/output/{{LastName}}_{{FirstName}}_Resume_{{Company}}.docx`
-- [ ] All subsequent steps apply TARGETED EDITS to the canonical, not rebuilds from templates
-- [ ] After final edits: diff against the canonical (`unzip -p` both `word/document.xml` and `diff`) to SURFACE unexpected drops, THEN render the `.docx` to PDF and visually confirm 2 pages, section order, and clickable hyperlinks (the diff alone does not prove completeness or layout)
-- [ ] See the STEP 0 section above for the full procedure + canonical path hierarchy (and the one legitimate no-canonical-yet exception)
+### 3. Edits
+- [ ] Only targeted edits to the canonical
+- [ ] Overstatement audit done on every changed line
+- [ ] Career-switcher mappings confirmed by the user, if any
 
-### Step 1: JD Analysis
+### 4. Numbers
+- [ ] Every number is in `me/profile.md`
+- [ ] Raw before-and-after pairs, each with its unit
+- [ ] No retired numbers
 
-- [ ] Company name and role title
-- [ ] Company type: AI / Consumer / Enterprise / Fintech / Telco / Other
-- [ ] Top 3 must-haves
-- [ ] Top 3 nice-to-haves
-- [ ] 8-10 keywords to mirror
-- [ ] Honest fit score (1-10)
-
-### Step 2: Resume Structure — LOCKED ORDER
-
-1. **Summary** (3-4 line narrative anchor; lead with strongest credential)
-2. **Expertise** (ATS keyword row — placed HERE for maximum ATS scoring, before Experience)
-3. **Professional Experience** (ALL roles including early career folded in)
-4. **AI Product Building / Side Projects** (ALWAYS after Experience, even for AI companies — credibility first)
-5. **Education / Certifications / Recognition**
-
-**Critical rules:**
-
-- NO Strategic Focus. NO Key Achievements. NO standalone partnership section. NO standalone Earlier Career section.
-- Section heading: "PROFESSIONAL EXPERIENCE" (not "Career Experience", not "Experience").
-- Early career roles fold INTO Professional Experience with roleHeader + one compact bullet (12-20 words each). No depth, no STAR treatment.
-- Side projects / AI building always after Professional Experience (credibility first, even for AI companies).
-
-**Header:**
-
-- [ ] Name from `YOUR_PROFILE.md` contact section
-- [ ] Location (City, Country)
-- [ ] Email (clickable)
-- [ ] Phone
-- [ ] LinkedIn (clickable)
-- [ ] Portfolio (clickable, if any)
-- [ ] GitHub (only when relevant to the role family — see `github_in_resume_pattern.md`)
-
-**Summary (3-4 lines) — Narrative Anchor:**
-
-- [ ] Open with strongest credential (degree, certification, or current title — choose what hooks fastest)
-- [ ] Describe HOW the user works (methodology, not just what)
-- [ ] Minimal metrics — scope references are fine; specific numbers go in Experience
-- [ ] Sounds like a human, not a list of facts
-
-**Expertise Section (after Summary, before Professional Experience):**
-
-- [ ] Single line or two lines, pipe-separated
-- [ ] Mirror exact JD keywords where user has real experience
-- [ ] Include: skills, methodologies, tools, domain terms from JD
-
-**Professional Experience bullets — mandatory elements:**
-
-- [ ] Product description (italic subheading) under each company name
-- [ ] Bold theme prefix + natural narrative body
-- [ ] PM craft signals (discovery, roadmap, stakeholder management)
-- [ ] Decision context (WHY you did it, not just WHAT)
-- [ ] Measurable result with verified metric from `YOUR_PROFILE.md`
-- [ ] STAR elements WOVEN — never labeled
-- [ ] Each bullet 40-55 words for senior roles; 12-20 words for early career
-
-**Side Projects / AI Product Building (if relevant):**
-
-- [ ] Portfolio link first (if any)
-- [ ] List specific projects with one-line proof points
-- [ ] Tech stack categorized
-
-**Education:**
-
-- [ ] Pull from `YOUR_PROFILE.md` education section
-- [ ] Honors / awards if any
-
-**Recognition (if included):**
-
-- [ ] Aggregate awards with prestige framing (consecutive-year patterns, top-X language)
-- [ ] Do NOT list cute internal award names that read odd externally
-- [ ] One or two named awards max if multi-year, with the prestige descriptor
-
-### Step 3: Cover Letter
-
-- [ ] Company name used (not "your organization")
-- [ ] Explicit product category match if relevant
-- [ ] Strongest credential in opening paragraph
-- [ ] Specific ownership language
-- [ ] Research hook (company news/initiative/product)
-- [ ] NO passive phrases (see Language Rules)
-- [ ] Strong confident close WITH phone number ("Let's connect — {{phone}}.")
-- [ ] 250-300 words max
-
-### Step 4: Metrics Verification
-
-Pull from `YOUR_PROFILE.md`'s verified metrics tables. **If a metric is NOT in those tables, DO NOT USE IT.**
-
-### Step 5: ATS Compliance
-
+### 5. Format
+- [ ] Page count matches `me/targets.md`
 - [ ] No special characters
-- [ ] LinkedIn and Portfolio are clickable hyperlinks
-- [ ] Font: Calibri
-- [ ] Dates: "January 2023 - Present" format
-- [ ] Filename: `{{LastName}}_{{FirstName}}_Resume_{{Company}}.docx`, saved into the git-ignored `${CLAUDE_PLUGIN_ROOT}/output/` directory
-- [ ] Section heading: "PROFESSIONAL EXPERIENCE"
+- [ ] Links clickable
+- [ ] Real end dates kept
+- [ ] File saved in `output/`
 
-### Step 6: Page Check
+### 6. Cover letter (if asked)
+- [ ] Company named; no "your organisation"
+- [ ] A specific reason for this company
+- [ ] Two proof points told fully
+- [ ] Direct close with phone number
+- [ ] 250 to 300 words
 
-- [ ] Exactly 2 pages (not 1, not 3)
+### 7. Humanizer (last)
+- [ ] Run on the final text, after every other edit
+- [ ] Industry terms still present
 
-### Step 7: Company-Type Checks
-
-**For AI Companies:**
-- [ ] AI / side-project section after Experience (not before)
-- [ ] Portfolio link prominent
-- [ ] Shipped-AI achievements in Experience bullets
-- [ ] AI certifications included
-
-**For Consumer Scale:**
-- [ ] Headline scale metric prominent in sub-description
-- [ ] Best-growth bullet as lead
-- [ ] Multi-market scope emphasized (if applicable)
-
-**For Enterprise / B2B:**
-- [ ] Partnership / Fortune 500 work folded into bullets (NOT standalone section)
-- [ ] Regulatory expertise mentioned (if applicable)
-- [ ] B2B2C model explained where relevant
-
-**For Fintech:**
-- [ ] Payment / GMV work prominent
-- [ ] Bank / processor partnerships mentioned
-- [ ] Compliance language (PCI, RBI, etc.) if applicable
-
-**For Telcos:**
-- [ ] Telco partnerships visible
-- [ ] B2B2C distribution model explained
-- [ ] Explicit product category match in cover letter
-
-### Step 8: Humanizer Check (MANDATORY)
-
-- [ ] Read `${CLAUDE_PLUGIN_ROOT}/skills/humanizer/SKILL.md`
-- [ ] Apply humanizer checklist to ALL generated text
-- [ ] Sentence lengths vary naturally
-- [ ] Specific over inflated language
-
-### Step 9: Skills Form Mapping (for application forms)
-
-When filling an application form's skills field:
-
-- [ ] Extract exact keywords from JD first
-- [ ] Verify EACH keyword against the user's actual experience
-- [ ] Include only skills with real, demonstrable experience
-- [ ] Flag marginal skills and ask before including
-- [ ] Never add skills that appear in JD but NOT in profile
-- [ ] Format: comma-separated list
+### 8. Skills fields on forms
+- [ ] Only skills the user has really used
+- [ ] Borderline skills flagged and asked about
+- [ ] No skill added just because the JD lists it
 
 ---
 
-## RESUME OUTPUT SPECIFICATION
+## AFTER THE RESUME CHANGES: clean up the old copies
 
-### Header Format
+A better resume does not fix the copies already out in the world. Remind the user after any change to the canonical:
+- **Job portals** (Naukri, LinkedIn, iimjobs, Instahyre and others) still hold the old file and old profile fields. Update them.
+- **Company careers sites** keep a saved profile from earlier applications. It fills the next application for you, with old facts. Update or delete it before applying again.
+- **Re-uploading a resume can overwrite fields** the user fixed by hand. Upload first, then fix fields, then read everything back.
+- **Keep the never-claim list next to where you copy and paste from.** A rule is only as strong as its distance from the moment of use.
 
-```
-{{FULL NAME}}
-{{City}}, {{Country}} | {{email}} | {{phone}}
-LinkedIn: {{linkedin URL}} | Portfolio: {{portfolio URL}}
-```
+## NEVER MASS AUTO-APPLY
 
-Both LinkedIn and Portfolio must be clickable hyperlinks.
-
-### Summary Template (3-4 lines — Narrative Anchor)
-
-**Purpose:** Establish WHO the user is and HOW they work. Lead with strongest credential. Minimal metrics.
-
-**Structure:** Credential + current title + approach/methodology + scope hint.
-
-**Default (Platform Leader anchor):**
-
-```
-{{Positioning tagline — 3-5 words pipe-separated}}
-
-{{Credential}} and {{Current Title}} at {{Company}}. {{2-3 sentences describing
-HOW you work — methodology, not what you do. Use first person. Read it aloud:
-does it sound like a human or a press release?}}
-{{One scope-hint sentence — team size, market count, headline metric.}}
-```
-
-The reference files have company-type-specific summary variants. Adapt the language to match the JD's tone (more technical for AI, more business for fintech).
-
-### Expertise Section (immediately after Summary)
-
-**Purpose:** ATS keyword row. Recruiters and ATS systems scan skills first.
-**Format:** Single line or two lines max, pipe-separated.
-
-```
-EXPERTISE
-{{Keyword 1}} | {{Keyword 2}} | {{Keyword 3}} | {{Keyword 4}} | {{Keyword 5}} |
-{{Keyword 6}} | {{Keyword 7}} | {{Keyword 8}} | {{Keyword 9}}
-```
-
-**Customize per JD:** Swap in exact keywords from the job description where the user has real experience. Mirror the JD's exact phrasing where possible.
-
-### Professional Experience — Bullet Structure
-
-**Format:** Natural narrative prose with bold theme prefix. STAR woven implicitly — never labeled.
-
-**Section heading:** "PROFESSIONAL EXPERIENCE"
-
-**Bullet length guidance:**
-
-- Senior roles: 40-55 words; STAR depth implicit
-- Early career: single compact line, 12-20 words
-
-**Example structure (replace bracketed content with user's actual experience):**
-
-```
-{{Current Title}} | {{Current Company}} | {{Start month/year}} - Present
-{{One-line italic product description — what the product is, key scale metric}}
-
-- {{Theme prefix in bold}}: {{Context that explains why this work mattered.
-  Action you took with method (not just outcome). Result with verified metric
-  from profile.}} 40-55 words.
-
-- {{Theme prefix}}: {{Same structure — context, action with method, result.}}
-
-[3-5 bullets per senior role]
-```
-
-### Early Career — Single Compact Bullet
-
-**Format:** roleHeader (title, company, month+year range) + one single-line bullet (12-20 words). NO depth, NO STAR treatment.
-
-```
-{{Title}} | {{Company}} | {{Date range}}
-- {{One-line achievement with verified metric.}}
-```
-
-### Side Projects / AI Product Building Section
-
-**Always after Professional Experience.**
-
-```
-AI PRODUCT BUILDING (or SIDE PROJECTS — pick what matches user's portfolio)
-{{One-line framing about why these projects exist — keep technical edge, ship daily, etc.}}
-
-- {{Project name}}: {{Problem solved + tech stack hint + concrete result}}
-- {{Project name}}: {{Same structure}}
-- {{Project name}}: {{Same structure}}
-
-Tech: {{Stack categorized — LLMs | automation | data | integrations}}
-```
-
-### Education
-
-```
-EDUCATION
-{{Institution}} | {{Degree}} | {{Years}} | {{Honors if any}}
-{{Institution}} | {{Degree}} | {{Years}} | {{Location}}
-```
-
-### Certifications (5 max, categorized)
-
-```
-CERTIFICATIONS
-{{Category 1}}: {{Cert 1}} | {{Cert 2}} | {{Cert 3}}
-{{Category 2}}: {{Cert 4}} | {{Cert 5}}
-```
-
-### Recognition (aggregate with prestige framing)
-
-**Always lead with the pattern (consecutive years, top-X) and name the prestigious-sounding award specifically. Do NOT list cute internal award names that read odd externally.**
-
-```
-RECOGNITION
-{{Pattern statement — e.g., "Company top performer recognition X consecutive years
-({{years}}), including the {{prestigious award name}} {{N}} times ({{years}}) —
-the company's highest individual contribution award."}}
-{{Other recognition — alumni boards, external awards}}
-```
+Do not help the user send applications in bulk or through auto-apply tools. They carry a risk of account bans, they send generic applications under the user's name, and senior hiring managers notice. Use this skill to make each application specific and true. Volume is not the goal; the right channel is (see `career-tools.md`).
 
 ---
 
-## COVER LETTER SPECIFICATION
+## COVER LETTER
 
-### Format
+### Shape (about 250 to 300 words)
+- **Paragraph 1, why this move:** a specific observation about the company's product, market or news, and the user's strongest credential.
+- **Paragraph 2, how the user works:** method, not a list.
+- **Paragraph 3, two proof points told fully:** what was wrong, what the user did, the result as a raw pair.
+- **Paragraph 4, direct close:** with phone number.
 
-- **Length:** 250-300 words
-- **Tone:** Confident, specific
-- **Structure:** Narrative arc (not checklist)
+The forward test: paragraph 1 must make sense to someone who has never met the user.
 
-### Narrative Arc (preferred — scores 9/10 vs 7/10 for checklist)
-
-- **Para 1 — WHY this move:** Honest motivation for why this company makes sense. Open with a specific product/market observation; include strongest credential naturally.
-- **Para 2 — What you bring:** Connected story with method. Research first, strategy, iterate on data. Weave credential naturally (if not in para 1).
-- **Para 3 — Specific JD mapping:** 2 proof points told with depth, not 3 points told thin. Show the journey (diagnosed X, did Y, result Z).
-- **Para 4 — Direct close:** Phone number required. No passive language.
-
-### Strong openers
-
-- "I build products in markets where there are zero users and zero playbook."
-- "I don't just strategize about AI — I ship it."
-- "I build the same type of product you're building."
-- "When [COMPANY NEWS], I recognized a challenge I've solved before."
-
-### Strong closes (MUST include phone)
-
-- "Let's connect — {{phone}}."
-- "Call me on {{channel}}: {{phone}}."
-- "Happy to discuss in detail: {{phone}}."
-
-### FORBIDDEN closes
-
-- "I'd welcome a conversation about..." (passive — FORBIDDEN)
-- "I am exploring opportunities..."
-- "Please feel free to reach out..."
-- "Happy to discuss..." (without phone number)
-- "Looking forward to discussing how I can contribute..." (generic)
+### Closes
+Good: "Let's speak this week: {{phone}}." / "I can walk you through this in detail: {{phone}}."
+Banned: "I'd welcome a conversation", "I am exploring opportunities", "Please feel free to reach out", "Happy to discuss" with no phone number, "Looking forward to discussing how I can contribute".
 
 ### Template
-
 ```
 [Date]
 
-Dear {{Hiring Manager / Hiring Team}},
+Dear {{Hiring Manager's name, or Hiring Team}},
 
-{{PARA 1 — WHY this move, 3-4 sentences. Specific product/market observation.
-Include strongest credential.}}
+{{PARA 1: why this company, 3 to 4 sentences, strongest credential.}}
 
-{{PARA 2 — What you bring, 3-4 sentences. Method, not list.}}
+{{PARA 2: how the user works, 3 to 4 sentences.}}
 
-{{PARA 3 — Two proof points with depth. Situation → action → result.}}
+{{PARA 3: two proof points, each with situation, action and a raw-pair result.}}
 
-Let's connect — {{phone}}.
+Let's speak this week: {{phone}}.
 
 {{Full Name}}
-{{phone}} | {{email}}
-{{LinkedIn}} | {{Portfolio}}
+{{phone}} | {{email}} | {{LinkedIn}}
 ```
 
-### Generic Cover Letter (for network forwarding)
-
+### Network letter (for friends and alumni to forward)
 ```
-Dear Friends and Network,
+Dear friends,
 
-I'm exploring my next role and would appreciate your help. After {{N years}} at
-{{Current Company}} {{brief scope description}}, I'm seeking senior product roles.
+I'm looking for my next role and would value your help. I have spent {{N}} years in
+{{function}}, most recently as {{title}} at {{company}}, where {{one-line scope}}.
+{{If true: I can join immediately.}}
 
 What I'm looking for:
-- {{Role types — e.g., "Senior PM / Director of Product / Principal PM / Head of Product"}}
-- {{Company categories — e.g., "AI-first companies, Fortune 500, or GCCs"}}
-- {{Domains — e.g., "Consumer platforms, B2B2C, or Fintech"}}
+- {{Role types from me/targets.md}}
+- {{Company types}}
+- {{Cities or remote}}
 
 What I bring:
-- {{Headline win 1 with verified metric}}
-- {{Headline win 2}}
-- {{Headline win 3}}
-- {{Headline win 4}}
+- {{Proof point 1, raw pair}}
+- {{Proof point 2}}
+- {{Proof point 3}}
 
-If you know of relevant opportunities or people I should talk to, I'd be grateful
-for an introduction. Feel free to forward this note.
+If you know a relevant opening, or someone I should speak to, an introduction would
+mean a lot. Please feel free to forward this note.
 
 Best,
 {{First name}}
 {{phone}} | {{email}} | {{LinkedIn}}
 ```
+("Please feel free to forward" is fine here. It is an instruction to friends, not a passive close.)
 
 ---
 
-## COMPANY-SPECIFIC STRATEGIES
+## WHAT TO LEAD WITH, BY ROLE TYPE
 
-For each archetype: what to lead with, where to place the side-projects section, and the interview angle to rehearse.
+Read the "lead with" line for the user's archetype in `me/targets.md`. If it is missing, use `function-archetypes.md`. Then:
+- Put the bullet that best proves that line first in the most recent role.
+- Make sure the summary's scope sentence points at it.
+- In the cover letter, use it as one of the two proof points.
 
-### For AI Companies (Anthropic, OpenAI, Google AI, etc.)
-
-**Lead with:** Shipped-AI achievements in Experience, side AI projects, AI certifications, hands-on building philosophy.
-
-**Resume order:** AI / Side Projects after Experience (credibility first). Shipped-AI achievements prominent in Experience bullets. Portfolio link in header.
-
-**Interview angle:** Speak to the gap between AI capabilities and real product value. Show how you've crossed it personally.
-
-### For Consumer Scale (Google, Meta, Netflix, Flipkart, etc.)
-
-**Lead with:** Headline scale metric, growth multipliers, multi-market scope (if applicable).
-
-**Interview angle:** Both 0-to-1 (greenfield market entry) AND 1-N (scale-up) experience. Specific examples of moving needle on a platform that's already live.
-
-### For Enterprise / B2B (Atlassian, Salesforce, Microsoft, etc.)
-
-**Lead with:** Fortune 500 / enterprise partnerships, regulatory expertise (if applicable), B2B2C platform model.
-
-**Resume order:** Partnership work folded into Experience bullets (no standalone section). Emphasize partnership complexity, stakeholder management, compliance expertise.
-
-**Interview angle:** Distribution thinking (selling through partners to reach end users), enterprise procurement, ability to land partner-defined outcomes.
-
-### For Fintech (Stripe, Razorpay, PhonePe, etc.)
-
-**Lead with:** GMV / TPV / payments work, payment gateway integrations, settlement / reliability metrics, bank partnerships.
-
-**Interview angle:** Building trust in a financial context (especially if the user built fintech inside a non-fintech company — that's harder).
-
-### For Telcos (Deutsche Telekom, Verizon, T-Mobile, SoftBank, Vodafone, etc.)
-
-**Lead with:** Direct telco partnerships, OEM + Telco integration experience, B2B2C distribution model, engagement / lock-screen / connectivity products.
-
-**Resume approach:** Summary mentions OEM/telco partnerships; Experience bullets emphasize telco work; product description uses explicit category match.
-
-### For Director+ Roles
-
-**Lead with:** Team building (X to N PMs), cross-functional leadership, strategic influence (any company-direction story), P&L language (GMV, ARPU, unit economics).
-
-**Interview angle:** Director-level impact = shaping company direction, not just executing. Strategic insights that changed where the company invested.
+For senior or leadership roles in any function, also lead with: the size of what the user ran, the people they built or developed, and one decision that changed the direction of the business. Only if each is true and in `me/profile.md`.
 
 ---
 
-## SOURCE OF VERIFIED METRICS
+## WHERE NUMBERS COME FROM
 
-Every numeric claim in a generated resume MUST trace to a row in `YOUR_PROFILE.md`'s verified-metrics tables. If a metric is not in those tables:
+Every number in a generated document must trace to a row in `me/profile.md`. If it does not:
+1. Do not use it.
+2. Ask the user whether to add it, with where it came from, or leave it out.
+3. If they add it, update `me/profile.md` in the same step.
 
-1. Do NOT use it.
-2. Ask the user whether to add it (with source) or omit it from the bullet.
-3. If the user adds it, update `YOUR_PROFILE.md`'s verified-metrics table at the same time.
-
-**Every claim traces to a source.** The verified-metrics table is a table of claims each traced to where it was verified — a profile row, a canonical-resume bullet, or explicit user input. Two rules keep it from rotting:
-
-- **When a metric is corrected, correct it in EVERY copy of YOUR data in the same pass** — the profile's verified-metrics table, your canonical resume, and any prior drafts in `output/` you intend to reuse. All of those live in git-ignored files, and that is exactly where corrections belong: NEVER write your corrected real metric into this tracked SKILL.md — its examples are fictional teaching content and stay fixed (this file is committed, so anything you write here would be published if the repo is pushed). A stale copy left behind in your data becomes the next self-reinforcing error (it will be inherited by the next resume and re-verified against itself).
-- **On a contested factual METRIC (the profile vs the canonical resume vs a prior draft): do not silently pick one** — not even the generic. Re-derive from the most primary source available, fix all copies in your git-ignored data files, and flag the conflict to the user. (This is the metric half of the STEP 0 conflict rule; FORMAT/layout/voice disagreements resolve the other way — the generic resume wins.)
+When a number is corrected, correct it in every copy of the user's data in one pass: `me/profile.md`, the canonical resume, and any draft in `output/` they plan to reuse. Never write the user's real numbers into this skill file or any file under `${CLAUDE_PLUGIN_ROOT}`.
 
 ---
 
 ## VERSION HISTORY
 
-- **v2.0** (Template refresh): Ported the generic mechanisms that evolved upstream: STEP 0 canonical-artifact-first generation (BLOCKING), generic-resume-as-authoritative-benchmark banner (mirror + render + diff; never copy a prior build script as spec; generic wins on conflict), and anti-self-reinforcing metric rules (unit labels stay attached; a metric's guard-rule is never its own source; corrections propagate across your git-ignored data files in one pass, never into this tracked skill).
-- **v1.0** (Template): Generic version extracted from a real director-PM job search workflow. All personal data replaced with placeholders. Methodology preserved verbatim.
-
----
-
-**END OF SKILL**
+- **v3.0:** Works for any function, not only product management. User data moved to the user's job-search folder (`me/`, `wiki/`, `output/`). Never-claim list read before writing. Raw before-and-after numbers instead of derived percentages. Overstatement audit after every keyword pass. Career-switcher word mapping. Certifications rotate by role. Bullet length set per function. Clean-up of portal copies and saved company profiles. No mass auto-apply. A plain path that never asks the user to install software. Master found as .docx, .pdf or .md. Final claim audit runs on the exported files after the humanizer pass.
+- **v2.0:** Canonical-first generation; metric rules that stop wrong numbers repeating.
+- **v1.0:** First public template.

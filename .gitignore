@@ -14,7 +14,7 @@ node_modules/
 # committed `*.example.md` placeholder skeleton; you copy that to the real
 # filename here and fill the copy. These real filenames are git-ignored, so the
 # documented happy path can never commit your real data to a public repo.
-# (To version your filled files, keep the whole clone in a PRIVATE standalone repo — not a fork; see README "Privacy".)
+# (To version your filled files, keep the whole clone in a PRIVATE standalone repo, not a fork; see README "Privacy".)
 
 # The structured tracker + generated analysis reports (example: applications.example.md)
 references/applications.md
@@ -29,7 +29,7 @@ skills/resume-customizer/references/detailed-context.md
 skills/resume-customizer/references/story-bank-index.md
 skills/resume-customizer/references/interview-prep.md
 
-# Your maintained canonical generic resume (a real .docx/.pdf you drop in — see
+# Your maintained canonical generic resume (a real .docx/.pdf you drop in, see
 # resume-customizer STEP 0). Personal, never committed.
 references/generic-resume.docx
 references/generic-resume.pdf
@@ -39,7 +39,7 @@ references/generic-resume.pdf
 # `output/` and holds your real name, history, and the target company. The whole
 # directory is git-ignored (only its committed README survives), so a `git add .`
 # can never stage a generated application. The filename patterns below are a
-# backstop — they keep a generated doc out of git even if you save it elsewhere.
+# backstop, they keep a generated doc out of git even if you save it elsewhere.
 output/*
 !output/README.md
 *_Resume_*.docx
@@ -47,6 +47,30 @@ output/*
 *_Resume_*.pdf
 *_CoverLetter_*.pdf
 
-# Any file you rename with a .local.md suffix is also kept out of git — use this
+# Any file you rename with a .local.md suffix is also kept out of git, use this
 # for any extra personal copy you don't want committed.
 *.local.md
+
+# ── v3: your job-search folder layout (see references/workspace-layout.md) ───
+# In v3 your data lives in your own Job Search folder, not in the plugin. These
+# rules are a backstop in case someone opens a clone of this repo itself as
+# their job-search folder. Each folder below holds real personal data.
+me/
+sources/
+wiki/
+rounds/
+_private/
+lessons/
+
+# A root CLAUDE.md written by onboard-me holds your name, status and confirmed
+# facts. The repo ships no root CLAUDE.md, so ignoring it is safe.
+/CLAUDE.md
+
+# Resumes and LinkedIn PDFs dropped at the top of the folder. The repo ships
+# none of these at its root.
+/*.pdf
+/*.doc
+/*.docx
+/*.rtf
+/*.odt
+/*.pages
