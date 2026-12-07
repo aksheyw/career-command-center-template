@@ -1,417 +1,266 @@
-# Career Tools — Template
+# Career tools: method
 
-**Purpose:** Outreach templates, salary negotiation, LinkedIn optimization, reference management, counter-offer handling, 90-day plans.
-**Use when:** Networking, applying, negotiating offers.
+**Purpose:** outreach templates, pay talks, references, LinkedIn, offers and 90-day plans.
+**This file holds method only.** Your own details come from your job-search folder, `${CLAUDE_PROJECT_DIR}`:
+- name, phone, LinkedIn, titles, verified numbers: `me/profile.md`
+- target roles and cities: `me/targets.md`
+- pay (current, target, floor) and your reference contacts: `_private/`
+
+Never type your real pay, numbers or contacts into this file. It sits in the plugin folder and is replaced on every update.
+
+---
+
+## WHERE TO SPEND YOUR TIME
+
+Channel matters more than polish.
+- **Recruiters and headhunters** turn applications into interviews far more often than job boards.
+- **A referrer who actively speaks up for you** is a warm route. A name-drop or a forward on an alumni list usually behaves like a cold application.
+- **Cold applications on job boards** convert least. Cap them. Apply early, on the company's own careers site where possible, and pair each one with a human route.
+- **Track the source of every application** (recruiter, referral with a warm intro, referral without one, company career site, job board). After 20 or so, count which route produced calls.
 
 ---
 
 ## OUTREACH TEMPLATES
 
-All templates use `[NAME]`, `[COMPANY]`, `[ROLE]`, `[SPECIFIC]` as placeholders to fill in. Pull your name, phone, LinkedIn, and portfolio from `${CLAUDE_PLUGIN_ROOT}/references/YOUR_PROFILE.md` when generating.
+Placeholders: `[NAME]`, `[COMPANY]`, `[ROLE]`, `[SPECIFIC]`. Fill the user's details from `me/profile.md`. Use only true facts. Never volunteer a weakness or a gap in a first message; if asked, answer straight.
 
-### 1. LinkedIn connection request (300 character limit)
-
+### 1. LinkedIn connection request (300 characters)
 ```
-Hi [NAME], I'm a {{your title}} at {{your company}} ({{1-line scope: product + scale}})
-exploring {{target title}} roles. Your work on [SPECIFIC] caught my attention. Would
-love to connect and learn about [COMPANY]'s product org.
+Hi [NAME], I'm a {{function and level}} with {{N}} years in {{industry}}, most recently
+{{title}} at {{company}}. Your work on [SPECIFIC] caught my eye. I'd like to connect and
+learn how [COMPANY]'s {{function}} team works.
 ```
 
-### 2. LinkedIn InMail to hiring manager
-
+### 2. Message to a hiring manager
 ```
-Subject: {{Target title}} - [COMPANY] | {{Headline result 1}}, {{Headline result 2}}
+Subject: {{Target role}} at [COMPANY] | {{one headline result, raw pair}}
 
 Hi [NAME],
 
-I noticed [COMPANY] is hiring for [ROLE]. Before applying formally, I wanted
-to share why I might be a fit:
+I saw [COMPANY] is hiring for [ROLE]. Before I apply formally, here is why I may fit:
 
-- {{Headline achievement 1 with verified metric}}
-- {{Headline achievement 2}}
-- {{Headline achievement 3}}
+- {{Result 1, raw pair with unit}}
+- {{Result 2}}
+- {{Result 3}}
 
-I'm particularly interested in [SPECIFIC COMPANY CHALLENGE/PRODUCT].
+I'm particularly interested in [SPECIFIC PROBLEM OR PRODUCT].
 
-Would a 15-minute call make sense to explore fit?
+Would a 15-minute call make sense this week?
 
-Best,
 {{First name}}
-{{phone}} | {{LinkedIn URL}}
+{{phone}} | {{LinkedIn}}
 ```
 
-### 3. Cold email to recruiter
-
+### 3. Email to a recruiter
 ```
-Subject: {{Target title}} | {{Headline scale}} | {{Current Company}}
+Subject: {{Function}} | {{level}} | {{city or remote}}
 
 Hi [NAME],
 
-I'm a {{your title}} at {{your company}} leading {{product or scope}}. I'm exploring
-{{target title}} opportunities and noticed you recruit for [COMPANY/SECTOR].
+I'm a {{function and level}} with {{N}} years in {{industries}}. Most recently I was
+{{title}} at {{company}}, {{one-line scope}}. I'm looking at senior {{function}} roles and
+noticed you recruit for [COMPANY/SECTOR].
 
-Quick background:
-- {{Achievement 1 with metric}}
-- {{Achievement 2 with metric}}
-- {{Achievement 3 with metric}}
+In brief:
+- {{Result 1, raw pair}}
+- {{Result 2}}
 - {{Strongest credential}}
 
-I'm targeting {{start window}}. Happy to share my resume if relevant roles come up.
+{{Choose one, whichever is true: "I can join immediately." / "My notice period is N weeks."}}
+Happy to send my resume for any relevant role.
 
-Best,
 {{Full name}}
-{{phone}} | {{LinkedIn URL}}
+{{phone}} | {{LinkedIn}}
 ```
+Use "senior {{function}} roles" rather than one exact title. Recruiters route by fit, and a narrow title closes doors.
 
-### 4. WhatsApp / direct message to warm contact (alumni, friend, ex-colleague)
+**First reply to an agency recruiter who contacts you:** interest, why, availability. Save your questions for after you are shortlisted.
 
+### 4. WhatsApp or direct message to a warm contact (alumni, friend, ex-colleague)
 ```
-Hi [NAME], hope you're doing well!
+Hi [NAME], hope you're well!
 
-Quick ask - I'm exploring {{target title}} roles and noticed [COMPANY] is hiring.
-Since you're at [COMPANY/CONNECTED TO COMPANY], would you be open to:
-a) A quick chat about the role/team, or
-b) Referring me if you think it's a fit?
+{{If someone suggested you: "[REFERRER] suggested I reach out."}} I'm looking at
+{{target role}} roles and saw [COMPANY] is hiring. If you think there's a fit, could you:
+a) tell me a bit about the team, or
+b) refer me?
 
-Happy to share my background: {{N}} yrs PM, currently {{title}} at {{company}}
-({{scope}}), led {{headline metric}}, {{strongest credential}}.
+In brief: {{N}} years in {{function}}, most recently {{title}} at {{company}}, {{one
+result}}.
 
-No pressure either way - appreciate any guidance!
+No pressure either way. Thank you!
 ```
+Keep it short. Lead with who suggested you. Make it easy to say no. Do not assume someone who helped you once will help again; prefer people who have offered recently.
 
-### 5. Follow-up after no response (1 week later)
-
+### 5. Follow-up after no reply (one week later)
 ```
-Subject: Re: [Original Subject] - Quick follow-up
+Subject: Re: [Original subject]
 
 Hi [NAME],
 
-Following up on my note from last week. I understand you're busy - just wanted
-to confirm this landed.
+Following up on my note from last week, in case it got buried. Happy to speak whenever
+suits you, or if the timing is wrong, no problem at all.
 
-Happy to connect whenever convenient, or if this isn't the right time, no
-worries at all.
-
-Best,
 {{First name}}
 ```
+If the first contact came through a referrer, put the referrer's name in the subject, so the warm route is not lost.
 
-### 6. Thank you after interview
-
+### 6. Thank-you after an interview
 ```
-Subject: Thank you - [ROLE] conversation
+Subject: Thank you, [ROLE] conversation
 
 Hi [NAME],
 
-Thank you for the conversation today about [ROLE]. I enjoyed learning about
-[SPECIFIC TOPIC DISCUSSED].
+Thank you for today's conversation about [ROLE]. Your point about [SPECIFIC TOPIC] stayed
+with me, because {{a true, specific reason}}.
 
-Our discussion reinforced my excitement about [COMPANY] - particularly
-[SPECIFIC THING THAT RESONATED].
+{{One line linking a real result of yours to a problem they described.}}
 
-I'm confident my experience in [RELEVANT ACHIEVEMENT] would translate well
-to [THEIR CHALLENGE].
+I'd like to take this forward. What are the next steps?
 
-Looking forward to next steps.
-
-Best,
 {{First name}}
 ```
 
 ---
 
-## SALARY NEGOTIATION
+## PAY TALKS
 
-> **Your real numbers live in `YOUR_PROFILE.md` (git-ignored), not here.** This is committed methodology —
-> it holds the scripts and principles, not your data. Your **current compensation** table and your **stated
-> target** both live in `YOUR_PROFILE.md` → "Job Search Status" (Current compensation / Target compensation),
-> along with your leverage note (the "Key point" field). Pull them from there when generating a negotiation
-> brief; never type your real comp into this tracked file. The `salary-negotiate` skill reads current + target
-> from `YOUR_PROFILE.md` and the company-type calibration below from here.
+Your numbers live in `${CLAUDE_PROJECT_DIR}/_private/`. The `salary-negotiate` skill reads them from there. This section holds the method only.
 
-### Target compensation — company-type calibration (methodology scaffold)
+### Principles
+1. **Ask for their range first.**
+2. **If pressed, give a range,** not one number.
+3. **Never name a number you cannot explain** if asked "how did you get to that?". Argue from the role's scope and the market, not from made-up arithmetic.
+4. **Negotiate more than base:** joining bonus, variable pay, equity, title, start date, location.
+5. **Only mention other offers if they are real.**
+6. **Do not put a floor in writing** before the first written offer.
 
-A rough calibration of where each company type tends to land, so you can sanity-check an offer. These are
-**illustrative buckets, not your data** — your actual stated target lives in `YOUR_PROFILE.md`. Re-theme the
-buckets if you adapt the methodology to a different geography.
-
-| Company Type | Where comp tends to land |
-|--------------|--------------------------|
-| MNCs / Big Tech | Highest base + liquid equity; structured bands, base less negotiable |
-| Top Local Co's | Competitive base, ESOPs often illiquid; title more negotiable |
-| Growth-Stage Startups | Lower base, meaningful equity upside; most negotiable overall |
-
-**Key negotiation point (leverage):** your specific leverage is recorded in `YOUR_PROFILE.md` (e.g. an
-illiquid-equity argument). Pull it from there; the scripts below show how to deploy it.
-
-### When asked about salary
-
+### "What are you earning now?" (if you are employed)
 ```
-"Based on my experience leading {{your scope}} and considering my current
-{{equity structure if leverage}}, I'm targeting {{range}} total compensation.
-I'm flexible for the right role and company."
+"I'd rather focus on the value of this role than match my current package. What range
+have you set for it?"
 ```
 
-### Negotiation principles (non-negotiable)
-
-1. **Never give a number first** — always ask for their range first
-2. **When pressed:** Give a range, not a single number
-3. **Always negotiate:** Base, signing, equity, title
-4. **Leverage:** Multiple processes = stronger position (only mention if true)
-5. **Illiquid equity argument (if applicable):** "My current equity is illiquid - I'd need liquid compensation or publicly-traded equity to offset"
-
-### What to negotiate beyond base salary
-
-| Item | Negotiable? | Notes |
-|------|-------------|-------|
-| Base salary | Yes | 10-20% room usually |
-| Signing bonus | Yes | Cover unvested forfeit |
-| Equity / RSUs | Yes | Ask for refresh schedule too |
-| Title | Sometimes | {{Target title vs offered title}} |
-| Start date | Yes | Can negotiate notice-period buyout |
-| Remote / Hybrid | Often | Depends on company policy |
-
-### Handling "What are you making now?"
-
+### "What were you earning?" (if you are between jobs)
 ```
-"My current compensation includes a significant {{equity component}} that's
-illiquid - it's {{pre-IPO / private / restricted}}. So the paper value isn't
-meaningful for comparison. I'm focused on the total value of THIS opportunity,
-not matching my current package dollar-for-dollar. What's the range for this role?"
+"My last package was in line with the market for a {{level}} {{function}} role. For this
+role I'm looking at {{range from _private/}}, based on its scope. What range have you set?"
 ```
+Use the range only if it is in `_private/` and you can defend it.
+
+### What can be negotiated
+
+| Item | Often negotiable? | Note |
+|---|---|---|
+| Base pay | Yes | |
+| Joining bonus | Yes | Useful to cover a lost bonus or a gap |
+| Variable pay or equity | Yes | Ask how and when it pays out |
+| Title | Sometimes | |
+| Start date | Yes | Between jobs: an early start is a plus; say so |
+| Remote or hybrid | Often | |
 
 ---
 
-## REFERENCE MANAGEMENT
+## REFERENCES
 
-### Who to use (3-4 references)
+### Who to ask (3 or 4)
+1. A former manager, if the relationship is good.
+2. A more senior stakeholder.
+3. A peer from another team.
+4. Someone who reported to you.
 
-1. **Direct manager** (if relationship is good)
-2. **Skip-level manager** or senior stakeholder
-3. **Cross-functional peer** (Engineering, Design, or Business)
-4. **Direct report** (shows leadership style)
+Keep their names and contact details in `_private/`. Never write them into a file inside the plugin.
 
-### Your actual reference list — keep it in `YOUR_PROFILE.md` (git-ignored)
+### How to prepare them
+1. Ask permission first.
+2. Tell them which role it is.
+3. Share two or three results you would like them to mention.
+4. Send them the JD.
 
-Your real reference contacts are private data — names, relationships, and who can speak to what. Keep them in
-`YOUR_PROFILE.md` → "References" (git-ignored), or in any `.local.md` file. **Never list them in this committed
-methodology file.** The guidance above (who to use) and below (how to prepare, when to provide) is the reusable
-part; your named contacts are not.
-
-### How to prepare references
-
-1. Ask permission first
-2. Share the role you're applying for
-3. Share 2-3 achievements you want them to highlight
-4. Give them the JD so they can tailor
-
-### When to provide
-
-- NOT upfront (don't put on resume)
-- When asked (usually final round)
-- Say: "Happy to provide references — would you like them now or after next round?"
+### When to give them
+Not on the resume. When asked, usually near the final round: "Happy to share references. Would you like them now or after the next round?"
 
 ---
 
-## LINKEDIN PROFILE OPTIMIZATION
+## LINKEDIN
 
-### Headline (120 characters max)
-
+### Headline (about 220 characters)
 ```
-Recommended: {{Current title}} | {{Scale}} | {{Differentiator}} | {{Credential}}
-```
-
-### About section (first 3 lines visible — make them count)
-
-```
-{{2-3 sentences that anchor who you are. Match your resume Summary's tone.}}
-
-Key achievements: {{Win 1}} | {{Win 2}} | {{Win 3}} | {{Partnerships if relevant}}
-
-{{Optional sentence about side AI projects / GitHub work / other proof.}}
-{{Portfolio URL}}
-
-{{Credential line — degree / cert}} | {{Years of experience}}
-
-Open to {{Target title}} opportunities at {{target categories}}.
+{{Function and level}} | {{industry or scale}} | {{what sets you apart}} | {{credential}}
 ```
 
-### Experience section
+### About section (the first three lines show without a click)
+```
+{{Two or three sentences on who you are and how you work. Same tone as your resume summary.}}
 
-- Mirror resume bullets
-- Use ATS keywords
-- Add media (presentations, articles) if available
+What I've done: {{result 1}} | {{result 2}} | {{result 3}}
 
-### Featured section
-
-- Pin 1-3 best artifacts (articles, talks, projects)
-- Add credential proof (cert images, alumni board)
-- Add side projects with live URLs
+{{Credential}} | Open to {{target roles}} in {{cities or remote}}.
+```
 
 ### Settings
+- "Open to Work": recruiters only, or public, your choice.
+- Job titles: two to four that match `me/targets.md`.
+- Locations: as in `me/targets.md`.
 
-- "Open to Work" → ON (visible to recruiters only)
-- Target: {{Your target titles}}
-- Locations: {{Your acceptable locations}}
-
----
-
-## COUNTER-OFFER HANDLING
-
-### Context
-
-If your current manager has been told you're leaving, a counter-offer is possible. Plan the response before you receive one.
-
-### If your current company counters
-
-**Typical counter:**
-
-- 20-30% raise
-- Title bump
-- Expanded scope
-- Retention bonus
-
-**How to evaluate:**
-
-1. Why were you looking in the first place? (Stagnation? Ceiling? Scope?)
-2. Does the counter fix the root cause? (Usually not — same org, same ceiling)
-3. Statistic worth knowing: ~80% of people who accept counter-offers leave within 18 months
-
-### Recommended response
-
-```
-"I appreciate the counter-offer and my time at {{current company}}. However, my
-decision to move was about {{growth / scope / new challenges}}, not compensation.
-The company I'm joining offers {{specific thing}} that addresses what I'm
-looking for. I've made my commitment and will honor it."
-```
-
-### Notice-period negotiation
-
-- Current: {{Your notice period}}
-- Options:
-    - Buyout by new company (ask them for a signing bonus to offset)
-    - Early release by current company (use accumulated goodwill)
-    - Unused PTO offset
-- Ask new company: "Would you consider a signing bonus to offset notice-buyout costs?"
+### Skills tags
+Tags attract matching inbound messages. Tag the skills you want to be found for, not every skill you have.
 
 ---
 
-## 90-DAY PLANS (COMPANY-TYPE SPECIFIC)
+## ONLY IF YOU ARE STILL EMPLOYED: counter-offers and notice
 
-Pick the matching template when prepping for interviews where a 90-day plan is requested.
+Skip this section if you are between jobs.
 
-### For AI Companies
-
+### If your employer makes a counter-offer
+Ask: why did I start looking? Does this offer fix that, or only the pay? If you decline:
 ```
-DAYS 1-30: IMMERSE
-- Shadow 5 customer / user calls to understand AI use cases
-- Map current model capabilities vs product gaps
-- Build relationship with ML / Research leads
-- Ship one small AI feature to understand the deployment pipeline
-
-DAYS 31-60: IDENTIFY
-- Present "3 opportunities" doc to leadership
-- Own one 0-to-1 AI feature end-to-end
-- Establish product-ML collaboration rhythm
-- Define success metrics for AI features (not just usage — value delivery)
-
-DAYS 61-90: ACCELERATE
-- Launch identified feature with measurable impact
-- Present product strategy recommendations to exec team
-- Build hiring plan for team expansion
-- Establish quarterly OKR framework
+"Thank you, I value my time here. My decision is about {{scope / growth / the kind of
+work}}, not pay. I've committed to the new role and I'll keep that commitment."
 ```
 
-### For Consumer Scale Companies
-
-```
-DAYS 1-30: IMMERSE
-- Deep-dive into growth metrics (DAU, retention, engagement)
-- Map user journey and drop-off points
-- Meet 10 users directly (not just data)
-- Understand experimentation infrastructure
-
-DAYS 31-60: IDENTIFY
-- Run 3 A/B tests on high-impact areas
-- Present "quick wins" roadmap to leadership
-- Own one growth initiative end-to-end
-- Build cross-functional relationships (Growth, Data, Engineering)
-
-DAYS 61-90: ACCELERATE
-- Show measurable metric improvement in owned area
-- Present 6-month product strategy
-- Establish experimentation cadence (weekly shipping)
-- Define team structure needs
-```
-
-### For Enterprise / B2B
-
-```
-DAYS 1-30: IMMERSE
-- Shadow 5 enterprise sales calls
-- Map current product gaps from customer feedback
-- Understand enterprise procurement and compliance needs
-- Build relationships with Sales, CS, and Engineering leads
-
-DAYS 31-60: IDENTIFY
-- Present customer-validated roadmap priorities
-- Own one customer-requested feature
-- Establish product-sales feedback loop
-- Define success metrics (NRR, adoption, CSAT)
-
-DAYS 61-90: ACCELERATE
-- Ship feature with customer validation
-- Present product strategy to leadership
-- Establish quarterly planning with sales alignment
-- Build hiring plan if applicable
-```
-
-### For Fintech
-
-```
-DAYS 1-30: IMMERSE
-- Understand payment / transaction flows end-to-end
-- Map compliance requirements (regional regulators, PCI-DSS, etc.)
-- Meet with risk, compliance, and ops teams
-- Understand unit economics (take rate, fraud rate, processing margin)
-
-DAYS 31-60: IDENTIFY
-- Present "payment success improvement" or "TPV growth" roadmap
-- Own one conversion / reliability initiative
-- Establish metrics framework (TPV, success rate, latency)
-- Build relationships with bank / partner teams
-
-DAYS 61-90: ACCELERATE
-- Show measurable improvement in success rate or TPV
-- Present product strategy to leadership
-- Establish operational excellence cadence
-- Define team and infrastructure needs
-```
-
-### For Telcos
-
-```
-DAYS 1-30: IMMERSE
-- Map telco partnership landscape and integration patterns
-- Understand existing product and revenue models
-- Meet key telco relationship stakeholders
-- Assess product gaps and partner feedback
-
-DAYS 31-60: IDENTIFY
-- Identify partnership expansion opportunities
-- Understand telco-specific compliance requirements
-- Assess distribution model optimization
-- Build relationships with partner product teams
-
-DAYS 61-90: ACCELERATE
-- Propose new partnership or deeper integration
-- Build business case with revenue impact
-- Establish partnership product roadmap
-- Define success metrics (ARPU, deployment, engagement)
-```
+### Notice period
+- Ask the new company whether a joining bonus can cover a notice buyout.
+- Ask your employer for an early release, offering a clean handover.
+- Check whether unused leave can offset part of the notice.
 
 ---
 
-**For interview preparation frameworks, see: `interview-prep.md`**
-**For STAR stories, see: `star-stories.md`**
+## 90-DAY PLANS
+
+Some rounds ask for a 30-60-90 day plan. Use this shape, then fill it with your function's work. Base it on what the interviewers told you, not on guesses.
+
+```
+DAYS 1-30: LEARN
+- Meet the key people: your team, your manager's peers, the main internal customers
+- Understand how the numbers that matter are measured today
+- Find two or three early problems people agree on
+
+DAYS 31-60: CHOOSE
+- Share a short "what I've found and what I propose" note
+- Take ownership of one visible piece of work
+- Agree how success will be measured
+
+DAYS 61-90: DELIVER
+- Show a first measurable result on that piece of work
+- Present a six-month plan
+- Say what the team needs (people, tools, budget)
+```
+
+### What to put in each phase, by function
+
+| Function | Days 1 to 30 | Days 31 to 60 | Days 61 to 90 |
+|---|---|---|---|
+| Product | Talk to users, map the funnel, learn the data | Pick one problem, plan a test | Ship it, show the before-and-after |
+| Sales | Learn the product and the top accounts, review the pipeline | Account plans, first meetings, clean up the forecast | First deals moved forward, a territory plan |
+| Finance | Learn the close, the budget and the main reports | Find one control or forecast gap | Fix it; show better accuracy or a faster close |
+| Operations | Walk the process end to end, meet the shifts or sites | Pick the biggest cost or delay | Deliver a measured improvement |
+| Consulting or strategy | Meet stakeholders, learn the priorities | Frame the top two questions, gather data | Recommend, agree next steps |
+| Marketing | Audit campaigns, channels and budget | Plan one test or campaign | Launch it, report the result |
+| HR | Meet business leaders, learn the people data | Pick one people problem (e.g. attrition) | Launch a fix, agree how to measure it |
+| General management | Meet the team, customers and the numbers | Set priorities and the operating rhythm | First results against the plan; the team you need |
+
+---
+
+**Interview frameworks:** `me/interview-prep.md` (template: `interview-prep.example.md`).
+**Stories:** `me/stories.md` (template: `star-stories.example.md`).

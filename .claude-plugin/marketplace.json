@@ -1,16 +1,31 @@
 {
   "name": "aksheyw-cct",
-  "owner": { "name": "Akshey Walia" },
-  "description": "Career Command Center — Claude Code plugin and skills for an AI-native job search workflow",
+  "owner": {
+    "name": "Akshey Walia"
+  },
+  "description": "Career Command Center: a Claude plugin for an AI-assisted job search, for mid-career professionals in any function",
   "plugins": [
     {
       "name": "career-cc",
       "source": "./",
-      "description": "Template for an AI-native job-search workflow: resume customization, JD evaluation, interview prep, outreach, salary negotiation, and application tracking. Clone into a private repo and personalize.",
-      "author": { "name": "Akshey Walia" },
+      "description": "A job-search workflow for mid-career professionals in any function. Sets up a private job-search folder from your old resume, then evaluates job descriptions, tailors resumes and cover letters, researches interviewers, runs mock interviews and debriefs, and tracks every application. Uses only your own facts.",
+      "author": {
+        "name": "Akshey Walia"
+      },
       "homepage": "https://github.com/aksheyw/career-command-center-template",
       "license": "MIT",
-      "keywords": ["resume", "career", "pm", "product-management", "job-search", "interview", "template", "claude-code"]
+      "keywords": [
+        "resume",
+        "career",
+        "job-search",
+        "interview",
+        "mock-interview",
+        "cover-letter",
+        "salary-negotiation",
+        "claude-code",
+        "cowork"
+      ],
+      "version": "3.0.0"
     }
   ]
 }

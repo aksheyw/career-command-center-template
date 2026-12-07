@@ -1,140 +1,130 @@
 # Quickstart
 
-Get from clone to your first generated resume in ~10 minutes.
+From nothing to your first tailored resume. You do not need to be technical.
 
 ## What you need
 
-- Claude Code installed ([install guide](https://docs.claude.com/claude-code))
-- A real job description (any role you might apply to)
+- A paid Claude plan: **Pro or higher**. The free plan does not include the Code tab this plugin uses.
+- The Claude desktop app, signed in. [Download it here](https://claude.ai/download).
+- Your old resume (Word or PDF). A PDF of your LinkedIn profile helps too.
+- One job description you might apply to.
 
----
+## Step 1. Install the plugin
 
-## 1. Install the plugin
+1. Open the Claude desktop app.
+2. In the left sidebar, click **Customize**, then **Plugins**. (If you see **Plugins** directly in the sidebar, click that.)
+3. Click **Add marketplace**. A marketplace is a list of plugins someone publishes.
+4. In the box that appears, type `aksheyw/career-command-center-template`. This is the plugin's address on GitHub, the website where it is published. Click the button that adds it (it may say **Add** or **Sync**).
+5. A list of plugins appears. Find **career-cc** (short for Career Command Center) and click **Install**. You should then see it marked as installed, or a switch next to it turned on.
 
-This is a Claude Code plugin in the standard format (`.claude-plugin/plugin.json` + `skills/` + `hooks/`). Pick the install path that matches how you want to use it:
+Menu names change between app versions. If a label does not match, pick the closest one.
 
-### Option A — Marketplace install (recommended, permanent)
+You do not need a terminal. If you already use one, the terminal steps are in the README.
 
-The repo ships with a `.claude-plugin/marketplace.json` so it can be installed directly from GitHub. Inside a Claude Code session:
+## Step 2. Make your Job Search folder
 
-```
-/plugin marketplace add aksheyw/career-command-center-template
-/plugin install career-cc@aksheyw-cct
-```
+1. Make a new, empty folder called `Job Search`, for example inside Documents. Do not use a downloaded copy of this plugin as your folder.
+2. Keep your old resume and your LinkedIn PDF handy. Setup makes a folder called `sources` inside `Job Search` for them. You can drag them into the chat when setup asks, or put them in that `sources` folder.
 
-The marketplace name is `aksheyw-cct` and the plugin name is `career-cc`. Once installed, skills become `/career-cc:evaluate`, `/career-cc:apply`, etc. (See `.claude-plugin/marketplace.json` for the source of these names.)
+This folder is where everything about you will live. The plugin never stores your data inside itself, because the plugin is replaced on every update. See [references/workspace-layout.md](references/workspace-layout.md) for the full layout.
 
-### Option B — Local dev install (session-only, for customizing)
+## Step 3. Open the folder in Claude
 
-For iterating on your own clone before publishing it:
+1. **Click Code.** It is at the top of the left sidebar of the Claude desktop app. The Code tab is the part of the app where Claude can read and save files in a folder on your computer. It is not only for programmers. If the sidebar shows only small pictures, hover over each one to see its name. You should now see a message box with a row of small buttons under it.
+2. **Choose "Local".** Click the first button under the message box. Pick **Local** (it means "on this computer"). If you do not see this button, skip this step.
+3. **Choose your folder.** Click the folder button next to it, choose **Open folder…**, find your `Job Search` folder and open it. You should now see `Job Search` named under the message box.
+4. **Check it.** Type `Which folder are you working in?` and press Enter. Claude should answer with a folder whose name ends in `Job Search`. If it names another folder, repeat step 3.
 
-```bash
-git clone https://github.com/aksheyw/career-command-center-template.git
-cd career-command-center-template
-claude --plugin-dir ./
-```
+When Claude asks for permission to create or change a file in your folder, allow it. That is how it saves your fact sheet and resumes.
 
-This loads the plugin for the current session only. Re-run each time. Useful while customizing — once you have a working copy, set up your own marketplace using the same `marketplace.json` pattern (point `source` to your **private** repo) and switch to Option A. For a real job search, do this customizing inside your own private repo, not a public fork — see the README "Privacy" section for why and how.
+Button names in the app change from time to time. If a label does not match, look for the closest one. Anthropic's own guide, with pictures: [Get started with the desktop app](https://code.claude.com/docs/en/desktop-quickstart).
 
-### Either way
+**Cowork** (another tab in the app, for longer tasks) may also work, but this plugin has not been tested there yet. Use the Code tab. Do not use plain Chat: Chat does not work with a folder on your computer, so the skills cannot save your files.
 
-Once installed, the plugin's session-start hook auto-loads your `references/YOUR_PROFILE.md` so every skill sees your background as canonical context.
+To check the plugin is ready, type `/` in the message box. You should see entries that start with `career-cc:`.
 
-## 2. Confirm the install: run `/career-cc:evaluate`
+## Step 4. Run setup
 
-Run it once to confirm the plugin is wired.
+Type:
 
-In Claude Code, paste a job description and ask:
+> /career-cc:onboard-me
 
-> Run `/career-cc:evaluate` on this JD: [paste here]
+Setup asks for your old resume and LinkedIn PDF first, and reads them. It asks whether your old resume should be your master resume, the one every tailored version starts from. Say yes if it is your latest. Then it asks about what is missing, one question at a time. Answer in your own words. If you do not know something, say so. It will mark it `[TO CONFIRM]` instead of guessing.
 
-If a 7-block analysis comes back with a **GO / CAUTION / SKIP** verdict, the plugin is wired. 2-3 minutes. `evaluate` lists five files it reads, and three of them are ones you create in step 3, so treat this run as a wiring check rather than a real assessment.
+When it finishes, your folder has:
 
-## 3. Minimum viable profile (3 minutes)
+- `me/profile.md`: your fact sheet. Roles, dates, what you owned, numbers you can defend, and things you must never claim.
+- `me/stories.md`: your first few interview stories.
+- `me/targets.md`: the roles, functions, industries and cities you want.
+- `CLAUDE.md`: a one-page briefing Claude reads at the start of every conversation in this folder.
+- `wiki/_hot.md`: a short note on what is happening in your search right now.
 
-First **copy each committed skeleton to its real (git-ignored) filename**, then fill the copies — never edit the `.example.md`:
+Read your fact sheet once. You do not need to open the file yourself: type `show me my fact sheet`. To fix anything, just tell Claude, for example "my start date at Northstar was March 2019, fix it in my fact sheet". Claude shows the change before it saves it. Every resume is built from this sheet.
 
-```bash
-cp references/YOUR_PROFILE.example.md references/YOUR_PROFILE.md
-cp skills/resume-customizer/references/story-bank-index.example.md skills/resume-customizer/references/story-bank-index.md
-cp skills/resume-customizer/references/star-stories.example.md skills/resume-customizer/references/star-stories.md
-```
+Short on time? Ask for the quick version (about 25 minutes, an estimate). It still collects what the next steps need: your roles and dates, contact line, a few key numbers, your targets and one story.
 
-> **Doing a real job search?** Personalize in **your own private repo** so your filled files are safe to version. A GitHub fork of a public repo is always public, so don't fork to personalize — clone this template into a brand-new private repo instead (exact commands in the README "Privacy" section). In a public repo, the real filenames (and everything the skills generate into `output/`) are git-ignored so filling them can't leak your data. Either way you fill the real filenames, not the `.example.md` ones.
+## Step 5. Check a job before you apply
 
-Open `references/YOUR_PROFILE.md`. The full template has many sections — for your first real application you only need three. Fill in the sections marked with **`⭐ MINIMUM VIABLE`**:
+Type `/career-cc:evaluate`, then a space, then paste the job description into the same message. Press Enter.
 
-1. **Contact info** — name, email, phone, LinkedIn, location, optional portfolio
-2. **Current role & responsibilities** — title, company, scope, what you actually own
-3. **Verified achievements** — 3-5 specific metrics from your current or past roles, each with the verbatim phrasing you'd defend in an interview
+> /career-cc:evaluate *(paste the job description here)*
 
-Leave the rest as placeholders for now. You'll fill them in as your applications create real data (STAR stories surface during interview prep, regulatory expertise gets added per JD, etc.). Copy the remaining `*.example.md` files to their real names the same way when you need them.
+A link to the job post also works. If Claude cannot open the link (LinkedIn often needs a login), paste the text instead.
 
-**Optional but recommended:** if you already keep a maintained generic resume, drop it in at `references/generic-resume.docx` (git-ignored). Once it exists, `apply` builds every tailored resume by copying it and applying targeted edits — not from templates. No canonical yet? The first resume you generate and approve is saved there and becomes it.
+You get a verdict on whether the job fits you, what is strong, what is missing and whether it is worth a day of your effort.
 
-## 4. Generate your first resume + cover letter
+## Step 6. Make your first tailored resume
 
-Now run:
+If the verdict is GO, or CAUTION and you still want to go ahead, type:
 
-> Run `/career-cc:apply` on this JD: [paste the same JD from step 2]
+> /career-cc:apply
 
-You'll get:
+You get a tailored resume, a cover letter and a few likely interview questions. The files are saved in the `output` folder inside `Job Search`.
 
-- JD analysis with fit score
-- Tailored resume (`.docx`) — 2 pages, Calibri, ATS-compliant, 40-55-word senior bullets, mirrored JD keywords
-- Cover letter (`.docx`) — 250-300 words, narrative arc, no passive language
-- 3 interview-prep "quick hits" (suggested STAR stories + likely questions)
+You get a Word file if your computer can make one without new software. If not, you get a text version of your resume. Open it in Word (File, then Open, then choose the file) and save it as a Word document. On a Mac, Pages also works. Both keep the file on your computer. Google Docs is another way, but uploading the file gives Google a copy of your resume. You never need to install anything.
 
-Both documents are auto-passed through the bundled humanizer skill before output, and both are saved into the git-ignored `output/` directory — they carry your real name, history, and target company, so they are git-ignored by design and never reach a public repo.
+Read both documents before you send them. They go out under your name.
 
-## 5. Track it (one line)
+## Step 7. Log it
 
-> Run `/career-cc:track-application` for [company] [role] applied
+> /career-cc:track-application
 
-This logs the application to `references/CUSTOMIZATION_MEMORY.md` (prose learnings) AND appends a row to `references/applications.md` (the structured tracker). After 3-5 applications, the memory file starts surfacing patterns ("which hooks got screens", "which company types respond") — and once 5+ applications have real outcomes, the `patterns` skill can analyze the tracker for score thresholds and targeting changes, while `followup` watches it for applications aging past follow-up cadence. That compounding loop is where the plugin's long-term value lives — it gets smarter per application.
+This adds a row to your tracker in `wiki/applications.md`. After a few applications, `patterns` can show you what is working, and `followup` reminds you who to chase.
 
----
+## When an interview is booked
 
-## Where to go next
+| Type this | What you get |
+|-----------|--------------|
+| `/career-cc:research-interviewer` | A brief on the company and the person interviewing you, from public information you give it |
+| `/career-cc:interview` | Your pitch, the stories to use, likely questions and a 90-day plan |
+| `/career-cc:mock-interview` | A practice round, one question at a time, answered out loud, with scores and follow-up pushback |
+| `/career-cc:debrief` | After the real round: what to fix before the next one |
+| `/career-cc:salary-negotiate` | Your range, scripts and how to handle a counter-offer |
 
-Once your profile has substance and you have a few applications logged:
+To practise by listening and speaking away from your desk, see [docs/notebooklm-and-recording.md](docs/notebooklm-and-recording.md).
 
-| Skill | Use it for |
-|-------|-----------|
-| `/career-cc:interview [company]` | Full prep pack: 2-min pitch + 4 STAR stories + likely questions + 90-day plan + salary prep |
-| `/career-cc:outreach [target]` | Cold or warm outreach messages, personalized by template |
-| `/career-cc:salary-negotiate [company]` | Negotiation prep with scripts, counter-offer handling, notice-period strategy |
-| `/career-cc:generic-letter` | Network forwarding cover letter for warm intros and alumni networks |
-| `/career-cc:followup` | When applications age — flags overdue/urgent ones and drafts the second-touch message |
-| `/career-cc:patterns` | Once 5+ applications have outcomes — what converts, what wastes time, targeting changes |
-| `/career-cc:update-memory` | After each application outcome — what worked, what didn't, what to change |
+## Other skills
 
-## Filling in the rest of `YOUR_PROFILE.md`
+| Type this | Use it for |
+|-----------|-----------|
+| `/career-cc:outreach` | A message to a recruiter, an alumnus or a referral |
+| `/career-cc:generic-letter` | A short letter friends can forward for you |
+| `/career-cc:followup` | Applications that have gone quiet |
+| `/career-cc:patterns` | What converts and what to change, once you have a few outcomes |
+| `/career-cc:update-memory` | What worked and what did not, after each outcome |
 
-The full profile pays off when:
+## If something goes wrong
 
-- You have 5+ verified achievements across multiple roles → resume bullets get richer
-- You have 15-25 STAR stories in `skills/resume-customizer/references/star-stories.md` → the `interview` skill becomes meaningful
-- You've logged 3-5 application outcomes → `update-memory` finds patterns
+- **No `career-cc:` entries when you type `/`.** Open Customize, then Plugins. Check career-cc is installed and switched on. Then start a new conversation in the Code tab (look for **New session** or a plus sign near the top of the sidebar).
+- **"I cannot find your profile."** You are in a different folder. Open `Job Search`. If you never ran setup, run `/career-cc:onboard-me`.
+- **`[TO CONFIRM]` in a document.** The plugin is asking, not inventing. Answer it in the chat, or tell Claude the fact and ask it to add it to your fact sheet.
+- **Claude asks to install a program.** You do not need to. Say no, and ask for the text version instead. You can open it in Word or Pages.
+- **On Windows, the Code tab says Git is required.** Git is a free program the Code tab needs on Windows. Follow the app's link to install it, then restart the app.
 
-Build these out over a few weeks as you apply, not in one sitting. The `update-memory` and `track-application` skills are designed to fill these files for you as outcomes come in.
+## Used version 2 before?
 
-## Strategic gap assessment (optional but useful)
+**Back up before you update.** Follow "Upgrading from v2" in the [CHANGELOG](CHANGELOG.md), in its order. Then open your new `Job Search` folder and run `/career-cc:onboard-me`. It finds your old files, copies them in and leaves the originals untouched.
 
-Once your profile is substantive, fill in `references/STRATEGIC_GAP_ASSESSMENT.md`. This is the "what's broken about my recruiter visibility beyond the resume" worksheet — covers LinkedIn headline, thought-leadership gaps, warm-intro mapping, etc. The resume skill handles part 5 of a 5-part job-search strategy; this worksheet helps you identify parts 1-4.
+## The one rule this plugin keeps
 
-## Troubleshooting
-
-**"My skills aren't activating."** Check the `description` in each `SKILL.md` frontmatter — Claude Code matches skills by description against your conversation context. If a skill isn't firing, the description may not be specific enough.
-
-**"The hook isn't loading my profile at session start."** Check that `hooks/hooks.json` references the correct filename. If you renamed `YOUR_PROFILE.md` to something else, update the hook's `command` path — and keep the renamed file git-ignored: use a `.local.md` suffix (the `*.local.md` pattern is already in `.gitignore`) or add your custom path to `.gitignore` in the same step. `.gitignore` protects only the exact path `references/YOUR_PROFILE.md`, so a renamed profile is otherwise committable.
-
-**"Generated resume has fields I haven't filled in."** The skills are designed to ask before fabricating. If you see placeholder text in the output, that's the skill flagging a gap rather than inventing data. Fill in the missing profile section and regenerate.
-
----
-
-## A note on this template's philosophy
-
-The methodology (resume rules, ATS compliance, STAR weaving, narrative-arc cover letters, per-claim defensibility audit, humanizer pass) is preserved verbatim from a real director-PM job search. What you bring is your substance.
-
-The plugin **enforces honesty over impressiveness** — verified metrics only, no scope overclaim, no fabricated numbers. That's the part that's hard to copy from any other resume tool.
+It uses only your own facts. It never invents a number, a job title or a story. When something is missing, it asks. That is the part a generic resume tool will not do for you.

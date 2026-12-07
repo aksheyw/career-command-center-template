@@ -1,310 +1,176 @@
-# YOUR PROFILE — EXAMPLE skeleton (committed)
+# Your profile: v2 example (kept for reference)
 
-**Purpose:** Single source of truth for your background, current role, and verified achievements. Your real copy is auto-loaded at session start so every skill sees the same canonical you.
+> **v3 note. This file is the old v2 shape. v3 skills do not read it.**
+> In v3 your fact sheet lives in your own job-search folder at `me/profile.md`, and what you want next lives in `me/targets.md`.
+> The `onboard-me` skill builds both for you. It starts from `skills/onboard-me/templates/profile.template.md` and `targets.template.md`.
+> If you have a filled v2 copy (`references/YOUR_PROFILE.md`), `onboard-me` copies it into `me/profile.md` for you. It never moves or deletes the old file.
+> The full map of where each file now lives is in `references/workspace-layout.md`, under "Moving from v2".
 
-> **This is the committed EXAMPLE skeleton — placeholders only, safe to commit.** Your real file lives at
-> `references/YOUR_PROFILE.md`, which is **git-ignored** so your real data never reaches a public repo.
->
-> **To use it:** copy this file to `references/YOUR_PROFILE.md` and fill in the copy —
-> `cp references/YOUR_PROFILE.example.md references/YOUR_PROFILE.md`. Fill the `.md`, never this `.example.md`.
+This example stays so v2 users can see which old section maps to which new place. Every example below is fictional. It works for any function: sales, finance, operations, product, consulting, marketing, HR, defence and others.
 
-**How to fill in (the copy):** Replace every `{{PLACEHOLDER}}` and bracketed instruction with your own data. Delete sections that don't apply. Add sections you need that aren't here.
+**Privacy.** A filled profile holds private data: your name, contact details, employers, pay and numbers. Keep it in your own job-search folder. Never put it in a public repo. A GitHub fork of a public repo is public too.
 
-> ⚠️ **PRIVACY.** Once filled, `YOUR_PROFILE.md` holds PRIVATE data — real name, contact details, employer,
-> compensation, verified metrics. The git-ignore keeps it local even in a public repo. If you want to version your
-> filled files, keep the whole clone in a **private standalone repo** — not a fork; GitHub forks of a public repo stay public (see the README "Privacy" section). Keep this `.example.md` placeholder-only.
-
-> **⭐ First time?** Fill in only the 3 sections marked **⭐ MINIMUM VIABLE** below to start using the plugin. The rest can stay as placeholders and fill in over time as your application history accumulates. See `QUICKSTART.md` for the full 5-step path.
-
-**Last Updated:** {{DATE}}
+**Last updated:** {{DATE}}
 
 ---
 
-## UNIQUE POSITIONING (Use in Summary)
+## Unique positioning (used in the summary)
 
-**Your differentiator:** Write 1-2 sentences describing the specific combination of experiences that's hard to find in one person. Most candidates have A or B; you have A AND B AND C.
+**Your differentiator:** one or two sentences on the mix of experience that is hard to find in one person.
 
-**Unique combination:**
-- {{Capability 1 — e.g., "Consumer scale: 100M+ DAU platform"}}
-- {{Capability 2 — e.g., "Fintech P&L: $X GMV product"}}
-- {{Capability 3 — e.g., "Enterprise partnerships: Fortune 500 OEMs"}}
-- {{Capability 4 — e.g., "Hands-on AI builder: shipped real products with Claude Code"}}
+**Unique combination (pick what fits your function):**
+- {{Example for sales: "Grew a regional enterprise book from INR 40 crore to INR 65 crore over three years"}}
+- {{Example for finance: "Led month-end close for a 12-entity group, close time cut from 9 days to 5"}}
+- {{Example for operations: "Ran three plants with 1,200 people and no lost-time incident in 2 years"}}
+- {{Example for product: "Launched a payments feature used by 2 million customers a month"}}
 
 ---
 
-## CURRENT ROLE & RESPONSIBILITIES ⭐ MINIMUM VIABLE
+## Current status (pick one)
 
-**Position:** {{Title}} at {{Company}}
-**Platform / product line:** {{Product or business unit name}}
-**Duration:** {{Start date}} - Present
-**Team:** {{Team size and composition — e.g., "5 Direct Reports (2 SPMs, 2 PMs, 1 APM)"}}
-**Geography:** {{Markets you cover}}
-**Scale:** {{Most important headline metric, e.g., "50M+ DAU globally"}}
+- **Between jobs:** since {{MONTH YEAR}}. Can join {{immediately / from DATE}}.
+- **Serving notice:** until {{DATE}}.
+- **Employed:** {{Title}} at {{Employer}}. Notice period {{e.g. 60 days}}.
 
-### What you OWN (be accurate — overclaiming kills interviews)
+**Why I am looking (my honest exit line):** {{One true sentence, said the same way every time. Example: "My role was made redundant in a restructuring in March 2026."}}
+
+---
+
+## Most recent role
+
+**Position:** {{Title}} at {{Employer}}
+**Dates:** {{Start}} to {{End or "present"}}
+**Team:** {{Team size and who was in it, e.g. "8 direct reports: 6 account managers, 2 analysts"}}
+**Region:** {{Markets or regions you covered}}
+**Scale:** {{The one headline number that fits your function, e.g. revenue owned, budget, headcount, plants, clients}}
+
+### What you owned (be exact, overclaiming is caught in interviews)
 
 - {{Primary ownership 1}}
 - {{Primary ownership 2}}
-- {{Primary ownership 3}}
 
-### What you DO NOT own
+### What you supported (others owned it)
 
-- {{Common overclaim to avoid 1}}
-- {{Common overclaim to avoid 2}}
+- {{Thing the team or another team owned, that you helped with}}
 
-**Core strength:** {{1-line statement of what you're actually best at — used in summaries}}
+**Core strength:** {{One line on what you are best at}}
 
-**Important:** If you joined an existing platform, do NOT claim "scaling from 0 to N" — clarify your actual contribution.
-
-### Key partners / customers (if relevant)
-
-- {{Partner type 1}}: {{specific names}}
-- {{Partner type 2}}: {{specific names}}
-
-### Current focus
-
-- {{What you're working on now — keeps the profile fresh, update monthly}}
+**Important:** if you joined something that already existed, do not claim you built it from zero. Say what you actually added.
 
 ---
 
-## KEY ACHIEVEMENTS — {{CURRENT COMPANY}} (Verified Metrics) ⭐ MINIMUM VIABLE
+## Key achievements with verified numbers
 
-> **First-pass goal:** 3-5 metrics you can defend in an interview. Skip the strategic-influence section initially if you don't have a clear story for it; revisit after your first interview.
+Aim for three to five numbers you can defend in an interview. Write each one as a raw before-and-after pair with its unit, for example "from 9 days to 5 days". Do not turn it into a percentage.
 
-### Strategic influence (Director-Level Thinking)
+| Achievement | Number (before and after, with unit) | Where it comes from |
+|-------------|--------------------------------------|---------------------|
+| {{Outcome}} | {{e.g. "INR 40 crore to INR 65 crore"}} | {{e.g. annual review, company report}} |
 
-| Achievement | Impact |
-|-------------|--------|
-| {{Insight or analysis that changed company direction}} | {{Quantified or qualified business impact}} |
+### Earlier roles
 
-**This "KEY ACHIEVEMENTS" heading is a PROFILE storage bucket, not a resume section.** Feed this strategic-influence material into your resume's Summary and Professional Experience bullets — it shows strategic impact, not just execution. The resume itself has **no standalone "Key Achievements" section** (it duplicates Experience); the `resume-customizer` skill is authoritative on resume structure — see its "MISTAKES TO AVOID → No Key Achievements section."
-
-### {{Current Role}} (e.g., Group PM, Jan 2023-Present)
-
-| Achievement | Metric | ATS-Safe Format |
-|-------------|--------|-----------------|
-| {{Outcome 1}} | {{Detailed metric with context}} | {{Compact form for resume bullet}} |
-| {{Outcome 2}} | {{Detailed metric}} | {{Compact form}} |
-| {{Outcome 3}} | {{Detailed metric}} | {{Compact form}} |
-| {{Team building}} | {{e.g., "0 to N team, X promoted"}} | {{Compact form}} |
-
-### {{Previous Role at same company, if applicable}}
-
-| Achievement | Metric |
-|-------------|--------|
-| {{Outcome 1}} | {{Metric}} |
-| {{Outcome 2}} | {{Metric}} |
+| Employer | Title | Dates | One line on what you achieved |
+|----------|-------|-------|-------------------------------|
+| {{Employer}} | {{Title}} | {{Dates}} | {{Achievement}} |
 
 ---
 
-## KEY ACHIEVEMENTS — {{PREVIOUS COMPANY}} (Verified Metrics)
+## Education
 
-**Duration:** {{Start}} - {{End}}
-**Progression:** {{Title progression, e.g., "PM to Senior PM"}}
-
-| Achievement | Metric | ATS-Safe Format |
-|-------------|--------|-----------------|
-| {{Outcome 1}} | {{Detailed}} | {{Compact}} |
-| {{Outcome 2}} | {{Detailed}} | {{Compact}} |
+| Institution | Qualification | Years |
+|-------------|---------------|-------|
+| {{Institution}} | {{e.g. MBA, B.Com, BE}} | {{Years}} |
 
 ---
 
-## EARLIER EXPERIENCE
+## Awards and certifications
 
-### {{Company}} — {{Title}} ({{Dates}})
+Group certifications by theme. Pick the ones that fit each role. There is no fixed cap.
 
-- {{One-line achievement 1}}
-- {{One-line achievement 2}}
-
-### {{Company}} — {{Title}} ({{Dates}})
-
-- {{One-line achievement}}
+| Item | Issuer | Year | Theme |
+|------|--------|------|-------|
+| {{Name}} | {{Issuer}} | {{Year}} | {{e.g. finance, leadership, data}} |
 
 ---
 
-## EDUCATION
+## Optional sections (skip any that do not apply)
 
-### {{Graduate institution, if any}}
+### Strengths assessment (optional)
 
-- **Degree:** {{e.g., MBA}}
-- **Duration:** {{Years}}
-- **Recognition:** {{Awards or honors, if any}}
-- **Current:** {{Alumni board / chapter involvement, if relevant}}
+If you have taken one (for example CliftonStrengths), list your top themes. Most people leave this out.
 
-### {{Undergraduate institution}}
+- {{Strength}}: {{one line}}
 
-- **Degree:** {{e.g., BS Computer Science}}
-- **Duration:** {{Years}}
-- **Location:** {{City, Country}}
+### Public work (optional, off by default)
 
----
+A portfolio, papers, talks, or side projects. A GitHub link only if it helps the role. Most people leave this out.
 
-## AWARDS & RECOGNITION
+| Item | What it shows | Link |
+|------|---------------|------|
+| {{Item}} | {{What it proves}} | {{Link or "-"}} |
 
-| Award | Issuer | Year |
-|-------|--------|------|
-| {{Award name}} | {{Issuer}} | {{Year}} |
+### Regulations or frameworks you know (optional)
 
----
-
-## CERTIFICATIONS
-
-### For Resume (Categorized — 5 max)
-
-```
-CERTIFICATIONS
-{{Category 1}}: {{Cert 1}} | {{Cert 2}}
-{{Category 2}}: {{Cert 3}} | {{Cert 4}}
-```
-
-### Full List
-
-| Certification | Issuer | Date | Status |
-|---------------|--------|------|--------|
-| {{Cert name}} | {{Issuer}} | {{Date}} | {{Completed/In Progress}} |
-
----
-
-## CLIFTONSTRENGTHS PROFILE (or equivalent personality assessment)
-
-**Top 5 Strengths ({{assessment name}}, {{date}}):**
-
-1. **{{Strength}}** — {{Brief description}}
-2. **{{Strength}}** — {{Brief description}}
-3. **{{Strength}}** — {{Brief description}}
-4. **{{Strength}}** — {{Brief description}}
-5. **{{Strength}}** — {{Brief description}}
-
----
-
-## PERSONAL AI BUILDING PROJECTS
-
-**Framing:** "I don't just strategize about AI — I ship AI products."
-
-**Tech stack (categorized):** {{LLMs}} | {{Voice/audio if relevant}} | {{Frontend tools}} | {{Automation}} | {{Database}} | {{Integrations}}
-
-### Conversational AI projects
-
-| App | Type | Tech Stack | Status | URL |
-|-----|------|------------|--------|-----|
-| {{Project name}} | {{Chatbot / Voice / Vision}} | {{Stack}} | {{Working / Experimental}} | {{URL or "-"}} |
-
-### Production apps
-
-| App | Problem | Tech Stack | Status |
-|-----|---------|------------|--------|
-| {{Project name}} | {{Problem solved}} | {{Stack}} | {{Working / In progress}} |
-
-### Experimental projects
-
-| App | Problem | Tech Stack | Include For |
-|-----|---------|------------|-------------|
-| {{Project name}} | {{Problem}} | {{Stack}} | {{Which role types this proves}} |
-
----
-
-## REGULATORY FRAMEWORKS EXPERTISE (if relevant)
-
-| Framework | Region | Level |
+| Framework | Region | Depth |
 |-----------|--------|-------|
-| {{Framework}} | {{Region}} | {{Deep / Working / Aware}} |
+| {{e.g. Ind AS, GST, ISO 9001}} | {{Region}} | {{Deep / working / aware}} |
 
 ---
 
-## JOB SEARCH STATUS
+## Pay (keep private)
 
-### Current situation
+In v3, pay figures live only in `_private/` in your job-search folder, never in the profile.
 
-- **Manager aware:** {{Yes / No}}
-- **Notice period:** {{e.g., "60 days (negotiable)"}}
-- **Timeline:** {{Target start window}}
-
-### Why looking
-
-- {{Reason 1}}
-- {{Reason 2}}
-
-### Target
-
-- **Level:** {{e.g., Director of Product / Principal PM}}
-- **Companies:** {{Categories — e.g., "Fortune 500, AI-first companies"}}
-- **Examples:** {{Specific target companies if known}}
-
-### Current compensation
-
-| Component | Value | Notes |
-|-----------|-------|-------|
-| Base | {{Amount}} | {{Notes — bonus structure, etc.}} |
-| Equity | {{Units / value}} | {{Liquid / illiquid, vesting}} |
-| Vested | {{%}} | {{Already owned}} |
-| Unvested | {{%}} | {{Would forfeit if leaving}} |
-
-### Target compensation
-
-- **Cash target:** {{Amount}}
-- **Total comp target:** {{Range}}
-- **Key point:** {{Negotiation angle — e.g., illiquid equity argument}}
+- **If between jobs:** your target range, and the reason behind it.
+- **If employed:** current pay, and what you would give up by leaving (for example unvested stock).
 
 ---
 
-## REFERENCES
+## References (keep private)
 
-Your actual reference contacts are private — keep them here (this file is git-ignored), never in the committed
-methodology files. See `skills/resume-customizer/references/career-tools.md` → "Reference Management" for who to
-use, how to prepare them, and when to provide.
+In v3 these live in `_private/`. Who to ask and how to prepare them: `skills/resume-customizer/references/career-tools.md`, section "Reference management".
 
-| Person | Relationship | Best For |
-|--------|--------------|----------|
-| {{Name / role}} | {{Current manager / skip-level / cross-functional peer / direct report}} | {{What they can speak to}} |
+| Person | Relationship | Can speak to |
+|--------|--------------|--------------|
+| {{Name or role}} | {{e.g. former manager}} | {{What they saw you do}} |
 
 ---
 
-## CONTACT INFORMATION ⭐ MINIMUM VIABLE
+## Contact
 
 - **Email:** {{your@email}}
-- **Phone:** {{phone with country code}}
-- **Location:** {{City, Country}}
+- **Phone:** {{with country code}}
+- **City:** {{City, Country}}
 - **LinkedIn:** {{linkedin.com/in/handle}}
-- **Portfolio:** {{your-portfolio.com — if any}}
-- **GitHub:** {{github.com/handle — if relevant for role family}}
+- **Portfolio:** {{only if you have one}}
 
 ---
 
-## METRICS REMOVED / DO NOT USE
+## Numbers retired (do not use)
 
-| Metric | Reason | Use Instead |
-|--------|--------|-------------|
-| {{Outdated or unverifiable metric}} | {{Why dropped}} | {{Replacement}} |
+| Number | Why retired | Use instead |
+|--------|-------------|-------------|
+| {{Old number}} | {{Why it was dropped}} | {{Replacement or "nothing"}} |
 
-This section catches you the next time you're tempted to use a number you've already retired.
-
----
-
-## ATS COMPLIANCE REMINDERS
-
-### Character rules
-
-- Use "USD" / "INR" / "EUR" not currency symbols
-- Use "to" not arrow (→)
-- Use "-" not em-dash (—)
-
-### Never say (your personal list of overclaims to avoid)
-
-- {{Phrase 1}}
-- {{Phrase 2}}
-
-### Always say (your accurate ownership language)
-
-- {{Phrase 1}}
-- {{Phrase 2}}
+This list stops an old number coming back by accident.
 
 ---
 
-## VERSION HISTORY
+## Never claim
 
-- **v1.0** ({{Date}}): Initial profile from template.
-- {{Future updates here}}
+Things a recruiter might assume, which you must not say. Every skill reads this list first.
+
+- {{e.g. "Never say I owned a P&L. I managed a cost budget."}}
+- {{e.g. "Never say I closed the deal. The partnerships team did."}}
+
+### Words I use for my real role
+
+- {{e.g. "led", "co-led", "worked with the X team to"}}
 
 ---
 
-**END OF PROFILE**
+## Writing rules for resumes
+
+- Write "USD", "INR" or "EUR", not currency symbols.
+- Write "to", not an arrow.
+- Write a plain hyphen or a comma, never a long dash.

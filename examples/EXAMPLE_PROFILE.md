@@ -1,10 +1,10 @@
-# YOUR PROFILE — Example: Jane Doe
+# YOUR PROFILE, Example: Jane Doe
 
-> **What this file is:** A fully-filled example of `references/YOUR_PROFILE.md` for a fictional Director PM named Jane Doe. **All names, companies, and metrics in this file are fictional** — they exist to show what a "complete" profile looks like before you fill in your own. Copy this to `references/YOUR_PROFILE.md` and replace all of Jane's content with yours.
+> **What this file is:** A fully-filled example profile for a fictional product director named Jane Doe. In version 3 your own profile lives in `me/profile.md` in your Job Search folder, and `/career-cc:onboard-me` builds it for you. **All names, companies, and metrics in this file are fictional**, they exist to show what a "complete" profile looks like before you fill in your own. Use it to see the level of detail that helps. Do not copy Jane's content into your own profile.
 >
 > **Why we ship this:** so you can see what `/career-cc:apply` produces from a complete profile (see [`jane-doe-resume.pdf`](jane-doe-resume.pdf) and [`example-jd.md`](example-jd.md) for the matching pair).
 
-**Purpose:** Single source of truth for your background, current role, and verified achievements. Auto-loaded at session start so every skill sees the same canonical you.
+**Purpose:** Single source of truth for your background, current role, and verified achievements. Every skill reads it when you run it.
 
 **Last Updated:** 2026-05-15
 
@@ -36,13 +36,13 @@
 - Revenue Platform product line P&L (3 surfaces: Billing, Metering, Rev-Rec)
 - Roadmap + GTM coordination with sales, marketing, and CS
 - Pricing strategy for usage tiers (rebuilt 2024, +18% gross margin)
-- 7-person PM team — hiring, growth, performance management
+- 7-person PM team, hiring, growth, performance management
 
 ### What you DO NOT own
 
 - Direct sales pipeline ownership (CRO's team)
 - Underlying database / infra decisions (Platform Engineering)
-- Customer success org structure (CCO's team — I influence, don't own)
+- Customer success org structure (CCO's team, I influence, don't own)
 
 **Core strength:** Translating ambiguous enterprise revenue requirements into shipped product surfaces with measurable margin impact, while protecting platform integrity from one-off customer asks.
 
@@ -60,7 +60,7 @@
 
 ---
 
-## KEY ACHIEVEMENTS — RevenueFlow Inc (Verified Metrics) ⭐ MINIMUM VIABLE
+## KEY ACHIEVEMENTS, RevenueFlow Inc (Verified Metrics) ⭐ MINIMUM VIABLE
 
 ### Strategic influence (Director-Level Thinking)
 
@@ -74,7 +74,7 @@
 | Achievement | Metric | ATS-Safe Format |
 |-------------|--------|-----------------|
 | Built and scaled Revenue Platform from $11M to $42M ARR over 14 months | 3.8× ARR growth; 1,400 enterprise customers; $2.3B customer GMV processed annually | Scaled Revenue Platform from $11M to $42M ARR in 14 months |
-| Shipped Forecasting surface (AI/ML feature) end-to-end — own PRD, model selection, GTM | $4M ARR attributed in 3 quarters; 67% attach rate on new Enterprise deals | Shipped AI Forecasting feature; $4M ARR in 3 quarters |
+| Shipped Forecasting surface (AI/ML feature) end-to-end, own PRD, model selection, GTM | $4M ARR attributed in 3 quarters; 67% attach rate on new Enterprise deals | Shipped AI Forecasting feature; $4M ARR in 3 quarters |
 | Integrated 3 of Big-4 audit firms (KPMG, EY, Deloitte) as referral + co-sell partners | $8M ARR ecosystem revenue in first 12 months; 27% of new Enterprise pipeline | Built audit firm partnerships; $8M ARR ecosystem revenue |
 | Grew PM team from 4 to 7 direct reports across 3 product lines | 2 internal promotions (PM to Senior PM); 0 regretted attrition in 18 months | Built PM team to 7 across 3 product lines |
 | Rebuilt usage-pricing model after 6-month renewal data analysis | +18% gross margin on renewals; $2.1M ARR retained from at-risk accounts | Rebuilt usage pricing; +18% gross margin on renewals |
@@ -88,7 +88,7 @@
 
 ---
 
-## KEY ACHIEVEMENTS — MetricFlow (fictional fintech data analytics, Verified Metrics)
+## KEY ACHIEVEMENTS, MetricFlow (fictional fintech data analytics, Verified Metrics)
 
 **Duration:** March 2019 - April 2021
 **Progression:** Senior PM → Principal PM
@@ -103,17 +103,17 @@
 
 ## EARLIER EXPERIENCE
 
-### ScalePay (fictional payments) — Senior PM (June 2017 - February 2019)
+### ScalePay (fictional payments), Senior PM (June 2017 - February 2019)
 
 - Shipped fraud-detection ML model for cross-border payments; reduced false-positive rate from 4.2% to 1.8% ($560M merchant volume protected)
 - Owned merchant onboarding redesign; KYC completion rate 41% → 67%
 
-### BlueCart Inc (fictional e-commerce) — APM (July 2015 - May 2017)
+### BlueCart Inc (fictional e-commerce), APM (July 2015 - May 2017)
 
 - First PM hire at a Series A e-commerce SaaS; shipped 4 surfaces (catalog, orders, returns, analytics) before scope was split
 - Promoted to PM after 14 months on the strength of returns-flow rebuild (return rate dropped 19% → 11%)
 
-### Microsoft (Software Engineer, Bing Search Quality) — SWE (August 2013 - May 2015)
+### Microsoft (Software Engineer, Bing Search Quality), SWE (August 2013 - May 2015)
 
 - Built and shipped 2 ranking-signal features used by Bing search infrastructure team
 - Transitioned to product 2 years in after leading the cross-team triage protocol that became standard for that org
@@ -150,7 +150,7 @@
 
 ## CERTIFICATIONS
 
-### For Resume (Categorized — 5 max)
+### For Resume (Categorized, 5 max)
 
 ```
 CERTIFICATIONS
@@ -174,17 +174,17 @@ Technical: AWS Solutions Architect Associate | dbt Analytics Engineer
 
 **Top 5 Strengths (Gallup CliftonStrengths, 2023):**
 
-1. **Strategic** — Sees patterns where others see complexity; converts ambiguous discussions into 2-3 testable options
-2. **Achiever** — Sustained high output; treats commitments as load-bearing
-3. **Analytical** — Pressure-tests claims with data before action; flags weak evidence early
-4. **Learner** — Picks up new domains fast (took 6 weeks to ramp on fintech compliance basics)
-5. **Relator** — Deep working relationships with a small set of trusted operators; less effective in pure-networking mode
+1. **Strategic**, Sees patterns where others see complexity; converts ambiguous discussions into 2-3 testable options
+2. **Achiever**, Sustained high output; treats commitments as load-bearing
+3. **Analytical**, Pressure-tests claims with data before action; flags weak evidence early
+4. **Learner**, Picks up new domains fast (took 6 weeks to ramp on fintech compliance basics)
+5. **Relator**, Deep working relationships with a small set of trusted operators; less effective in pure-networking mode
 
 ---
 
 ## PERSONAL AI BUILDING PROJECTS
 
-**Framing:** "I don't just strategize about AI — I ship AI products in my evenings."
+**Framing:** "I don't just strategize about AI, I ship AI products in my evenings."
 
 **Tech stack:** Anthropic Claude · OpenAI · Python · LangChain · Supabase · Vercel · Next.js · n8n
 
@@ -192,8 +192,8 @@ Technical: AWS Solutions Architect Associate | dbt Analytics Engineer
 
 | App | Problem | Tech Stack | Status |
 |-----|---------|------------|--------|
-| Forecast Lab | AI-assisted revenue forecasting for early-stage SaaS founders (no enterprise plan) | Python · Claude API · Streamlit | Working — 12 paying users |
-| Compounder | Daily journaling agent that auto-generates retrospective insights from your notes | Next.js · Claude API · Supabase | Working — personal use |
+| Forecast Lab | AI-assisted revenue forecasting for early-stage SaaS founders (no enterprise plan) | Python · Claude API · Streamlit | Working, 12 paying users |
+| Compounder | Daily journaling agent that auto-generates retrospective insights from your notes | Next.js · Claude API · Supabase | Working, personal use |
 
 ### Experimental projects
 
@@ -268,13 +268,13 @@ Technical: AWS Solutions Architect Associate | dbt Analytics Engineer
 
 - Use "USD" / "EUR" not currency symbols
 - Use "to" not arrow (→)
-- Use "-" not em-dash (—)
+- Use "-" not em-dash (-)
 
 ### Never say
 
-- "Led the platform" — lead WHAT specifically?
-- "Owner of Revenue Platform" — without ARR attribution it's vague
-- "0 to 1 product" — only used when literally first PM, not when joining existing surface
+- "Led the platform", lead WHAT specifically?
+- "Owner of Revenue Platform", without ARR attribution it's vague
+- "0 to 1 product", only used when literally first PM, not when joining existing surface
 
 ### Always say
 
@@ -294,4 +294,4 @@ Technical: AWS Solutions Architect Associate | dbt Analytics Engineer
 
 ---
 
-> ⚠ **All content above is fictional.** Jane Doe, RevenueFlow Inc, MetricFlow, ScalePay, BlueCart — none of these are real companies or people. Metrics are illustrative. This profile exists only so you can see what a complete `YOUR_PROFILE.md` looks like before filling in your own.
+> ⚠ **All content above is fictional.** Jane Doe, RevenueFlow Inc, MetricFlow, ScalePay, BlueCart, none of these are real companies or people. Metrics are illustrative. This profile exists only so you can see what a complete profile looks like before filling in your own.

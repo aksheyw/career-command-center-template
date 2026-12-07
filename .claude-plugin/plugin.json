@@ -1,15 +1,16 @@
 {
   "name": "career-cc",
-  "version": "2.0.6",
-  "description": "Template for an AI-native job-search workflow built with Claude Code. Skills for resume customization, JD evaluation, interview prep, outreach, salary negotiation, and application tracking. Clone into a private repo and personalize.",
+  "version": "3.0.0",
+  "description": "A job-search workflow for mid-career professionals in any function. Sets up a private job-search folder from your old resume, then evaluates job descriptions, tailors resumes and cover letters, researches interviewers, runs mock interviews and debriefs, and tracks every application. Uses only your own facts.",
   "keywords": [
     "resume",
     "career",
-    "pm",
-    "product-management",
     "job-search",
     "interview",
-    "template",
-    "claude-code"
+    "mock-interview",
+    "cover-letter",
+    "salary-negotiation",
+    "claude-code",
+    "cowork"
   ]
 }
