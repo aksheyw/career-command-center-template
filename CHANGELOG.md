@@ -12,12 +12,12 @@ Three changes for the alumni workshop. Every existing guardrail stays: `[TO CONF
 
 ### A map of your folder
 - `onboard-me` now makes `wiki/index.md`: one page that links every file in `me/` and `wiki/`, plus `CLAUDE.md`. It never links `_private/`. If your folder was set up with 3.0, `onboard-me` offers to make the map.
-- `references/workspace-layout.md` has a new section, "The map page and links back". `research-interviewer`, `debrief` and `track-application` add new company pages, round folders, the tracker and the learnings file to the map, and link round briefs and debriefs to and from the company page.
+- `references/workspace-layout.md` has a new section, "The map page and links back". `research-interviewer`, `debrief`, `track-application` and `update-memory` add company pages, round folders, the tracker and the learnings file to the map when it has no line for them yet. Round briefs and debriefs link to and from the company page.
 - Links are plain relative links. Most notes apps make them clickable.
 
 ### Learnings now reach more skills
 - `evaluate`, `outreach`, `interview` and `research-interviewer` read `wiki/learnings.md` before they act, and say which lesson they used. A lesson never changes a knockout and is never treated as a fact about you.
-- `mock-interview` now checks earlier practice logs. When the same weak spot shows up in two or more sessions, it offers to save it with `update-memory`, which records it under "Interview practice".
+- `mock-interview` logs the weakest rubric item for each session and checks earlier practice logs. When the same weak spot shows up in two or more sessions, it offers to save it with `update-memory`, which records it under "Interview practice".
 
 ## 3.0.0 (2026-12)
 

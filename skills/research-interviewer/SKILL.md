@@ -61,7 +61,7 @@ Pick or create the folder with the shared rule in `workspace-layout.md` ("Round 
 
 ## Step 3: Company brief
 
-Write `rounds/<company>-<role-slug>/<nn>-<round-type>/brief.md` with these sections. Just under its title, it links back to the company page, as a plain relative link: `Company page: [<company>](../../../wiki/companies/<company>.md)` (see "The map page and links back" in `workspace-layout.md`).
+Write `rounds/<company>-<role-slug>/<nn>-<round-type>/brief.md` with these sections. If `wiki/companies/<company>.md` does not exist yet, create it now with just a heading, so the link works. Step 5 adds the entry. Just under the brief's title, link back to the company page, as a plain relative link: `Company page: [<company>](../../../wiki/companies/<company>.md)` (see "The map page and links back" in `workspace-layout.md`).
 
 ### What the company does
 What they sell, to whom, and how they make money. Three to five lines. Cite each fact with a link or a file name. You may search the web for company facts: news, annual reports, earnings calls, the company's own site.
@@ -146,7 +146,7 @@ If the user supplied nothing about a person, still make the file. Fill it only w
 
 Add a short dated entry to `wiki/companies/<company>.md` (create it if missing): round number and type, who is on it, and a link to the brief. Write the link as a plain relative link, for example `[Round 02 brief](../../rounds/<company>-<role-slug>/<nn>-<round-type>/brief.md)`. Do not copy persona details into the wiki. Do not link persona files from the wiki.
 
-Then update the map, `wiki/index.md`, if it exists. If you just created the company page, add `- [<Company>](companies/<company>.md)` under "Companies". If you just created the round folder, add `- [<Company>, round <nn>, <round type>](../rounds/<company>-<role-slug>/<nn>-<round-type>/)` under "Interview rounds". Do not add a line that is already there. If the map does not exist, skip this and say once that `onboard-me` can make one.
+Then update the map, `wiki/index.md`, if it exists. If the map has no line for this company page, add `- [<Company>](companies/<company>.md)` under "Companies". If it has no line for this round folder (even one another skill made), add `- [<Company>, round <nn>, <round type>](../rounds/<company>-<role-slug>/<nn>-<round-type>/)` under "Interview rounds". Do not add a line that is already there. If the map does not exist, skip this and say once that `onboard-me` can make one.
 
 ## Step 6: Report and hand off
 

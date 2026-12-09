@@ -134,6 +134,7 @@ Append to `rounds/<company>-<role-slug>/<nn>-<round-type>/mock-log.md` (the fold
 ## <YYYY-MM-DD> mock: <round type>, playing <persona or 'neutral'>
 Questions: <list>
 Scores per rep: <e.g. 6, 8, 10>
+Weakest item: <the rubric item that scored lowest most often, e.g. "Opens with the answer">
 Follow-ups: <score each>
 Close: <0/1/2>
 Unsupported numbers: <list or none>
@@ -145,7 +146,7 @@ If a fix needs a new or corrected story, say which story in `me/stories.md` need
 
 ## Step 8: Spot a repeat weak spot
 
-After saving the log, read the earlier entries in every `mock-log.md` in `rounds/`, including `rounds/_practice/mock-log.md`. Look at the "Top two fixes" and the weakest rubric item in each.
+After saving the log, read the earlier entries in every `mock-log.md` in `rounds/`, including `rounds/_practice/mock-log.md`. Look at the "Top two fixes" and the "Weakest item" line in each. Older entries may have no "Weakest item" line. For those, use the top two fixes only.
 
 If the same weak spot shows up in two or more sessions, including this one, say so in one line. Name the sessions. Example: "Opening with background instead of the answer showed up on 2026-12-03 and today." Then offer: "Shall I save this as a learning, so future prep starts from it? Say `update-memory`." Only offer. Do not write to `wiki/learnings.md` from this skill.
 

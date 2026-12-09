@@ -77,7 +77,7 @@ Then pull out, from those lines only:
 
 ## Step 5: The read
 
-Write `rounds/<company>-<role-slug>/<nn>-<round-type>/debrief.md`:
+Write `rounds/<company>-<role-slug>/<nn>-<round-type>/debrief.md`. If `wiki/companies/<company>.md` does not exist yet, create it first with just a heading, so the link below works. Step 7 adds the entry.
 
 ```
 # Debrief: <company>, round <nn>, <round type>, <YYYY-MM-DD>
@@ -132,7 +132,7 @@ The fix must reach the next round, or the debrief was wasted.
 ## Step 7: Update the wiki
 
 - `wiki/companies/<company>.md`: add a dated entry. Role, round, type, who (first name and role only), the one worst thing, the fix, and the interviewer's stated priorities (short; quoted only if verbatim, else labelled paraphrase). End the entry with a plain relative link to the debrief, for example `[Round 02 debrief](../../rounds/<company>-<role-slug>/<nn>-<round-type>/debrief.md)`. Create the page if missing.
-- `wiki/index.md` (the map), if it exists: if you just created the company page or the round folder, add its line, as `research-interviewer` Step 5 does. Do not add a line that is already there. If the map does not exist, skip this.
+- `wiki/index.md` (the map), if it exists: if the map has no line yet for this company page or this round folder, add it, as `research-interviewer` Step 5 does. Do not add a line that is already there. If the map does not exist, skip this.
 - `wiki/applications.md`: find the row by its key (company + role + date applied), as `track-application` does. If more than one row could match, ask. Update the status only if it changed, and only to what the user told you. Never clear a filled Applied, Responded or Interview date. If Interview is empty, fill it with this round's date.
 - `wiki/learnings.md`: if the same worst thing has shown up in two or more debriefs, add it as a pattern.
 - `wiki/_hot.md`: one line on what is next for this company.

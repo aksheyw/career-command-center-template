@@ -107,7 +107,7 @@ On a new application, first check that no row has the same key. If one does, it 
 
 ### Keep the map current
 
-If `wiki/index.md` (the map) exists, add a line for each file this skill just created, and only for those:
+If `wiki/index.md` (the map) exists, add a line for each of these files that exists and has no line in the map yet:
 - The tracker: `- [Application tracker](applications.md)` under "Applications and learnings".
 - The learnings file: `- [What worked and what did not](learnings.md)` under "Applications and learnings".
 - A company page: `- [<Company>](companies/<company>.md)` under "Companies".
