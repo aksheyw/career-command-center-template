@@ -19,6 +19,7 @@ Details and deal-breakers are in `me/targets.md`.
 3. Read `me/targets.md` before judging whether a job fits.
 4. Read `me/stories.md` before any interview prep or cover letter.
 5. Read `lessons/index.md` if it exists. It lists things I have already corrected.
+6. To find any other file, open `wiki/index.md`, the map of this folder.
 
 ## How to work with me
 

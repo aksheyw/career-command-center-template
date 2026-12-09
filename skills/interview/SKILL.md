@@ -47,6 +47,7 @@ Read these from the user's folder:
 - `me/targets.md`: the user's function and role archetypes.
 - `me/interview-prep.md`, if it exists: the user's pitch and answer frameworks.
 - `me/gaps.md`, if it exists: the honest gap assessment.
+- `wiki/learnings.md`, if it exists: what worked and what did not in earlier applications and rounds. If a lesson fits this round (for example "I ran long on the pitch in two screens"), put it under "Lessons from the last round" in the prep pack, and say which lesson it is. A lesson is about the user's craft. It is never a new fact about the user. If the file does not exist, carry on. Do not create it.
 - The previous round folder for this same application under `rounds/<company>-<role-slug>/`, if one exists. If the company has more than one application, ask which role first. Read its `debrief.md` first. Lessons from the last round go at the top of this round's prep.
 - The JD: `sources/` or `rounds/<company>-<role-slug>/*/jd.md`. If the JD is only in chat, save it verbatim first (STEP 3).
 
@@ -95,7 +96,7 @@ Every function also gets behavioural questions and a "why this company" question
 Write the prep pack to `rounds/<company>-<role-slug>/<nn>-<round-type>/prep.md`. Show it to the user as well.
 
 ### Lessons from the last round
-Only if a previous round exists. Copy the "Carry into the next round" items from that round's `debrief.md`, word for word. Check that every one of them appears somewhere in this pack.
+Only if a previous round exists, or `wiki/learnings.md` has a lesson that fits this round. List those learnings first, one line each, with where they came from. Then, if a previous round exists, copy the "Carry into the next round" items from that round's `debrief.md`, word for word. Check that every one of them appears somewhere in this pack.
 
 ### What this round is
 Round type, interviewer and their role, length, format. Mark unknowns as `[TO CONFIRM]`.

@@ -40,6 +40,7 @@ Job Search/                     your folder; open Claude here
   lessons/
     index.md                    optional: corrections you asked Claude to remember. Made only when you ask.
   wiki/
+    index.md                    the map: one page that links every file in me/ and wiki/ (made by onboard-me)
     _hot.md                     what is happening now (under 40 lines)
     _log.md                     older notes moved out of _hot.md (optional; shared with the starter kit)
     applications.md             the application tracker
@@ -61,6 +62,18 @@ Job Search/                     your folder; open Claude here
 ```
 
 File and folder names match the claude-code-starter-kit (`CLAUDE.md`, `wiki/_hot.md`), so the two never create two notebooks.
+
+## The map page and links back
+
+`wiki/index.md` is the map of the folder. `onboard-me` makes it. It links every file in `me/` and `wiki/`, plus `CLAUDE.md`. It never links into `_private/`.
+
+**Links are plain links, relative to the file they sit in.** From `wiki/index.md`, the fact sheet is `[Fact sheet](../me/profile.md)`. From `wiki/companies/northstar.md`, a brief is `[Round 2 brief](../../rounds/northstar-regional-sales-manager/02-hiring-manager/brief.md)`. Most notes apps make these clickable. Claude reads them as pointers.
+
+**The link rule.** Two parts, for every skill that creates a file:
+1. **Add it to the map.** When a skill creates a new file in `me/` or `wiki/` (for example the tracker, the learnings file or a company page) or a new round folder, it adds one line to `wiki/index.md` under the right heading. Example: `- [Northstar](companies/northstar.md)`. If the map does not exist, skip this step and suggest running `onboard-me` to make one.
+2. **Link back.** When a skill writes a round file (`brief.md`, `debrief.md`), it links to the company page just under its title, and the company page's dated entry links to that file. When a skill adds a story to `me/stories.md`, the story names the company page or round it came from, if there is one.
+
+Only link a file that exists. Never link a path you have not just written or checked.
 
 ## Round folders: one shared rule
 

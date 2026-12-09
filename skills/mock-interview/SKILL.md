@@ -143,6 +143,14 @@ Homework (facts to find): <list or none>
 
 If a fix needs a new or corrected story, say which story in `me/stories.md` needs it. Do not edit `me/stories.md` yourself without asking.
 
+## Step 8: Spot a repeat weak spot
+
+After saving the log, read the earlier entries in every `mock-log.md` in `rounds/`, including `rounds/_practice/mock-log.md`. Look at the "Top two fixes" and the weakest rubric item in each.
+
+If the same weak spot shows up in two or more sessions, including this one, say so in one line. Name the sessions. Example: "Opening with background instead of the answer showed up on 2026-12-03 and today." Then offer: "Shall I save this as a learning, so future prep starts from it? Say `update-memory`." Only offer. Do not write to `wiki/learnings.md` from this skill.
+
+If it showed up only once, say nothing about it. One session is a data point, not a pattern.
+
 ## Optional: a written rehearsal script
 
 If the user asks for a written practice script instead of a live mock:

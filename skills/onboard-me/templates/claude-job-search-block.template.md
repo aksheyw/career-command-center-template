@@ -7,6 +7,7 @@ Read first, every conversation:
 2. `me/profile.md` before writing anything about me. It is the only source for facts about me.
 3. `me/targets.md` before judging whether a job fits.
 4. `me/stories.md` before any interview prep or cover letter.
+5. To find any other job-search file, open `wiki/index.md`, the map.
 
 Never claim:
 {{NEVER_CLAIM_LIST: one line each}}

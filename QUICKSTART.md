@@ -58,6 +58,7 @@ When it finishes, your folder has:
 - `me/targets.md`: the roles, functions, industries and cities you want.
 - `CLAUDE.md`: a one-page briefing Claude reads at the start of every conversation in this folder.
 - `wiki/_hot.md`: a short note on what is happening in your search right now.
+- `wiki/index.md`: a map page that links all the files above. Type `show me my map` to see it.
 
 Read your fact sheet once. You do not need to open the file yourself: type `show me my fact sheet`. To fix anything, just tell Claude, for example "my start date at Northstar was March 2019, fix it in my fact sheet". Claude shows the change before it saves it. Every resume is built from this sheet.
 

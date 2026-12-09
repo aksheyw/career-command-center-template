@@ -45,6 +45,8 @@ Take what you can from the user's input and the tracker. Ask only for what is mi
 - For a rejection: any feedback or signal. If there was none, suggest asking for it with the `outreach` skill's post-rejection note.
 - For progress: what framing or number seemed to land.
 
+**A practice pattern from `mock-interview`.** If the user came here because `mock-interview` found the same weak spot in two or more sessions, there is no application outcome to log. Skip the outcome and source questions. Record it under a heading "Interview practice" in `wiki/learnings.md`: the weak spot, the dates of the sessions it appeared in (from the `mock-log.md` entries), and the fix. Write only what the logs show.
+
 ## STEP 3: Name the learning
 
 Write one specific, usable learning.

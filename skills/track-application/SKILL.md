@@ -48,7 +48,7 @@ Read these from the user's folder:
 - **Keep milestone dates.** Never clear or overwrite a filled **Applied**, **Responded** or **Interview** date when the status changes. A row that reached interview and was then rejected keeps its Interview date. If a status moves forward and its date cell is empty, ask for the date and fill it.
 - On a rejection, ask for the stated reason. If there is none, write "no reason given". Suggest asking for feedback with the `outreach` skill's post-rejection note.
 - If the user withdraws, set Status to `skip` and put "withdrew: <reason>" in **Outcome reason**. Offer the `outreach` withdrawal note.
-- If the company has replied for the first time and `wiki/companies/<company>.md` does not exist, create it with a heading, the role, the contact, the source, and a dated line for the reply. Later rounds and notes go there.
+- If the company has replied for the first time and `wiki/companies/<company>.md` does not exist, create it with a heading, the role, the contact, the source, and a dated line for the reply. Add a plain relative link back to the tracker: `[Tracker](../applications.md)`. Later rounds and notes go there.
 
 **A pending decision is never a loss.** If a round has happened and no decision has arrived, the row stays `interview` (or its current status). Never move it to `rejected` or `discarded` until the company says no, or the user decides it is dead.
 
@@ -104,6 +104,15 @@ Field rules:
 - **Last follow-up:** `YYYY-MM-DD` of the last follow-up sent, else `-`.
 
 On a new application, first check that no row has the same key. If one does, it is an update, not a new row. Otherwise append a row with Responded and Interview `-` and Follow-ups `0`. Fill Score, Verdict and Knockouts from the evaluation report if there is one, else `-`. On an update, replace the one row that matches the key, keeping its Num and every filled date. Show the old and new row before writing. Write the file back.
+
+### Keep the map current
+
+If `wiki/index.md` (the map) exists, add a line for each file this skill just created, and only for those:
+- The tracker: `- [Application tracker](applications.md)` under "Applications and learnings".
+- The learnings file: `- [What worked and what did not](learnings.md)` under "Applications and learnings".
+- A company page: `- [<Company>](companies/<company>.md)` under "Companies".
+
+Replace a "None yet" line under that heading. Do not add a line that is already there. If the map does not exist, skip this and say once that `onboard-me` can make one.
 
 ## STEP 5: Pipeline summary
 

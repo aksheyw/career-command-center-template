@@ -1,5 +1,24 @@
 # Changelog: Career Command Center Template
 
+## 3.1.0 (2026-12)
+
+Three changes for the alumni workshop. Every existing guardrail stays: `[TO CONFIRM]` for a missing fact, the never-claim list, and nothing is sent without you.
+
+### Outreach does its homework first
+- `outreach` has a new STEP 0b. Before it drafts, it checks whether the job is still open: your saved job post and tracker first, then the job link, then the company's own careers page. It gives the link and the date it checked.
+- If it cannot confirm the job is open, it says so and why. It does not ask for a referral to a role it could not confirm. It drafts a 15-minute conversation ask instead.
+- It asks you for what you know about the person (how you know them, their LinkedIn PDF or text). It uses only what you give it, with the same privacy rules as `research-interviewer`. It never looks for contact details.
+- Company facts in the message need a link. It shows this homework before the draft.
+
+### A map of your folder
+- `onboard-me` now makes `wiki/index.md`: one page that links every file in `me/` and `wiki/`, plus `CLAUDE.md`. It never links `_private/`. If your folder was set up with 3.0, `onboard-me` offers to make the map.
+- `references/workspace-layout.md` has a new section, "The map page and links back". `research-interviewer`, `debrief` and `track-application` add new company pages, round folders, the tracker and the learnings file to the map, and link round briefs and debriefs to and from the company page.
+- Links are plain relative links. Most notes apps make them clickable.
+
+### Learnings now reach more skills
+- `evaluate`, `outreach`, `interview` and `research-interviewer` read `wiki/learnings.md` before they act, and say which lesson they used. A lesson never changes a knockout and is never treated as a fact about you.
+- `mock-interview` now checks earlier practice logs. When the same weak spot shows up in two or more sessions, it offers to save it with `update-memory`, which records it under "Interview practice".
+
 ## 3.0.0 (2026-12)
 
 Version 3 is for mid-career professionals in any function, most of them not technical, many of them between jobs. Two problems drove it. Version 2 stored your data inside the plugin's own folder, which is replaced on every update. And it spoke only to senior product managers.

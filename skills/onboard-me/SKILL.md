@@ -1,6 +1,6 @@
 ---
 name: onboard-me
-description: "Set up your job-search folder so Claude knows you. Reads your old resume and LinkedIn PDF first, then asks only what they do not answer, one plain question at a time. Builds your briefing sheet (CLAUDE.md), fact sheet, three best stories, targets and a 'what is happening now' page. Also copies your files over from v2, without changing the originals. Use when someone says 'set me up', 'get to know me', 'start my job search', or when another skill finds no me/profile.md. Argument: none."
+description: "Set up your job-search folder so Claude knows you. Reads your old resume and LinkedIn PDF first, then asks only what they do not answer, one plain question at a time. Builds your briefing sheet (CLAUDE.md), fact sheet, three best stories, targets, a 'what is happening now' page and a map page that links them all. Also copies your files over from v2, without changing the originals. Use when someone says 'set me up', 'get to know me', 'start my job search', or when another skill finds no me/profile.md. Argument: none."
 ---
 
 # Onboard me: build your job-search brain
@@ -18,6 +18,7 @@ You are helping a person set up their job-search folder so that every future con
 | `me/stories.md` | your story bank |
 | `me/targets.md` | what you are looking for |
 | `wiki/_hot.md` | what is happening now |
+| `wiki/index.md` | your map (one page that links every file) |
 | `sources/` | your originals (old resume, LinkedIn PDF, job posts, never edited) |
 | `me/canonical-resume.*` | your master resume (the one every tailored resume starts from) |
 | `_private/` | your private folder (pay and references; never shared) |
@@ -148,7 +149,8 @@ Write `me/stories.md` with the index table on top and the three stories below. S
 2. **If `CLAUDE.md` already exists:** do not replace it. Fill `templates/claude-job-search-block.template.md`. Show it as lines to add at the bottom, and wait for a yes before adding them.
 3. **If there is no `wiki/_hot.md`:** write one from `templates/_hot.template.md`. Keep it under 40 lines.
 4. **If `wiki/_hot.md` already exists:** show a short "Job search" section to add, and wait for a yes.
-5. Show the person every file you wrote or changed in this stage.
+5. **The map.** If there is no `wiki/index.md`, write one from `templates/index.template.md`. Link every file that now exists in `me/` and `wiki/`, plus `CLAUDE.md`. Use plain links relative to the `wiki/` folder, such as `[Fact sheet](../me/profile.md)`. Link only files that exist right now. Leave out any line for a file you did not create, such as the tracker. Never link a file in `_private/`. If `wiki/index.md` already exists, show the lines to add under a "Job search" heading, and wait for a yes.
+6. Show the person every file you wrote or changed in this stage. Tell them in one line: "Your map lists every file. Ask me 'show me my map' any time."
 
 ### Stage 9. Prove it works: the fresh-chat check (about 2 minutes)
 
@@ -183,6 +185,7 @@ Run each one and show the result.
 - [ ] Nothing was written under `${CLAUDE_PLUGIN_ROOT}` or `~/.claude/`.
 - [ ] `CLAUDE.md` is under one page and tells Claude to read `wiki/_hot.md`, `me/profile.md`, `me/targets.md` and `me/stories.md`.
 - [ ] `wiki/_hot.md` is under 40 lines.
+- [ ] `wiki/index.md` exists. Every link in it points to a file that exists. Open each linked path to prove it. No link points into `_private/`.
 - [ ] Every number in `me/profile.md` and `me/stories.md` came from the person or their files.
 - [ ] If files were copied from v2, every tracker row arrived, matched by company, role and date applied (see the migration guide).
 - [ ] If the person approved a master resume, `me/canonical-resume.<ext>` exists, matches the original byte for byte, and `me/profile.md` names it under "Canonical resume".
@@ -206,10 +209,12 @@ The quick version is shorter, not emptier. `evaluate` and `apply` read the timel
 7. **Numbers, short.** Pick the three to five numbers they would most want on a resume. Run Stage 6's check on each one. Mark every other number from their files `[TO CONFIRM]` in "To check". Never use an unchecked number as verified.
 8. **One story.** Ask: "Tell me about a win you are proud of." Write it as in Stage 7.
 9. **Write and show** `me/profile.md` (from the template, with the timeline, contact line, owned lists and numbers), `me/targets.md` and `me/stories.md`.
-10. **Stage 8**, so the next conversation knows them.
+10. **Stage 8**, including the map, so the next conversation knows them.
 
 At the top of `me/profile.md`, add the line: "Quick setup done on <date>. Stories, numbers and targets are partly filled." Tell them what is still open, and that they can finish later by saying "finish my setup".
 
 ## If the person returns later
 
 If `me/profile.md` already exists, do not start again. Read what exists, show a one-line summary of each file, and ask: "What would you like to add or fix?" Then run only the stages needed.
+
+If `wiki/index.md` does not exist (for example, the folder was set up with version 3.0), offer once: "Shall I make a map page that links all your files?" On a yes, build it as in Stage 8, step 5. Link every file that exists now, including the tracker, the learnings file, company pages and round folders. Show it before writing.

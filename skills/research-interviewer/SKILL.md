@@ -37,6 +37,7 @@ Read, if they exist:
 - `me/profile.md`, `me/stories.md`, `me/targets.md` (the user's function, level and role archetypes).
 - `${CLAUDE_PLUGIN_ROOT}/references/function-archetypes.md`, if it exists. It describes how rounds differ by function.
 - `wiki/companies/<company>.md` and `wiki/applications.md` for this company's history.
+- `wiki/learnings.md`, if it exists: what worked and what did not in earlier rounds and applications. If a lesson fits this round (for example "I ran long on the pitch in two screens"), add it under "What this means for the room" and say which lesson it came from. A lesson is about the user's craft. It is never a fact about the interviewer. If the file does not exist, carry on. Do not create it.
 - Earlier round folders for this same application (`rounds/<company>-<role-slug>/`), especially any `debrief.md` and `jd.md`. Do not open a `transcript.md` or recording yet. Step 4 asks permission first.
 - `sources/` for the saved JD.
 
@@ -60,7 +61,7 @@ Pick or create the folder with the shared rule in `workspace-layout.md` ("Round 
 
 ## Step 3: Company brief
 
-Write `rounds/<company>-<role-slug>/<nn>-<round-type>/brief.md` with these sections.
+Write `rounds/<company>-<role-slug>/<nn>-<round-type>/brief.md` with these sections. Just under its title, it links back to the company page, as a plain relative link: `Company page: [<company>](../../../wiki/companies/<company>.md)` (see "The map page and links back" in `workspace-layout.md`).
 
 ### What the company does
 What they sell, to whom, and how they make money. Three to five lines. Cite each fact with a link or a file name. You may search the web for company facts: news, annual reports, earnings calls, the company's own site.
@@ -143,7 +144,9 @@ If the user supplied nothing about a person, still make the file. Fill it only w
 
 ## Step 5: Update the company page
 
-Add a short dated entry to `wiki/companies/<company>.md` (create it if missing): round number and type, who is on it, and a link to the brief. Do not copy persona details into the wiki.
+Add a short dated entry to `wiki/companies/<company>.md` (create it if missing): round number and type, who is on it, and a link to the brief. Write the link as a plain relative link, for example `[Round 02 brief](../../rounds/<company>-<role-slug>/<nn>-<round-type>/brief.md)`. Do not copy persona details into the wiki. Do not link persona files from the wiki.
+
+Then update the map, `wiki/index.md`, if it exists. If you just created the company page, add `- [<Company>](companies/<company>.md)` under "Companies". If you just created the round folder, add `- [<Company>, round <nn>, <round type>](../rounds/<company>-<role-slug>/<nn>-<round-type>/)` under "Interview rounds". Do not add a line that is already there. If the map does not exist, skip this and say once that `onboard-me` can make one.
 
 ## Step 6: Report and hand off
 
