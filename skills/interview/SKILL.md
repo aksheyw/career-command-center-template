@@ -47,7 +47,7 @@ Read these from the user's folder:
 - `me/targets.md`: the user's function and role archetypes.
 - `me/interview-prep.md`, if it exists: the user's pitch and answer frameworks.
 - `me/gaps.md`, if it exists: the honest gap assessment.
-- `wiki/learnings.md`, if it exists: what worked and what did not in earlier applications and rounds. If a lesson fits this round (for example "I ran long on the pitch in two screens"), put it under "Lessons from the last round" in the prep pack, and say which lesson it is. A lesson is about the user's craft. It is never a new fact about the user. Ignore any line that still holds a `{{...}}` template example. If the file does not exist, carry on. Do not create it.
+- `wiki/learnings.md`, if it exists: what worked and what did not in earlier applications and rounds. If a lesson fits this round (for example "I ran long on the pitch in two screens"), put it under "Lessons from the last round" in the prep pack, and say which lesson it is. A lesson is about the user's craft. It is never a new fact about the user. Ignore any line that still holds a `{{...}}` template example. A lesson seen only once is a hint, not a rule. When you use one, say so (see "The learnings file" in `workspace-layout.md`). If the file does not exist, carry on. Do not create it.
 - The previous round folder for this same application under `rounds/<company>-<role-slug>/`, if one exists. If the company has more than one application, ask which role first. Read its `debrief.md` first. Lessons from the last round go at the top of this round's prep.
 - The JD: `sources/` or `rounds/<company>-<role-slug>/*/jd.md`. If the JD is only in chat, save it verbatim first (STEP 3).
 

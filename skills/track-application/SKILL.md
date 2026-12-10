@@ -25,7 +25,7 @@ Before STEP 1, decide whether this is a tracker-only request. It is one when the
 Read these from the user's folder:
 
 - `wiki/applications.md`: the structured tracker. Note the date the file was last changed. If it is more than about two weeks old, say so before answering any status question. The tracker is only as current as its last update.
-- `wiki/learnings.md`: what has worked and what has not. If it does not exist, create it by copying `${CLAUDE_PLUGIN_ROOT}/references/CUSTOMIZATION_MEMORY.example.md` into `wiki/learnings.md`. Never write to the plugin copy.
+- `wiki/learnings.md`: what has worked and what has not. If it does not exist, create it from `${CLAUDE_PLUGIN_ROOT}/references/CUSTOMIZATION_MEMORY.example.md`, as "The learnings file" in `workspace-layout.md` says: headings and plain text only, never a `{{...}}` line or a note written for the plugin's own copy. Never write to the plugin copy.
 - `me/targets.md`: the user's role archetypes. These are the values for the **Type** column.
 
 ## STEP 2: Work out the action
@@ -61,7 +61,7 @@ Read these from the user's folder:
 
 ## STEP 3: Update the learnings
 
-Propose additions to `wiki/learnings.md` under "Successful Patterns" or "Unsuccessful Patterns". Show them first. Write only after the user agrees. Use this shape:
+Propose additions to `wiki/learnings.md` under "Successful Patterns" or "Unsuccessful Patterns". Show them first. Write only after the user agrees. One application is a hint, not a rule: say how many applications each learning rests on. Use this shape:
 
 ```
 #### [Type] - [Company] - [Outcome]
@@ -70,7 +70,7 @@ Source: [recruiter-outbound / referral-warm / referral-list / career-site / job-
 Resume strategy: [what was emphasised]
 Cover letter hook: [the opener used]
 Result: [screen / reject / offer / pending]
-Learning: [what this means for future applications]
+Learning: [what this means for future applications] (seen in [n] application(s), [companies], [dates])
 ```
 
 ## STEP 4: Keep the structured tracker (required)

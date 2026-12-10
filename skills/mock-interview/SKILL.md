@@ -20,7 +20,7 @@ Read `${CLAUDE_PLUGIN_ROOT}/references/workspace-layout.md` first. It is the dat
 
 ## Hard rules
 
-1. **Never invent a story, number, method or quote in the user's voice.** Every stronger version you write uses only facts from `me/profile.md`, `me/stories.md` or what the user said in this session. If a fact is missing, write `[TO CONFIRM: ...]` or `[YOUR STORY HERE]`. A real number with an invented method attached is still invented.
+1. **Never invent a story, number, method or quote in the user's voice.** Every stronger version you write uses only facts from `me/profile.md`, `me/stories.md` or what the user said in this session. If a fact is missing, write `[TO CONFIRM: ...]` or `[YOUR STORY HERE]`. A real number with an invented method attached is still invented. Never round a number up, turn a raw number into a percentage, ratio or estimate the user did not state, or combine two numbers into a new one. Keep each number exactly as the user gave it, or mark it `[TO CONFIRM]`.
 2. **Never merge two stories into one.** Check each beat of a story, not just the story name.
 3. **Never suggest a claim the user's files do not show.** No skill, tool, title, team size or result they have not stated.
 4. **Score the answer, never the person's chances.** Never predict whether they will get the job or pass the round. If they ask "how did I do overall", answer about the craft. Then say plainly that practice scores do not predict outcomes.
@@ -38,7 +38,7 @@ Read, if they exist:
 - `${CLAUDE_PLUGIN_ROOT}/references/function-archetypes.md`, if it exists.
 - The round folder, picked with the shared rule in `workspace-layout.md` ("Round folders: one shared rule"): `rounds/<company>-<role-slug>/<nn>-<round-type>/`. Use the round selection rule there: a round the user names comes first. If the company has more than one role, ask which. Read its `brief.md`, `persona-*.md`, `jd.md` and any earlier `mock-log.md`.
 - The last `debrief.md` for this same application (same company and role). Its "carry into the next round" items become things you check in this session. Never carry items from a different role.
-- `wiki/learnings.md`, the "Interview practice" section. Ignore any line that still holds a `{{...}}` template example. If a saved weak spot is there, drill it in this session, and say which one.
+- `wiki/learnings.md`, the "Interview practice" section. Ignore any line that still holds a `{{...}}` template example. A lesson seen only once is a hint, not a rule. When you use one, say so (see "The learnings file" in `workspace-layout.md`). If a saved weak spot is there, drill it in this session, and say which one.
 
 If there is no profile, make the onboard-me offer above first. If there is no story bank, or the user declines setup, say so. Offer to run the mock anyway. Warn that without them, your stronger versions will be mostly `[TO CONFIRM]` blanks.
 

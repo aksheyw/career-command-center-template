@@ -25,7 +25,7 @@ If `${CLAUDE_PROJECT_DIR}/me/profile.md` does not exist, do not judge fit from g
 - `${CLAUDE_PROJECT_DIR}/me/targets.md`: functions, archetypes, cities, deal-breakers, the "what I repeatedly do" statement and the anti-match list.
 - `${CLAUDE_PROJECT_DIR}/me/stories.md`: the index table at the top, then the full stories as needed.
 - `${CLAUDE_PROJECT_DIR}/_private/compensation.md`, if it exists: the user's pay floor and target range. Read it only to score pay. Never copy a figure out of it into any file.
-- `${CLAUDE_PROJECT_DIR}/wiki/learnings.md`, if it exists: what worked and what did not in earlier applications. If a lesson bears on this role (for example "roles that need relocation were all self-filtered"), name it in the report and say how it shaped your read. A lesson can raise a flag. It never changes a knockout result, never adds a fact about the user, and never replaces the scoring method. Ignore any line that still holds a `{{...}}` template example. If the file does not exist, carry on. Do not create it.
+- `${CLAUDE_PROJECT_DIR}/wiki/learnings.md`, if it exists: what worked and what did not in earlier applications. If a lesson bears on this role (for example "roles that need relocation were all self-filtered"), name it in the report and say how it shaped your read. A lesson can raise a flag. It never changes a knockout result, never adds a fact about the user, and never replaces the scoring method. Ignore any line that still holds a `{{...}}` template example. A lesson seen only once is a hint, not a rule. When you use one, say so (see "The learnings file" in `workspace-layout.md`). If the file does not exist, carry on. Do not create it.
 - `${CLAUDE_PLUGIN_ROOT}/skills/resume-customizer/references/evaluation-framework.md`: the scoring method.
 - `${CLAUDE_PLUGIN_ROOT}/references/function-archetypes.md`: only where `me/targets.md` does not define the user's archetypes.
 
@@ -52,7 +52,7 @@ A match on domain alone is weak. A match on discipline is what interviews test.
 ## STEP 5: "What I repeatedly do" and the anti-match list
 
 1. Read the user's "what I repeatedly do" statement in `me/targets.md`. It is one or two sentences about the work they have done again and again, across roles.
-2. If it is missing, draft one from `me/profile.md`, mark it [TO CONFIRM], and show it to the user. Do not save it until they agree.
+2. If it is missing, draft one from `me/profile.md`, mark it [TO CONFIRM], and show it to the user in the report. Do not save it.
 3. Compare the role's discipline to that statement. Fit means the job asks for what the user has done many times, not something they touched once or an employer's label.
 4. Read the anti-match list in `me/targets.md`: kinds of role the user has decided are not a fit (for example "pure people management with no delivery", "field sales with heavy travel"). If the role hits an item on that list, say so near the top.
 
@@ -64,7 +64,7 @@ Follow `evaluation-framework.md`:
 - **Block C:** seniority, against the level in `me/targets.md`.
 - **Block D:** pay. First read the user's floor and target range from `_private/compensation.md`. **If there is no range there, skip the pay score.** Say: "I skipped the pay score because I do not have your target range. Run onboard-me, or tell me your floor and range, to add it." Never score pay against a guess or a range you made up. If there is a range, research with WebSearch: AmbitionBox, Glassdoor, Naukri's salary pages or local equivalents. Levels.fyi and Blind cover mostly tech roles, so use them only for those. Cite each source with its URL and the date you checked it. If the user is between jobs, compare against the target, not a last salary. Pay numbers stay in the report; never write them into a file outside `_private/`.
 - **Block E:** the top 5 resume edits and top 3 LinkedIn edits for this role.
-- **Block F:** match stories from `me/stories.md` to the requirements. Open the full story before you rely on it. List requirements with no matching story as story gaps.
+- **Block F:** match stories from `me/stories.md` to the requirements. Open the full story before you rely on it. List requirements with no matching story as story gaps, in the report only.
 - **Block G:** is the posting real and live? Flag postings older than about 30 days, reposts, and vague JDs.
 
 ## STEP 7: Score and verdict
@@ -87,7 +87,7 @@ KNOCKOUTS: [all passed / failed: X]
 DISCIPLINE: [..]  DOMAIN: [..]
 MATCHES "WHAT I REPEATEDLY DO": [yes / partly / no, with one line why]
 ANTI-MATCH HIT: [none / which item]
-LESSONS USED: [none / which lessons from wiki/learnings.md, one line each]
+LESSONS USED: [none / which lessons from wiki/learnings.md, one line each; mark a lesson seen only once as a hint]
 ```
 
 If the verdict is CAUTION or SKIP, say exactly what would have to change for it to be a GO. Do not soften the gaps.
@@ -95,6 +95,7 @@ If the verdict is CAUTION or SKIP, say exactly what would have to change for it 
 ## Rules
 
 - Use only the user's own facts. Never invent a number, skill or result. Mark unknowns as [TO CONFIRM].
+- This skill never writes to `me/stories.md` or any other file in `me/`. List story gaps in your answer only. You may offer to run `update-memory` or `interview` to work on them.
 - In anything the user reads, say "role type", never "archetype". The word "archetype" stays only in file names.
 - Follow the never-claim list and the scope rules in `resume-customizer/SKILL.md`.
 - Pay research must cite sources with links and dates.

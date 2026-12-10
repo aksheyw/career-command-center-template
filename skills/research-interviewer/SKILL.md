@@ -37,7 +37,7 @@ Read, if they exist:
 - `me/profile.md`, `me/stories.md`, `me/targets.md` (the user's function, level and role archetypes).
 - `${CLAUDE_PLUGIN_ROOT}/references/function-archetypes.md`, if it exists. It describes how rounds differ by function.
 - `wiki/companies/<company>.md` and `wiki/applications.md` for this company's history.
-- `wiki/learnings.md`, if it exists: what worked and what did not in earlier rounds and applications. If a lesson fits this round (for example "I ran long on the pitch in two screens"), add it under "What this means for the room" and say which lesson it came from. A lesson is about the user's craft. It is never a fact about the interviewer. Ignore any line that still holds a `{{...}}` template example. If the file does not exist, carry on. Do not create it.
+- `wiki/learnings.md`, if it exists: what worked and what did not in earlier rounds and applications. If a lesson fits this round (for example "I ran long on the pitch in two screens"), add it under "What this means for the room" and say which lesson it came from. A lesson is about the user's craft. It is never a fact about the interviewer. Ignore any line that still holds a `{{...}}` template example. A lesson seen only once is a hint, not a rule. When you use one, say so (see "The learnings file" in `workspace-layout.md`). If the file does not exist, carry on. Do not create it.
 - Earlier round folders for this same application (`rounds/<company>-<role-slug>/`), especially any `debrief.md` and `jd.md`. Do not open a `transcript.md` or recording yet. Step 4 asks permission first.
 - `sources/` for the saved JD.
 

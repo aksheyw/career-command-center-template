@@ -25,6 +25,7 @@ All your data lives in your job-search folder, `${CLAUDE_PROJECT_DIR}`. If that 
 - If the user does not know why something worked or failed, write "reason unknown". Do not guess and write it as fact.
 - A pending decision is not a loss. Do not log an in-flight application as unsuccessful.
 - Never write pay figures here. They belong in `_private/`.
+- Never round a number up, turn a raw number into a percentage, ratio or estimate the user did not state, or combine two numbers into a new one. Keep each number exactly as the user gave it, or mark it `[TO CONFIRM]`.
 
 ## Practice path (check this first)
 
@@ -33,13 +34,13 @@ If the user came here from `mock-interview` with a repeat weak spot, or asks to 
 1. Do not read the tracker. Do not ask about the company, role, source, outcome or tailoring.
 2. Read the matching entries in every `rounds/**/mock-log.md`, including `rounds/_practice/mock-log.md`. Use only entries that show this weak spot as a real deficit. "Weakest item: none" never counts. Count the separate logged mock sessions that show it, and report the actual number: 0, 1, 2 or more. Save a repeat lesson only when the count is two or more. If it is fewer, say so, for example: "This weak spot shows up in 0 logged practice sessions so far." Save it only if the user insists. Then mark the entry "seen in <n> session(s)", with the real count.
 3. If `wiki/learnings.md` does not exist, create it from the template, as STEP 1 says.
-4. Preview the entry: the weak spot, the dates of the sessions it appeared in, and the fix. Write only what the logs show.
+4. Preview the entry: the weak spot, the dates of the sessions it appeared in, and the fix. End it with its count, for example "(seen in 2 sessions, practice, 2026-12-03 and 2026-12-10)". Write only what the logs show.
 5. After a yes, save it under "## Interview practice" in `wiki/learnings.md`. If that heading is missing, add it. If the weak spot is already there, update its dates and its session count instead of adding a second entry.
 6. Then, if `wiki/_hot.md` exists, change only its practice line: the newest practice lesson, in one line. If it has no practice line, add one. Leave the rest of the file as it is. Do not run STEP 5. Never create or edit a company note on this path. Keep the map current as the last paragraph of STEP 2 says.
 
 ## STEP 1: Read the current files
 
-Read `wiki/learnings.md` in full. If it does not exist, create it by copying `${CLAUDE_PLUGIN_ROOT}/references/CUSTOMIZATION_MEMORY.example.md` into `wiki/learnings.md`. Never write to the plugin copy.
+Read `wiki/learnings.md` in full. If it does not exist, create it from `${CLAUDE_PLUGIN_ROOT}/references/CUSTOMIZATION_MEMORY.example.md`, as "The learnings file" in `workspace-layout.md` says: headings and plain text only, never a `{{...}}` line or a note written for the plugin's own copy. Never write to the plugin copy.
 
 Read `wiki/_hot.md` if it exists. Also read the company's row in `wiki/applications.md`, and `me/targets.md` for the user's role archetypes.
 
@@ -68,6 +69,7 @@ Write one specific, usable learning.
 - Not "bad fit". Say which part of the framing missed.
 - Link it to patterns already in the file, by role type and by source.
 - If one outcome is the only evidence, say so. One data point is a note, not a rule.
+- End every entry with where it came from and how often it was seen, for example "(seen in 1 round, Northwind, 2026-12-10)". If the learning is already there, update its count and dates instead of adding a second entry.
 
 ## STEP 4: Update `wiki/learnings.md`
 
