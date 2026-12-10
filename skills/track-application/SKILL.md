@@ -16,6 +16,10 @@ All your data lives in your job-search folder, `${CLAUDE_PROJECT_DIR}`. If that 
 - If a file this skill needs is missing but an old v2 copy exists (for example `${CLAUDE_PLUGIN_ROOT}/references/applications.md`), do not use or move it. Tell the user to run `onboard-me`, which copies v2 files across safely.
 - In the tracker, an empty cell is `-`. Older trackers may use a long dash. Treat both as empty.
 
+## Tracker-only requests (decide this first)
+
+Before STEP 1, decide whether this is a tracker-only request. It is one when the user says so (for example "just update the tracker") or when `outreach` sends it as tracker only. A tracker-only request writes only `wiki/applications.md`. Do not create or edit `wiki/learnings.md`, a company page or the map, `wiki/index.md`. In STEP 1, read only the files that already exist. Skip STEP 3 and "Keep the map current" in STEP 4.
+
 ## STEP 1: Read current state
 
 Read these from the user's folder:
@@ -49,7 +53,7 @@ Read these from the user's folder:
 - On a rejection, ask for the stated reason. If there is none, write "no reason given". Suggest asking for feedback with the `outreach` skill's post-rejection note.
 - If the user withdraws, set Status to `skip` and put "withdrew: <reason>" in **Outcome reason**. Offer the `outreach` withdrawal note.
 - If the company has replied for the first time and `wiki/companies/<company>.md` does not exist, create it with a heading, the role, the contact's first name and role, the source, and a dated line for the reply. If the page exists but lacks the role, the source, a dated reply line or the tracker link, fill in what is missing, whichever skill made the page (for example `research-interviewer`, `debrief` or `outreach`). Add a plain relative link back to the tracker: `[Tracker](../applications.md)`. Later rounds and notes go there.
-- If the user asked for the tracker only, update only the tracker. Skip the company page step above.
+- On a tracker-only request (see the top of this skill), skip the company page step above.
 
 **A pending decision is never a loss.** If a round has happened and no decision has arrived, the row stays `interview` (or its current status). Never move it to `rejected` or `discarded` until the company says no, or the user decides it is dead.
 

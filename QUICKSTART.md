@@ -124,7 +124,7 @@ To practise by listening and speaking away from your desk, see [docs/notebooklm-
 
 ## Set up with version 3.0?
 
-Update the plugin: open **Customize**, then **Plugins**, and look for an update option on career-cc. If there is none, uninstall career-cc and install it again (Step 1). Your `Job Search` folder is not touched. Then run `/career-cc:onboard-me` once to get the map of your folder.
+Update the plugin: open **Customize**, then **Plugins**, and look for an update option on career-cc. If there is none, uninstall career-cc and install it again (Step 1). Your `Job Search` folder is not touched. Then check that **Customize**, then **Plugins**, shows career-cc version 3.1.0. If it still shows the old version, remove the marketplace and add it again with the same address, `aksheyw/career-command-center-template`. Then install career-cc again. Next, start a new conversation in the Code tab, in your `Job Search` folder. A conversation that was already open may still run the old version. Then run `/career-cc:onboard-me` once to get the map of your folder.
 
 ## Used version 2 before?
 

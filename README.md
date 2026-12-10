@@ -14,7 +14,7 @@
 
 ---
 
-This is a plugin for Claude, Anthropic's AI assistant. A plugin is an add-on you install once. Then you tell it about yourself. Each skill does one job. One tells you whether a job is worth your time. Others make a tailored resume and cover letter, interview prep and a mock interview. Every fact comes from your own files.
+This is a plugin for Claude, Anthropic's AI assistant. A plugin is an add-on you install once. Then you tell it about yourself. Each skill does one job. One tells you whether a job is worth your time. Others make a tailored resume and cover letter, interview prep and a mock interview. Facts about you come only from your own files.
 
 It is for mid-career professionals in any function, employed or between jobs. You do not need to be technical.
 
@@ -41,7 +41,7 @@ There are no API keys to set up and nothing to code.
 
 **Check it worked:** in your `Job Search` folder (see the next section), type `/` and look for entries starting with `career-cc:`.
 
-Menu names in the app change from time to time. If a label above does not match what you see, look for the closest one. You can also click **+** next to the message box in the Code tab and choose **Add plugins** or **Plugins**.
+Menu names in the app change from time to time. If a label above does not match what you see, look for the closest one. You can also click **+** next to the message box in the Code tab and choose **Add plugins**, or **Plugins** then **Browse plugins** (or **Manage plugins**).
 
 <details>
 <summary>🔧 <b>Prefer the terminal?</b></summary>
@@ -162,9 +162,9 @@ The [`examples/`](examples/) folder holds fictional people and a finished resume
 
 - **Outreach does its homework.** Before `outreach` drafts a cold or weak-tie message about a posted job, it checks that the job is still open and shows you the link and the date it checked. If the job has closed, it suggests asking for a 15-minute conversation instead of a referral.
 - **A map of your folder.** `onboard-me` makes `wiki/index.md`, one page that links your profile, stories, tracker, company pages and round notes. Type `show me my map` to see it.
-- **Practice that remembers.** `mock-interview` notes the weakest item on its scoring sheet each time. When the same weak spot comes back, it offers to save it as a lesson. `evaluate`, `outreach`, `interview` and `research-interviewer` read your saved lessons and say which one they used.
+- **Practice that remembers.** `mock-interview` notes the weakest item on its scoring sheet, when there is one. When the same weak spot comes back, it offers to save it as a lesson. `evaluate`, `outreach`, `interview` and `research-interviewer` read your saved lessons and say which one they used.
 
-Set up with 3.0? Update the plugin first. To update, open **Customize**, then **Plugins**, and look for an update option on career-cc. If there is none, uninstall career-cc and install it again with the steps above. Your `Job Search` folder is not touched. Then run `/career-cc:onboard-me` once. It offers to make the map. The full list of changes is in the [CHANGELOG](CHANGELOG.md).
+Set up with 3.0? Update the plugin first. To update, open **Customize**, then **Plugins**, and look for an update option on career-cc. If there is none, uninstall career-cc and install it again with the steps above. Your `Job Search` folder is not touched. Then check that **Customize**, then **Plugins**, shows career-cc version 3.1.0. If it still shows the old version, remove the marketplace and add it again with the same address, `aksheyw/career-command-center-template`. Then install career-cc again. Next, start a new session in the Code tab, in your `Job Search` folder. A session that was already open may still run the old version. Then run `/career-cc:onboard-me` once. It offers to make the map. The full list of changes is in the [CHANGELOG](CHANGELOG.md).
 
 </details>
 

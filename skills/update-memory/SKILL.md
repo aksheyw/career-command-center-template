@@ -31,10 +31,10 @@ All your data lives in your job-search folder, `${CLAUDE_PROJECT_DIR}`. If that 
 If the user came here from `mock-interview` with a repeat weak spot, or asks to save a pattern from practice interviews, there is no application to log. Use this path instead of STEPs 1 to 4 and STEP 6:
 
 1. Do not read the tracker. Do not ask about the company, role, source, outcome or tailoring.
-2. Read the matching entries in every `rounds/**/mock-log.md`, including `rounds/_practice/mock-log.md`. Use only entries that show this weak spot as a real deficit. "Weakest item: none" never counts. Count the separate mock sessions that show it. If there are fewer than two, say so: "This weak spot shows up in only one practice session so far." Save it only if the user still wants it saved.
+2. Read the matching entries in every `rounds/**/mock-log.md`, including `rounds/_practice/mock-log.md`. Use only entries that show this weak spot as a real deficit. "Weakest item: none" never counts. Count the separate logged mock sessions that show it, and report the actual number: 0, 1, 2 or more. Save a repeat lesson only when the count is two or more. If it is fewer, say so, for example: "This weak spot shows up in 0 logged practice sessions so far." Save it only if the user insists. Then mark the entry "seen in <n> session(s)", with the real count.
 3. If `wiki/learnings.md` does not exist, create it from the template, as STEP 1 says.
 4. Preview the entry: the weak spot, the dates of the sessions it appeared in, and the fix. Write only what the logs show.
-5. After a yes, save it under "## Interview practice" in `wiki/learnings.md`. If that heading is missing, add it. If the weak spot is already there, update its dates instead of adding a second entry.
+5. After a yes, save it under "## Interview practice" in `wiki/learnings.md`. If that heading is missing, add it. If the weak spot is already there, update its dates and its session count instead of adding a second entry.
 6. Then, if `wiki/_hot.md` exists, change only its practice line: the newest practice lesson, in one line. If it has no practice line, add one. Leave the rest of the file as it is. Do not run STEP 5. Never create or edit a company note on this path. Keep the map current as the last paragraph of STEP 2 says.
 
 ## STEP 1: Read the current files
