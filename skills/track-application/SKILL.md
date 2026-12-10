@@ -48,6 +48,7 @@ Read these from the user's folder:
 
 - If exactly one row matches, show it and update it.
 - If no row matches, or more than one does, show the candidates and ask which one. Never guess, and never add a second row for the same application.
+- **Never assume the user applied.** For a new row that starts with a recruiter or headhunter reaching out, or with outreach before any application, ask whether they applied. If they did not, use `responded` (the company side made contact) or `evaluated`, and leave **Applied** empty.
 - On a real reply, fill **Responded**. On an interview, fill **Interview**. Do not just change Status.
 - **Keep milestone dates.** Never clear or overwrite a filled **Applied**, **Responded** or **Interview** date when the status changes. A row that reached interview and was then rejected keeps its Interview date. If a status moves forward and its date cell is empty, ask for the date and fill it.
 - On a rejection, ask for the stated reason. If there is none, write "no reason given". Suggest asking for feedback with the `outreach` skill's post-rejection note.
