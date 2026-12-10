@@ -31,9 +31,13 @@ Each line links one file. Add a line only for a file that exists. Skills add the
 
 ## Interview rounds
 
-{{ROUND_LINES, one per round folder, or "None yet."}}
+{{ROUND_LINES, one per round, linking its brief.md (or debrief.md if there is no brief), or "None yet."}}
+
+## Reports
+
+{{REPORT_LINES, one per wiki/pattern-analysis-*.md file, or "None yet. patterns adds its reports here."}}
 
 ## Originals and private files (not linked)
 
 - `sources/`: originals, never edited
-- `_private/`: pay and references. Not linked here, so this page can be shown to someone without opening them.
+- `_private/`: pay and references. Never linked here.

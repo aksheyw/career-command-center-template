@@ -118,6 +118,14 @@ For a single round, the `debrief` skill writes the detail into that round's fold
 
 ---
 
+## Interview practice
+
+Weak spots that showed up in two or more practice sessions. `update-memory` saves them from the `mock-interview` logs.
+
+- {{Weak spot, e.g. "Opens with background instead of the answer"}}: {{dates of the sessions}}. Fix: {{what to do instead}}
+
+---
+
 ## Monthly review
 
 - **Month 1:** {{What patterns are starting to show?}}

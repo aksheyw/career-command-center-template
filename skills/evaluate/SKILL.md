@@ -25,7 +25,7 @@ If `${CLAUDE_PROJECT_DIR}/me/profile.md` does not exist, do not judge fit from g
 - `${CLAUDE_PROJECT_DIR}/me/targets.md`: functions, archetypes, cities, deal-breakers, the "what I repeatedly do" statement and the anti-match list.
 - `${CLAUDE_PROJECT_DIR}/me/stories.md`: the index table at the top, then the full stories as needed.
 - `${CLAUDE_PROJECT_DIR}/_private/compensation.md`, if it exists: the user's pay floor and target range. Read it only to score pay. Never copy a figure out of it into any file.
-- `${CLAUDE_PROJECT_DIR}/wiki/learnings.md`, if it exists: what worked and what did not in earlier applications. If a lesson bears on this role (for example "roles that need relocation were all self-filtered"), name it in the report and say how it shaped your read. A lesson can raise a flag. It never changes a knockout result, never adds a fact about the user, and never replaces the scoring method. If the file does not exist, carry on. Do not create it.
+- `${CLAUDE_PROJECT_DIR}/wiki/learnings.md`, if it exists: what worked and what did not in earlier applications. If a lesson bears on this role (for example "roles that need relocation were all self-filtered"), name it in the report and say how it shaped your read. A lesson can raise a flag. It never changes a knockout result, never adds a fact about the user, and never replaces the scoring method. Ignore any line that still holds a `{{...}}` template example. If the file does not exist, carry on. Do not create it.
 - `${CLAUDE_PLUGIN_ROOT}/skills/resume-customizer/references/evaluation-framework.md`: the scoring method.
 - `${CLAUDE_PLUGIN_ROOT}/references/function-archetypes.md`: only where `me/targets.md` does not define the user's archetypes.
 

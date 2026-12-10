@@ -5,19 +5,21 @@
 Three changes for the alumni workshop. Every existing guardrail stays: `[TO CONFIRM]` for a missing fact, the never-claim list, and nothing is sent without you.
 
 ### Outreach does its homework first
-- `outreach` has a new STEP 0b. Before it drafts, it checks whether the job is still open: your saved job post and tracker first, then the job link, then the company's own careers page. It gives the link and the date it checked.
-- If it cannot confirm the job is open, it says so and why. It does not ask for a referral to a role it could not confirm. It drafts a 15-minute conversation ask instead.
-- It asks you for what you know about the person (how you know them, their LinkedIn PDF or text). It uses only what you give it, with the same privacy rules as `research-interviewer`. It never looks for contact details.
-- Company facts in the message need a link. It shows this homework before the draft.
+- `outreach` has a new STEP 0b. For a note about a posted role, it checks whether the job is still open: your saved job post and tracker first, then the job link, then the company's own careers page. It gives the link and the date it checked.
+- It skips that check when a person brought you the role: a recruiter's first reply, a reply in an existing thread, a forwardable referral email, or a warm advocate's unposted role. "My recruiter told me about it" counts as a source.
+- It switches to a 15-minute conversation ask only when the role is closed, or for a cold or weak-tie ask it could not confirm. Otherwise it warns you and still drafts what you asked for.
+- It asks you for what you know about the person. It uses only what you give it. It saves nothing about the person unless you ask, and then only a first name, role and one dated line.
+- The tracker's Contact column now holds a first name and role only, never an email or phone.
+- Company facts in the message need a link. It shows this homework, and any web search it ran, before the draft.
 
 ### A map of your folder
-- `onboard-me` now makes `wiki/index.md`: one page that links every file in `me/` and `wiki/`, plus `CLAUDE.md`. It never links `_private/`. If your folder was set up with 3.0, `onboard-me` offers to make the map.
-- `references/workspace-layout.md` has a new section, "The map page and links back". `research-interviewer`, `debrief`, `track-application` and `update-memory` add company pages, round folders, the tracker and the learnings file to the map when it has no line for them yet. Round briefs and debriefs link to and from the company page.
+- `onboard-me` now makes `wiki/index.md`: one page that links every file in `me/` and `wiki/`, plus `CLAUDE.md`. It never links `_private/`. If your folder was set up with 3.0, run `onboard-me` once: it makes the map and offers one line for your `CLAUDE.md` that points to it.
+- `references/workspace-layout.md` has a new section, "The map page and links back". Skills that make company pages, rounds, the tracker, the learnings file or a pattern report add them to the map when it has no line for them yet. Round briefs and debriefs link to and from the company page.
 - Links are plain relative links. Most notes apps make them clickable.
 
 ### Learnings now reach more skills
 - `evaluate`, `outreach`, `interview` and `research-interviewer` read `wiki/learnings.md` before they act, and say which lesson they used. A lesson never changes a knockout and is never treated as a fact about you.
-- `mock-interview` logs the weakest rubric item for each session and checks earlier practice logs. When the same weak spot shows up in two or more sessions, it offers to save it with `update-memory`, which records it under "Interview practice".
+- `mock-interview` logs the weakest rubric item for each session and checks earlier practice logs. When the same weak spot shows up in two or more sessions, it offers to save it, then runs `update-memory`, which records it under "Interview practice" in `wiki/learnings.md`. A saved weak spot is drilled in the next mock.
 
 ## 3.0.0 (2026-12)
 

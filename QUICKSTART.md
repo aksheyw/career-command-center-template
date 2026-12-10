@@ -122,6 +122,10 @@ To practise by listening and speaking away from your desk, see [docs/notebooklm-
 - **Claude asks to install a program.** You do not need to. Say no, and ask for the text version instead. You can open it in Word or Pages.
 - **On Windows, the Code tab says Git is required.** Git is a free program the Code tab needs on Windows. Follow the app's link to install it, then restart the app.
 
+## Set up with version 3.0?
+
+Update the plugin, then run `/career-cc:onboard-me` once to get the map of your folder.
+
 ## Used version 2 before?
 
 **Back up before you update.** Follow "Upgrading from v2" in the [CHANGELOG](CHANGELOG.md), in its order. Then open your new `Job Search` folder and run `/career-cc:onboard-me`. It finds your old files, copies them in and leaves the originals untouched.

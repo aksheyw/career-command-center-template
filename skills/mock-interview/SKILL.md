@@ -36,8 +36,9 @@ Read `${CLAUDE_PLUGIN_ROOT}/references/workspace-layout.md` first. It is the dat
 Read, if they exist:
 - `me/profile.md`, `me/stories.md`, `me/targets.md` (the user's function and level).
 - `${CLAUDE_PLUGIN_ROOT}/references/function-archetypes.md`, if it exists.
-- The round folder, picked with the shared rule in `workspace-layout.md` ("Round folders: one shared rule"): `rounds/<company>-<role-slug>/<nn>-<round-type>/`. For a mock, that is the newest round for this application with no `debrief.md` yet. If the company has more than one role, ask which. Read its `brief.md`, `persona-*.md`, `jd.md` and any earlier `mock-log.md`.
+- The round folder, picked with the shared rule in `workspace-layout.md` ("Round folders: one shared rule"): `rounds/<company>-<role-slug>/<nn>-<round-type>/`. Use the round selection rule there: a round the user names comes first. If the company has more than one role, ask which. Read its `brief.md`, `persona-*.md`, `jd.md` and any earlier `mock-log.md`.
 - The last `debrief.md` for this same application (same company and role). Its "carry into the next round" items become things you check in this session. Never carry items from a different role.
+- `wiki/learnings.md`, the "Interview practice" section. Ignore any line that still holds a `{{...}}` template example. If a saved weak spot is there, drill it in this session, and say which one.
 
 If there is no profile, make the onboard-me offer above first. If there is no story bank, or the user declines setup, say so. Offer to run the mock anyway. Warn that without them, your stronger versions will be mostly `[TO CONFIRM]` blanks.
 
@@ -88,7 +89,7 @@ Between-jobs users: include one question on the gap or the exit, such as "Why di
 Use this format for each rep:
 
 ```
-Rep <N>: <X>/12 (weakest: <item>)
+Rep <N>: <X>/12 (weakest: <item>, or none)
 Flags: question-fit <ok/weak> · substance <ok/weak> · warmth <ok/weak> · rescue <yes/no>
 You said: "<exact line>"
 Stronger: "<rewrite from your own facts>"  (source: <me/stories.md story name, or 'you said this today'>)
@@ -134,7 +135,7 @@ Append to `rounds/<company>-<role-slug>/<nn>-<round-type>/mock-log.md` (the fold
 ## <YYYY-MM-DD> mock: <round type>, playing <persona or 'neutral'>
 Questions: <list>
 Scores per rep: <e.g. 6, 8, 10>
-Weakest item: <the rubric item that scored lowest most often, e.g. "Opens with the answer">
+Weakest item: <the rubric item that scored lowest most often, e.g. "Opens with the answer". Write "none" if every item scored 2 in every rep.>
 Follow-ups: <score each>
 Close: <0/1/2>
 Unsupported numbers: <list or none>
@@ -144,11 +145,18 @@ Homework (facts to find): <list or none>
 
 If a fix needs a new or corrected story, say which story in `me/stories.md` needs it. Do not edit `me/stories.md` yourself without asking.
 
+**Keep the map current.** Follow the link rule in `workspace-layout.md` ("The map page and links back"). If `wiki/index.md` has no line for this round, add one under "Interview rounds". It links the round's `brief.md` if there is one, else this `mock-log.md`. For general practice, the line is `- [Practice log](../rounds/_practice/mock-log.md)`.
+
 ## Step 8: Spot a repeat weak spot
 
 After saving the log, read the earlier entries in every `mock-log.md` in `rounds/`, including `rounds/_practice/mock-log.md`. Look at the "Top two fixes" and the "Weakest item" line in each. Older entries may have no "Weakest item" line. For those, use the top two fixes only.
 
-If the same weak spot shows up in two or more sessions, including this one, say so in one line. Name the sessions. Example: "Opening with background instead of the answer showed up on 2026-12-03 and today." Then offer: "Shall I save this as a learning, so future prep starts from it? Say `update-memory`." Only offer. Do not write to `wiki/learnings.md` from this skill.
+Only a real deficit counts toward a repeat: an item that lost points, or a fix the log names. "Weakest item: none" never counts. Count each session once.
+
+If the same real deficit shows up in two or more sessions, including this one, say so in one line. Name the sessions. Example: "Opening with background instead of the answer showed up on 2026-12-03 and today."
+- If that weak spot is already saved under "Interview practice" in `wiki/learnings.md`, do not offer to save it again. Say it is still showing up, and offer to update its date instead.
+- Otherwise offer: "Shall I save this as a learning, so future prep starts from it?"
+- If the user says yes to either offer, run the `update-memory` practice path right away, and say so: "I am now running update-memory to save it." That skill shows the entry before it writes. This skill never writes to `wiki/learnings.md` itself.
 
 If it showed up only once, say nothing about it. One session is a data point, not a pattern.
 

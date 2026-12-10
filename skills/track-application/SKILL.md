@@ -48,7 +48,7 @@ Read these from the user's folder:
 - **Keep milestone dates.** Never clear or overwrite a filled **Applied**, **Responded** or **Interview** date when the status changes. A row that reached interview and was then rejected keeps its Interview date. If a status moves forward and its date cell is empty, ask for the date and fill it.
 - On a rejection, ask for the stated reason. If there is none, write "no reason given". Suggest asking for feedback with the `outreach` skill's post-rejection note.
 - If the user withdraws, set Status to `skip` and put "withdrew: <reason>" in **Outcome reason**. Offer the `outreach` withdrawal note.
-- If the company has replied for the first time and `wiki/companies/<company>.md` does not exist, create it with a heading, the role, the contact, the source, and a dated line for the reply. Add a plain relative link back to the tracker: `[Tracker](../applications.md)`. Later rounds and notes go there.
+- If the company has replied for the first time and `wiki/companies/<company>.md` does not exist, create it with a heading, the role, the contact's first name and role, the source, and a dated line for the reply. If the page exists but holds only a heading (made early by `research-interviewer` or `debrief`), fill in the missing role, source and dated reply line. Add a plain relative link back to the tracker: `[Tracker](../applications.md)`. Later rounds and notes go there.
 
 **A pending decision is never a loss.** If a round has happened and no decision has arrived, the row stays `interview` (or its current status). Never move it to `rejected` or `discarded` until the company says no, or the user decides it is dead.
 
@@ -79,7 +79,7 @@ Learning: [what this means for future applications]
 
 | Num | Company | Role | Type | Status | Applied | Responded | Interview | Source | Score | Verdict | Knockouts | Outcome reason | Contact | Follow-ups | Last follow-up |
 |-----|---------|------|------|--------|---------|-----------|-----------|--------|-------|---------|-----------|----------------|---------|-----------|----------------|
-| 1   | Northstar | Regional Sales Manager | Enterprise sales | applied | 2026-06-30 | - | - | referral-warm | 4.2 | GO | passed | - | recruiter@northstar.example | 0 | - |
+| 1   | Northstar | Regional Sales Manager | Enterprise sales | applied | 2026-06-30 | - | - | referral-warm | 4.2 | GO | passed | - | Priya, recruiter | 0 | - |
 ```
 
 (The example row is fictional.)
@@ -99,7 +99,7 @@ Field rules:
 - **Knockouts:** `passed`, or `failed: <which one>` (for example `failed: location`), copied from the report. `-` if not checked.
 - **Older trackers without Verdict and Knockouts.** When you next write to the file, add the two columns after Score and fill `-` in every existing row. Show the change before writing. Never fill them from an old Score.
 - **Outcome reason:** required on `rejected`, `discarded` and `skip`. The stated reason, or "no reason given". Never guess a reason and write it as fact.
-- **Contact:** the recruiter or contact, as the user gives it.
+- **Contact:** the contact's first name and role only, for example "Priya, recruiter". Never an email address or a phone number. If an older row holds one, do not copy it anywhere, and offer once to replace it with a first name and role.
 - **Follow-ups:** how many follow-ups were actually sent (not drafted). Starts at `0`.
 - **Last follow-up:** `YYYY-MM-DD` of the last follow-up sent, else `-`.
 

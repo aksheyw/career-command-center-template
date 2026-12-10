@@ -127,6 +127,8 @@ Ranked by count. Include "no reason given".
 
 Every number in the report must come from the tracker. Never round a small count into a confident percentage without showing the count beside it.
 
+**Add the report to the map.** Follow the link rule in `workspace-layout.md` ("The map page and links back"). If `wiki/index.md` exists and has no line for this report, add `- [Pattern analysis, {YYYY-MM-DD}](pattern-analysis-{YYYY-MM-DD}.md)` under "Reports".
+
 ## STEP 5: Close the loop into learnings
 
 Propose one to three concrete additions to `wiki/learnings.md` from the findings (for example "Skip roles that require relocation: 3 of 3 self-filtered or rejected"). Show the change. Write it only after the user approves. This is what makes the analysis build up over time.
@@ -135,4 +137,4 @@ If a finding changes what the user should do this week, also offer to update `wi
 
 ## Boundaries
 
-This skill reads the tracker and reports. It writes only the dated report, and on approval, the learnings change. It never invents outcomes or reasons.
+This skill reads the tracker and reports. It writes only the dated report, its line in the map, and on approval, the learnings change. It never invents outcomes or reasons.

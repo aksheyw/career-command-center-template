@@ -103,14 +103,14 @@ Thank them for one specific thing discussed, only if the user tells you what it 
 ### Second follow-up (1 sent): shorter, 2 or 3 sentences, a new angle
 A fresh, relevant point the user supplies, such as a short update or a useful article. Do not repeat the first. Still name the role.
 
-### No email contact
-Draft a LinkedIn version: 3 sentences, 300 characters at most (a hook specific to the company, a proof point, a soft ask). Suggest running `outreach` to find the right person first.
+### No email address
+The tracker never holds an email address. Ask the user where to send it: an address they have, or LinkedIn. Never guess an address. If they have no address, draft a LinkedIn version: 3 sentences, 300 characters at most (a hook specific to the company, a proof point, a soft ask). Suggest running `outreach` to find the right person first.
 
 Present each draft like this:
 
 ```
 ## Follow-up: {Company}, {Role} (#{n})
-To: {contact, or "no contact: run outreach first"}
+To: {contact's first name and role from the tracker, or "no contact: run outreach first"}
 Subject: {subject}
 Channel: Email / LinkedIn   Days since: {N}   Sent so far: {N}
 

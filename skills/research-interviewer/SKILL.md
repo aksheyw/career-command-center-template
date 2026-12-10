@@ -37,7 +37,7 @@ Read, if they exist:
 - `me/profile.md`, `me/stories.md`, `me/targets.md` (the user's function, level and role archetypes).
 - `${CLAUDE_PLUGIN_ROOT}/references/function-archetypes.md`, if it exists. It describes how rounds differ by function.
 - `wiki/companies/<company>.md` and `wiki/applications.md` for this company's history.
-- `wiki/learnings.md`, if it exists: what worked and what did not in earlier rounds and applications. If a lesson fits this round (for example "I ran long on the pitch in two screens"), add it under "What this means for the room" and say which lesson it came from. A lesson is about the user's craft. It is never a fact about the interviewer. If the file does not exist, carry on. Do not create it.
+- `wiki/learnings.md`, if it exists: what worked and what did not in earlier rounds and applications. If a lesson fits this round (for example "I ran long on the pitch in two screens"), add it under "What this means for the room" and say which lesson it came from. A lesson is about the user's craft. It is never a fact about the interviewer. Ignore any line that still holds a `{{...}}` template example. If the file does not exist, carry on. Do not create it.
 - Earlier round folders for this same application (`rounds/<company>-<role-slug>/`), especially any `debrief.md` and `jd.md`. Do not open a `transcript.md` or recording yet. Step 4 asks permission first.
 - `sources/` for the saved JD.
 
@@ -93,6 +93,7 @@ If an earlier round in this loop has a `debrief.md`, copy its "carry into the ne
 - **Likely probe areas.** Areas, not scripted questions. Predicted questions often do not come up, so prepare moves and stories, not answers.
 - **What not to say.** Example: do not criticise a company this interviewer used to work at.
 - **The close.** One closing question the user will ask. Default: "Is there anything about my background you are still unsure about?"
+- **Lessons used.** Which lesson from `wiki/learnings.md` shaped this brief, or "none".
 
 ### Unknowns
 A list of what you could not find. Each item says who could answer it. Example: "Who drives this round: ask the recruiter."
@@ -146,7 +147,7 @@ If the user supplied nothing about a person, still make the file. Fill it only w
 
 Add a short dated entry to `wiki/companies/<company>.md` (create it if missing): round number and type, who is on it, and a link to the brief. Write the link as a plain relative link, for example `[Round 02 brief](../../rounds/<company>-<role-slug>/<nn>-<round-type>/brief.md)`. Do not copy persona details into the wiki. Do not link persona files from the wiki.
 
-Then update the map, `wiki/index.md`, if it exists. If the map has no line for this company page, add `- [<Company>](companies/<company>.md)` under "Companies". If it has no line for this round folder (even one another skill made), add `- [<Company>, round <nn>, <round type>](../rounds/<company>-<role-slug>/<nn>-<round-type>/)` under "Interview rounds". Do not add a line that is already there. If the map does not exist, skip this and say once that `onboard-me` can make one.
+Then update the map, `wiki/index.md`, if it exists. If the map has no line for this company page, add `- [<Company>](companies/<company>.md)` under "Companies". If it has no line for this round (even one another skill made), add `- [<Company>, round <nn>, <round type>](../rounds/<company>-<role-slug>/<nn>-<round-type>/brief.md)` under "Interview rounds". It links the brief, not the folder. Do not add a line that is already there. If the map does not exist, skip this and say once that `onboard-me` can make one.
 
 ## Step 6: Report and hand off
 

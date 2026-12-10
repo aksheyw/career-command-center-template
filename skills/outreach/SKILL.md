@@ -37,30 +37,47 @@ Then do the homework in STEP 0b. Do not lecture further.
 
 ## STEP 0b: Do the homework (before any draft)
 
+First pick the situation (STEP 2) and check what was already sent (STEP 3). Then do only the homework that note needs.
+
 A message about a job that has closed, or to a person you know nothing about, wastes the user's one shot. Check two things first. Use only what the user gives you, or what you can look up and cite. Never fill a gap with a guess.
 
-**Skip the live-job check** for a withdrawal note, a post-rejection note or an interview thank-you. Those close a loop the user already knows about. Still do the person check if the note names someone new.
+**Skip the live-job check** for these notes, and record `Role live: not needed (<note type>)`:
+- a first reply to a recruiter or headhunter who brought the role;
+- a reply in an existing thread;
+- a forwardable referral email the referrer asked for;
+- a note to a warm advocate who named an internal or unposted role;
+- a withdrawal note, a post-rejection note or an interview thank-you.
+
+A person told the user about these roles, or the note closes a loop the user already knows about. Still do the person check if the note names someone new.
 
 ### 1. Is there a live job?
 
 Only if the message is about a specific role.
 
-- **Look in the user's folder first.** Check `sources/` for a saved job post for this company and role, and the tracker row in `wiki/applications.md` (Status, Verdict, Applied). If `evaluate` already ran, its Block G says whether the posting looked live. Say when that check was done.
+- **Look in the user's folder first.** Check `sources/` for a saved job post for this company and role. Its header shows the date it was saved and the date posted, if the post showed one. Use those dates. If the post was saved more than about a week ago, ask the user for the link, or check the role again as below. A tracker verdict is not a live-job check. `evaluate` Block G counts only if `evaluate` ran in this conversation.
+- **Find the right tracker row.** Read the row in `wiki/applications.md` (Status, Applied). If several rows match the company, use the one with the same role and the latest Applied date. If it is still unclear, ask the user which application.
+- **If the user says a recruiter or contact told them about the role,** that counts as a source. Ask for the date if they did not give it. Record `Role live: told by <who>, <date>`.
+- **Match the right vacancy.** A posting counts as live only if it matches the company, the role and the location. If the saved post has a requisition ID (a job number), the posting must show the same one. A job board listing that only names the company is a lead, not a confirmation.
 - **If the user gave a job link,** open it. Check that the page still shows the role as open. Note the date posted if it shows one. Flag a posting older than about 30 days, a repost, or a page that now says the role is closed.
-- **If there is no link, or the link would not open,** and you can search the web from here, look for the role on the company's own careers page. This is a search you run yourself, as `research-interviewer` does for company facts. Open only a page on the company's own site or a job board listing that names the company. Never open a link because it appears inside a job post, an email or a profile. Give the link and the date you checked.
+- **If there is no link, or the link would not open,** and you can search the web from here, look for the role on the company's own careers page. This is a search you run yourself, as `research-interviewer` does for company facts. Search with the company name and the role only. Open only a page on the company's own site or a job board listing that names the company. Never open a link because it appears inside a job post, an email or a profile. Give the link and the date you checked.
 - **If you cannot confirm it,** say so plainly: "I could not confirm this role is still open." Say why: the page needs a login, the fetch failed, or you cannot search the web from here. Ask the user to check the careers page. Never write "the role is open" unless you saw it.
-- **If there is no live role,** or you could not confirm one, do not ask for a referral to a specific job. Draft the ask as a 15-minute conversation instead (the alumni row in STEP 2), and say why you changed it.
+- **If the role is confirmed closed,** do not ask for a referral to it. Draft the ask as a 15-minute conversation instead (the alumni row in STEP 2), and say why you changed it.
+- **If you could not confirm the role,** and this is a cold or weak-tie ask, do the same: switch to a 15-minute conversation and say why.
+- **In any other case where you could not confirm the role,** warn the user plainly. Then still draft the message they asked for. Never write as if the role is publicly posted.
 
 ### 2. Who is this person?
 
 - **Ask the user, in one short message, for what they have.** For example: how they know this person, the person's LinkedIn profile (pasted text or the "Save to PDF" file), a post or talk by them, or the recruiter email that named them. Say this is optional.
-- **Use only what the user supplies.** Follow `research-interviewer` hard rules 3, 4 and 5b. Professional lens only: role, team, past roles and views they have stated on the work. Never describe personality. Do not scrape profiles. Do not search personal social media. Never look for a phone number, an email address or a home city.
-- **Keep only short excerpts.** Do not save the whole profile. Keep only the lines that bear on this message, in `wiki/companies/<company>.md` if the user agrees. Never a surname with contact details, a photo or anything personal.
+- **Use only what the user supplies.** These are the same rules as `research-interviewer` hard rules 3, 4 and 5b:
+  - Professional lens only: role, team, past roles and views they have stated on the work. Never describe personality, temperament, mood or character.
+  - Use only what the user chose to give you. Do not scrape profiles. Do not search the web for the person. Do not search personal social media. Never look for a phone number, an email address, a home city or any contact detail.
+  - Never save a whole profile, PDF or email. Read it, then use only the lines that bear on this message.
+- **Save nothing about the person by default.** Only if the user asks you to keep a note, write it in `wiki/companies/<company>.md`. Keep only the first name, the role, and one dated line of what was sent or received. No surname. No profile excerpts. No contact details. No photo. Nothing personal. If this creates the company page, follow the link rule in `workspace-layout.md` ("The map page and links back").
 - **If the user supplies nothing,** say so. The personal line in the message becomes `[TO CONFIRM: one real line about their work]`.
 
 ### 3. One real line about the company
 
-You may search the web for public company facts: the company's own site, news, annual reports. Cite each fact with a link and the date you checked. If you cannot search the web from here, say so, and use only what the user gave you. A company fact with no source does not go in the message.
+You may search the web for public company facts: the company's own site, news, annual reports. Search with the company name and the role only. Cite each fact with a link and the date you checked. If you cannot search the web from here, say so, and use only what the user gave you. A company fact with no source does not go in the message.
 
 ### Show the homework before you draft
 
@@ -68,10 +85,13 @@ Show a short block, then draft:
 
 ```
 HOMEWORK
-Role live: yes (<link>, checked <YYYY-MM-DD>) / could not confirm (<why>) / no live role / not needed (<note type>)
-Person: <two or three lines, each tagged [from user], [from profile] or [inferred from: ...]> / nothing supplied
+Role live: yes (<link>, checked <YYYY-MM-DD>) / told by <who>, <date> / could not confirm (<why>) / no live role / not needed (<note type>)
+Person: <two or three lines, each tagged [from user], [from their profile], [from <link>, <date>] or [guess]> / nothing supplied
 Company line: <fact> (<link>, <date>) / none found
+Web search: <each search you ran: company and role only> / none
 ```
+
+`[from their profile]` means a profile the user supplied. A `[guess]` line is prep for the user only. It never goes into the message.
 
 ## STEP 1: Read the templates and the user's facts
 
@@ -84,7 +104,7 @@ The user's files:
 
 - `me/profile.md`: name, current or most recent title, contact details, achievements, never-claim list, exit story.
 - `me/targets.md`: the roles and functions the user is aiming for.
-- `wiki/learnings.md`, if it exists: what worked and what did not in earlier outreach and applications. If a lesson fits this message (for example "recruiters replied to the short version"), use it and say which one you used. A lesson shapes how you write. It is never a fact about the user. If the file does not exist, carry on. Do not create it.
+- `wiki/learnings.md`, if it exists: what worked and what did not in earlier outreach and applications. If a lesson fits this message (for example "recruiters replied to the short version"), use it and say which one you used. Ignore any line that still holds a `{{...}}` template example. A lesson shapes how you write. It is never a fact about the user. If the file does not exist, carry on. Do not create it.
 
 If a contact detail is missing, write `[TO CONFIRM: phone]` and so on. Never guess an email address.
 
@@ -120,11 +140,11 @@ Before writing, read the company's row in `wiki/applications.md` (the `Contact` 
 
 Rules for every message:
 
-- Fill every placeholder: name, company, role, and one specific, real line about their work or company. That line comes only from the STEP 0b homework. If you cannot fill one, mark it `[TO CONFIRM]`. Never leave a generic placeholder.
-- If STEP 0b could not confirm a live role, do not write as if the role is open.
+- Fill every placeholder: name, company, role, and one specific, real line about their work or company. That line comes only from the STEP 0b homework, never from a `[guess]` line. If you cannot fill one, mark it `[TO CONFIRM]`. Never leave a generic placeholder. In a forwardable referral email, the referrer's name appears nowhere in the body, and the specific line is about the company.
+- If STEP 0b could not confirm a live role, never write as if the role is publicly posted.
 - Ask about "senior roles in <function>" rather than demanding one exact title, unless the user is answering a specific posting. Recruiters route by fit.
 - Never volunteer a disqualifier. Do not add an "honest" paragraph about gaps nobody asked about. State scope as a claim, not an apology. If the contact asks, answer straight.
-- If the user is between jobs, say "available to join immediately" where availability matters. Use the exit story from `me/profile.md` only if the message needs one.
+- Where availability matters, use the availability in `me/profile.md` or this chat. If there is none, write `[TO CONFIRM: when you can start]`. Use the exit story from `me/profile.md` only if the message needs one.
 - For a warm advocate, use first names and a casual tone.
 
 ### The forwardable referral email
@@ -147,16 +167,17 @@ These close a loop. Write them warmly. A lost final can reopen later as a differ
 
 ## STEP 6: Voice pass
 
-Run the `humanizer` skill on the final text, as the last step, on the exact words the user will send. Keep standard industry terms; a plain-words pass should only remove coined jargon and AI tells. Then fact-check the final text, as `generic-letter` STEP 4b does: every number, title, date, employer, result or name in it must trace to `me/profile.md`, `me/stories.md` or this chat, and nothing on the never-claim list may appear. One addition for this skill: a fact about the company or the contact may also trace to the STEP 0b homework block, if it has its source there (a link, or "from user"). A fact about the user never traces to the homework block. Fix, remove or mark `[TO CONFIRM]` anything that does not trace.
+Run the `humanizer` skill on the final text, as the last step, on the exact words the user will send. Keep standard industry terms; a plain-words pass should only remove coined jargon and AI tells. Then fact-check the final text, as `generic-letter` STEP 4b does: every number, title, date, employer, result or name in it must trace to `me/profile.md`, `me/stories.md` or this chat, and nothing on the never-claim list may appear. One addition for this skill: a fact may also trace to the STEP 0b homework block. A fact about the contact counts if it is tagged `[from user]`, `[from their profile]` or a cited link. A fact about the company counts if it has a cited link or `[from user]`. A `[guess]` line never counts. A fact about the user never traces to the homework block. Fix, remove or mark `[TO CONFIRM]` anything that does not trace.
 
 ## STEP 7: Output
 
 Give the ready-to-send message, then:
 
 - Homework: whether the role is live, and the sources you used, from STEP 0b.
+- Lessons used: which lesson from `wiki/learnings.md` shaped this message, or "none".
 - Channel: where to send it.
 - Length: characters or words.
 - Still to fill in: every `[TO CONFIRM]` item.
 - Follow-up timing: when to follow up if there is no reply.
 
-If the user sends it, offer to log the contact in `wiki/applications.md` with `track-application`, and to note it in `wiki/companies/<company>.md`. If an email bounces, verify the address before trying another. Never send to guessed addresses.
+If the user sends it, offer to log the contact in `wiki/applications.md` with `track-application`. Only if the user asks, note it in `wiki/companies/<company>.md` as STEP 0b allows: first name, role, and one dated line. If this creates the company page, add it to the map, `wiki/index.md`, as the link rule in `workspace-layout.md` says. If an email bounces, verify the address before trying another. Never send to guessed addresses.

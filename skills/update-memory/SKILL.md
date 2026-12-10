@@ -26,6 +26,17 @@ All your data lives in your job-search folder, `${CLAUDE_PROJECT_DIR}`. If that 
 - A pending decision is not a loss. Do not log an in-flight application as unsuccessful.
 - Never write pay figures here. They belong in `_private/`.
 
+## Practice path (check this first)
+
+If the user came here from `mock-interview` with a repeat weak spot, or asks to save a pattern from practice interviews, there is no application to log. Use this path instead of STEPs 1 to 4 and STEP 6:
+
+1. Do not read the tracker. Do not ask about the company, role, source, outcome or tailoring.
+2. Read the matching entries in every `rounds/**/mock-log.md`, including `rounds/_practice/mock-log.md`. Use only entries that show this weak spot as a real deficit. "Weakest item: none" never counts.
+3. If `wiki/learnings.md` does not exist, create it from the template, as STEP 1 says.
+4. Preview the entry: the weak spot, the dates of the sessions it appeared in, and the fix. Write only what the logs show.
+5. After a yes, save it under "## Interview practice" in `wiki/learnings.md`. If that heading is missing, add it. If the weak spot is already there, update its dates instead of adding a second entry.
+6. Then run STEP 5, and keep the map current as the last paragraph of STEP 2 says.
+
 ## STEP 1: Read the current files
 
 Read `wiki/learnings.md` in full. If it does not exist, create it by copying `${CLAUDE_PLUGIN_ROOT}/references/CUSTOMIZATION_MEMORY.example.md` into `wiki/learnings.md`. Never write to the plugin copy.
@@ -45,9 +56,9 @@ Take what you can from the user's input and the tracker. Ask only for what is mi
 - For a rejection: any feedback or signal. If there was none, suggest asking for it with the `outreach` skill's post-rejection note.
 - For progress: what framing or number seemed to land.
 
-**A practice pattern from `mock-interview`.** If the user came here because `mock-interview` found the same weak spot in two or more sessions, there is no application outcome to log. Skip the outcome and source questions. Record it under a heading "Interview practice" in `wiki/learnings.md`: the weak spot, the dates of the sessions it appeared in (from the `mock-log.md` entries), and the fix. Write only what the logs show. Skip the tracker lookup in STEP 1, the role-type sections in STEP 4 and the application summary in STEP 6. Still show the change before writing, and still run STEP 5.
+A practice pattern from `mock-interview` does not come here. It uses the practice path above.
 
-If this skill creates `wiki/learnings.md` and the map `wiki/index.md` exists, add `- [What worked and what did not](learnings.md)` under "Applications and learnings" (see "The map page and links back" in `workspace-layout.md`).
+If the map `wiki/index.md` exists and has no line for `wiki/learnings.md`, whichever skill made the file, add `- [What worked and what did not](learnings.md)` under "Applications and learnings" (see "The map page and links back" in `workspace-layout.md`).
 
 ## STEP 3: Name the learning
 
