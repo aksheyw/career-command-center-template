@@ -87,7 +87,7 @@ A skill is a set of instructions for one job. You run one by typing its name wit
 | `humanizer` | Runs on every finished draft to remove stiff, machine-sounding writing. It is a writing-quality pass, not a way to dodge detection. *(Original text. Inspired by [@blader/humanizer](https://github.com/blader/humanizer) (MIT) and Wikipedia's "Signs of AI writing" guide.)* |
 | `interview` | A prep pack for a named company: your pitch, the stories to use, likely questions, a 90-day plan and salary prep |
 | `research-interviewer` | A brief on the company and on the person interviewing you. The company brief uses what you supply plus public company facts it can cite. The person's profile uses only what you supply. Every line says where it came from |
-| `mock-interview` | A practice round. One question at a time, you answer out loud, it scores against a simple rubric and pushes back the way a real interviewer would. It notes the weakest item on its scoring sheet, and offers to save a weak spot that keeps coming back |
+| `mock-interview` | A practice round. One question at a time, you answer out loud, it scores against a simple rubric and pushes back the way a real interviewer would. It notes the weakest item on its scoring sheet, when there is one, and offers to save a weak spot that keeps coming back |
 | `debrief` | After a real round: what the interviewer said, the one thing to fix, and that fix moved onto your next round's card |
 | `outreach` | The right message for a contact: a recruiter, an alumnus, a cold connection or a warm referral. For a cold or weak-tie message about a posted job, it first checks the job is still open, and shows you what it checked |
 | `generic-letter` | A short letter friends and alumni can forward on your behalf |
