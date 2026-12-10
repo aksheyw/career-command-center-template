@@ -14,7 +14,7 @@
 
 ---
 
-This is a plugin for Claude, Anthropic's AI assistant. You install it once and tell it about yourself. Then you paste a job description. You get a verdict on whether the job is worth your time, a tailored resume, a cover letter, interview prep and a mock interview. Every fact comes from your own files.
+This is a plugin for Claude, Anthropic's AI assistant. A plugin is an add-on you install once. Then you tell it about yourself. Then you paste a job description. You get a verdict on whether the job is worth your time, a tailored resume, a cover letter, interview prep and a mock interview. Every fact comes from your own files.
 
 It is for mid-career professionals in any function, employed or between jobs. You do not need to be technical.
 
@@ -65,19 +65,11 @@ If you already use Claude Code in a terminal, start it with `claude` and type th
 3. **Choose your folder.** Click the folder button next to it, choose **Open folder…**, find your `Job Search` folder and open it. You should now see `Job Search` named under the message box.
 4. **Check it.** Type `Which folder are you working in?` and press Enter. Claude should answer with a folder whose name ends in `Job Search`. If it names another folder, repeat step 3.
 
-When Claude asks for permission to create or change a file in your folder, allow it. That is how it saves your fact sheet and resumes. Use the Code tab, not plain Chat: Chat cannot save files to a folder on your computer. **Cowork** (another tab in the app) may also work, but it has not been tested yet. Anthropic's own guide, with pictures: [Get started with the desktop app](https://code.claude.com/docs/en/desktop-quickstart).
+Claude asks before it creates or changes a file. Allow it for your `Job Search` folder: that is how it saves your fact sheet and resumes. The skills save only inside that folder. Use the Code tab, not plain Chat: Chat cannot save files to a folder on your computer. **Cowork** (another tab in the app) may also work, but it has not been tested yet. Anthropic's own guide, with pictures: [Get started with the desktop app](https://code.claude.com/docs/en/desktop-quickstart).
 
 **Then type `/career-cc:onboard-me`** and press Enter. It reads your old resume and LinkedIn PDF first, then asks only about what is missing, one question at a time. At the end your folder holds a fact sheet about you, your first stories, your targets, a one-page briefing Claude reads in every conversation, and a map page that links them all.
 
 Your folder and the plugin are two separate things. The plugin holds the **method**. Your folder holds **you**. An update replaces the plugin's own folder, so no skill ever stores your data there. The full layout is in [references/workspace-layout.md](references/workspace-layout.md).
-
-## New in 3.1: outreach checks first, and practice remembers
-
-- **Outreach does its homework.** Before `outreach` drafts a cold message about a job, it checks that the job is still open and shows you the link and the date it checked. If the job has closed, it suggests asking for a 15-minute conversation instead of a referral.
-- **A map of your folder.** `onboard-me` makes `wiki/index.md`, one page that links your profile, stories, tracker, company pages and round notes. Type `show me my map` to see it.
-- **Practice that remembers.** `mock-interview` notes your weakest answer each time. When the same weak spot comes back, it offers to save it as a lesson. `evaluate`, `outreach`, `interview` and `research-interviewer` read your saved lessons and say which one they used.
-
-Set up with 3.0? Run `/career-cc:onboard-me` once more. It offers to make the map. The full list of changes is in the [CHANGELOG](CHANGELOG.md).
 
 ## The sixteen skills
 
@@ -119,9 +111,9 @@ Every skill uses only facts from your own files. When a fact is missing, it leav
 
 ## Your privacy: nothing is sent without you
 
-Your `Job Search` folder holds the private half of your search: contact details, salary, the companies you are talking to, and every document made for you. The skills draft messages. You send them. Keep `_private/` for anything you never want shared, such as salary details and references. The plugin itself installs no background scripts and loads nothing on its own when a conversation starts.
+Your `Job Search` folder holds the private half of your search: contact details, salary, the companies you are talking to, and every document made for you. The skills draft messages. You send them.
 
-Keep `_private/` for anything you never want shared, such as salary details and references.
+When a skill reads a file, that text goes to Claude, Anthropic's service, the same way anything you type in a chat does. Some skills also search the web for company and job facts. If your search is confidential, use your own computer and your own Claude account, not work ones. Keep `_private/` for anything you never want shared, such as salary details and references. The plugin itself installs no background scripts and loads nothing on its own when a conversation starts.
 
 <details>
 <summary>📋 <b>Everything that leaves your computer</b></summary>
@@ -159,6 +151,17 @@ The [`examples/`](examples/) folder holds fictional people and a finished resume
 | [`EXAMPLE_PROFILE_SALES.md`](examples/EXAMPLE_PROFILE_SALES.md) | A fictional enterprise sales leader in Bengaluru |
 | [`EXAMPLE_PROFILE_FINANCE.md`](examples/EXAMPLE_PROFILE_FINANCE.md) | A fictional finance professional in Gurugram, between jobs |
 | [`jane-doe-resume.html`](examples/jane-doe-resume.html) | The same resume as a web page |
+
+</details>
+
+<details>
+<summary>📋 <b>What is new in 3.1, and how to get it if you set up with 3.0</b></summary>
+
+- **Outreach does its homework.** Before `outreach` drafts a cold message about a job, it checks that the job is still open and shows you the link and the date it checked. If the job has closed, it suggests asking for a 15-minute conversation instead of a referral.
+- **A map of your folder.** `onboard-me` makes `wiki/index.md`, one page that links your profile, stories, tracker, company pages and round notes. Type `show me my map` to see it.
+- **Practice that remembers.** `mock-interview` notes your weakest answer each time. When the same weak spot comes back, it offers to save it as a lesson. `evaluate`, `outreach`, `interview` and `research-interviewer` read your saved lessons and say which one they used.
+
+Set up with 3.0? Run `/career-cc:onboard-me` once more. It offers to make the map. The full list of changes is in the [CHANGELOG](CHANGELOG.md).
 
 </details>
 
@@ -236,6 +239,6 @@ If you find this useful, share the result, or fork it and make it better.
 
 ## License
 
-MIT (see [LICENSE](LICENSE)). The cadence and analysis models adapted into the `followup` and `patterns` skills come from [santifer/career-ops](https://github.com/santifer/career-ops), which is MIT. Those parts stay under their original terms, with attribution in Credits above. The `humanizer` skill no longer bundles third-party text. It is original, inspired by [@blader/humanizer](https://github.com/blader/humanizer) (MIT), and credited above. Versions 2.x and earlier bundled the @blader text under its MIT license. This repo's MIT license covers the combined work.
+MIT (see [LICENSE](LICENSE)). The cadence and analysis models adapted into the `followup` and `patterns` skills come from [santifer/career-ops](https://github.com/santifer/career-ops), which is MIT. Those parts stay under their original terms, with attribution under "Credits, companion repos and origin" above. The `humanizer` skill no longer bundles third-party text. It is original, inspired by [@blader/humanizer](https://github.com/blader/humanizer) (MIT), and credited in that same section. Versions 2.x and earlier bundled the @blader text under its MIT license. This repo's MIT license covers the combined work.
 
 Built by [Akshey Walia](https://github.com/aksheyw).
