@@ -7,17 +7,16 @@
 ![requires](https://img.shields.io/badge/requires-Claude%20Pro%20or%20higher-D97757)
 ![skills](https://img.shields.io/badge/skills-16-0E9384)
 ![setup](https://img.shields.io/badge/setup-no%20API%20keys-1B2A4A)
+![version](https://img.shields.io/badge/version-3.1.0-0E9384)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
 </div>
 
 ---
 
-This is a plugin for Claude, Anthropic's AI assistant. A plugin is a bundle of instructions that you install once. Each instruction set is called a **skill**. A skill tells Claude how to do one job well, for example "tailor my resume to this job description".
+This is a plugin for Claude, Anthropic's AI assistant. You install it once and tell it about yourself. Then you paste a job description. You get a verdict on whether the job is worth your time, a tailored resume, a cover letter, interview prep and a mock interview. Every fact comes from your own files.
 
-This plugin runs a job search with you. You tell it about yourself once. Then you paste a job description. You get back a verdict on whether the job is worth your time, a tailored resume, a cover letter, interview prep and a mock interview.
-
-**Who it is for.** Mid-career professionals in any function: product, sales, finance, operations, consulting, marketing, HR, defence and others. You do not need to be technical. It works whether you are employed and looking quietly, or between jobs.
+It is for mid-career professionals in any function, employed or between jobs. You do not need to be technical.
 
 <img src="docs/the-memory-loop.svg" width="100%"
      alt="Why the tenth application is better than the first. Four of the skills run on every job you apply to, and the fourth one is why the loop compounds. First, evaluate: is this job worth a day of your time? Second, apply: the tailored resume, letter and prep. Third, track-application: where it went, and what came back. Fourth, update-memory: what worked, while you still remember. That fourth step writes into a store of what the loop remembers, holding which opening line a recruiter actually answered, which story landed in the room, where your applications keep stalling, and which kind of role keeps rejecting you. That store then feeds the next application, so the cycle returns to evaluate. Once installed the four are invoked as slash career-cc colon evaluate, slash career-cc colon apply, and so on.">
@@ -31,7 +30,7 @@ This plugin runs a job search with you. You tell it about yourself once. Then yo
 
 There are no API keys to set up and nothing to code.
 
-## Install it: the desktop app (recommended)
+## Install it in the desktop app
 
 1. Open the Claude desktop app.
 2. In the left sidebar, click **Customize**, then **Plugins**. (Some versions show **Plugins** directly in the sidebar. Click that.)
@@ -41,7 +40,8 @@ There are no API keys to set up and nothing to code.
 
 Menu names in the app change from time to time. If a label above does not match what you see, look for the closest one.
 
-## Install it: the terminal (if you prefer)
+<details>
+<summary>🔧 <b>Prefer the terminal?</b></summary>
 
 If you already use Claude Code in a terminal, start it with `claude` and type these two lines inside that session:
 
@@ -50,50 +50,51 @@ If you already use Claude Code in a terminal, start it with `claude` and type th
 /plugin install career-cc@aksheyw-cct
 ```
 
-`aksheyw-cct` is the marketplace name and `career-cc` is the plugin name. That is why every skill starts with `/career-cc:`.
+`aksheyw-cct` is the marketplace name and `career-cc` is the plugin name. That is why every skill starts with `/career-cc:`. To start your search from a terminal, go into your `Job Search` folder and run `claude`.
 
-## Start your job search
+</details>
+
+## Start your job search in your own folder
 
 **First, make a folder called `Job Search`** anywhere on your computer, for example inside Documents. Make a new, empty folder. Do not use a downloaded copy of this plugin as your folder.
 
 **Then open that folder in the Code tab:**
 
-1. **Click Code.** It is at the top of the left sidebar of the Claude desktop app. The Code tab is the part of the app where Claude can read and save files in a folder on your computer. It is not only for programmers. If the sidebar shows only small pictures, hover over each one to see its name. You should now see a message box with a row of small buttons under it.
+1. **Click Code.** It is at the top of the left sidebar of the Claude desktop app. The Code tab is the part of the app where Claude can read and save files in a folder on your computer. It is not only for programmers. If the sidebar shows only small pictures, hover over each one to see its name.
 2. **Choose "Local".** Click the first button under the message box. Pick **Local** (it means "on this computer"). If you do not see this button, skip this step.
 3. **Choose your folder.** Click the folder button next to it, choose **Open folder…**, find your `Job Search` folder and open it. You should now see `Job Search` named under the message box.
 4. **Check it.** Type `Which folder are you working in?` and press Enter. Claude should answer with a folder whose name ends in `Job Search`. If it names another folder, repeat step 3.
 
-When Claude asks for permission to create or change a file in your folder, allow it. That is how it saves your fact sheet and resumes.
+When Claude asks for permission to create or change a file in your folder, allow it. That is how it saves your fact sheet and resumes. Use the Code tab, not plain Chat: Chat cannot save files to a folder on your computer. **Cowork** (another tab in the app) may also work, but it has not been tested yet. Anthropic's own guide, with pictures: [Get started with the desktop app](https://code.claude.com/docs/en/desktop-quickstart).
 
-Button names in the app change from time to time. If a label does not match, look for the closest one. Anthropic's own guide, with pictures: [Get started with the desktop app](https://code.claude.com/docs/en/desktop-quickstart).
+**Then type `/career-cc:onboard-me`** and press Enter. It reads your old resume and LinkedIn PDF first, then asks only about what is missing, one question at a time. At the end your folder holds a fact sheet about you, your first stories, your targets, a one-page briefing Claude reads in every conversation, and a map page that links them all.
 
-**Cowork** (another tab in the app, for longer tasks) may also work, but this plugin has not been tested there yet. Use the Code tab. Do not use plain Chat: Chat does not work with a folder on your computer, so the skills cannot save your files.
+Your folder and the plugin are two separate things. The plugin holds the **method**. Your folder holds **you**. An update replaces the plugin's own folder, so no skill ever stores your data there. The full layout is in [references/workspace-layout.md](references/workspace-layout.md).
 
-In a terminal instead: go into the folder and run `claude`.
+## New in 3.1: outreach checks first, and practice remembers
 
-**Then type `/career-cc:onboard-me`** and press Enter.
+- **Outreach does its homework.** Before `outreach` drafts a cold message about a job, it checks that the job is still open and shows you the link and the date it checked. If the job has closed, it suggests asking for a 15-minute conversation instead of a referral.
+- **A map of your folder.** `onboard-me` makes `wiki/index.md`, one page that links your profile, stories, tracker, company pages and round notes. Type `show me my map` to see it.
+- **Practice that remembers.** `mock-interview` notes your weakest answer each time. When the same weak spot comes back, it offers to save it as a lesson. `evaluate`, `outreach`, `interview` and `research-interviewer` read your saved lessons and say which one they used.
 
-`onboard-me` reads your old resume and LinkedIn PDF first. Then it asks only about what is missing, one question at a time. At the end your folder holds a fact sheet about you, your first stories, your targets and a one-page briefing that Claude reads in every conversation.
-## The plugin and your folder are two separate things
-
-The plugin holds the **method**: the instructions for each skill. Your `Job Search` folder holds **you**: your profile, stories, tracker, job descriptions and every document Claude makes for you. The plugin's own folder is replaced every time the plugin updates, so no skill ever stores your data there. Your folder is never touched by an update. The full layout is in [references/workspace-layout.md](references/workspace-layout.md).
+Set up with 3.0? Run `/career-cc:onboard-me` once more. It offers to make the map. The full list of changes is in the [CHANGELOG](CHANGELOG.md).
 
 ## The sixteen skills
 
-You run a skill by typing its name with the `/career-cc:` prefix, for example `/career-cc:evaluate`. You can also just ask in plain words, and Claude picks the right skill.
+A skill is a set of instructions for one job. You run one by typing its name with the `/career-cc:` prefix, for example `/career-cc:evaluate`. You can also just ask in plain words, and Claude picks the right skill.
 
 | Skill | What it does |
 |-------|--------------|
-| `onboard-me` | First-time setup. Builds your folder from your old resume and LinkedIn PDF, asks only about gaps, and finds your v2 files if you used the old version |
+| `onboard-me` | First-time setup. Builds your folder from your old resume and LinkedIn PDF, asks only about gaps, and makes a map page that links your files. Finds your v2 files if you used the old version |
 | `evaluate` | Scores a job description against your profile before you spend a day on it, and gives a verdict on whether to apply |
 | `apply` | Paste a job description. Get a tailored resume, a cover letter and a few interview quick-hits |
 | `resume-customizer` | The engine behind every resume and cover letter. Runs on its own when a document is made |
 | `humanizer` | Runs on every finished draft to remove stiff, machine-sounding writing. It is a writing-quality pass, not a way to dodge detection. *(Original text. Inspired by [@blader/humanizer](https://github.com/blader/humanizer) (MIT) and Wikipedia's "Signs of AI writing" guide.)* |
 | `interview` | A prep pack for a named company: your pitch, the stories to use, likely questions, a 90-day plan and salary prep |
 | `research-interviewer` | A brief on the company and on the person interviewing you, built only from public information you supply. Every line says where it came from |
-| `mock-interview` | A practice round. One question at a time, you answer out loud, it scores against a simple rubric and pushes back the way a real interviewer would |
+| `mock-interview` | A practice round. One question at a time, you answer out loud, it scores against a simple rubric and pushes back the way a real interviewer would. It notes your weakest answer, and offers to save a weak spot that keeps coming back |
 | `debrief` | After a real round: what the interviewer said, the one thing to fix, and that fix moved onto your next round's card |
-| `outreach` | The right message for a contact: a recruiter, an alumnus, a cold connection or a warm referral |
+| `outreach` | The right message for a contact: a recruiter, an alumnus, a cold connection or a warm referral. It first checks the job is still open, and shows you what it checked |
 | `generic-letter` | A short letter friends and alumni can forward on your behalf |
 | `followup` | Flags applications that have gone quiet and drafts the follow-up message most people never send. *(Cadence model adapted from [santifer/career-ops](https://github.com/santifer/career-ops) under MIT.)* |
 | `track-application` | Logs each application and its outcome in your tracker |
@@ -116,20 +117,23 @@ For practice away from your desk, [docs/notebooklm-and-recording.md](docs/notebo
 
 Every skill uses only facts from your own files. When a fact is missing, it leaves a marker such as `[TO CONFIRM]` and asks you, instead of inventing a number, a title or a story. Before it calls a resume final, it checks each claim against your fact sheet and shows you the weakest ones to soften or drop. Read every document before you send it. It goes out under your name.
 
-## Your privacy
+## Your privacy: nothing is sent without you
 
-Your job-search folder holds the private half of your search: contact details, salary, the companies and recruiters you are talking to, and every document made for you. Here is everything that leaves your computer.
+Your `Job Search` folder holds the private half of your search: contact details, salary, the companies you are talking to, and every document made for you. The skills draft messages. You send them. Keep `_private/` for anything you never want shared, such as salary details and references. The plugin itself installs no background scripts and loads nothing on its own when a conversation starts.
+
+Keep `_private/` for anything you never want shared, such as salary details and references.
+
+<details>
+<summary>📋 <b>Everything that leaves your computer</b></summary>
 
 - **Claude sees what it reads.** When a skill reads a file in your folder, that text goes to Claude the same way anything you type does.
-- **Some skills search the web.** `evaluate` and `salary-negotiate` may look up pay data, and `research-interviewer` may look up a company. The company and role you search for leave your computer as a search query. If your search is confidential, keep that in mind.
+- **Some skills search the web.** `evaluate` and `salary-negotiate` may look up pay data. `research-interviewer` and `outreach` may look up a company, and `outreach` may check the company's careers page for the job. The company and role you search for leave your computer as a search query. If your search is confidential, keep that in mind.
 - **Some skills open a link** you give them, for example a job description URL.
 - **Cloud-synced folders.** If your `Job Search` folder sits inside iCloud Drive, Google Drive, OneDrive or Dropbox, that service keeps a copy too.
 - **NotebookLM is Google's service.** Anything you upload there goes to Google. The NotebookLM guide has a privacy check to run first.
 - **Google Docs is Google's service too.** If you upload a resume to Google Docs to turn it into a Word file, Google gets a copy, with your contact details. Opening the file in Word or Pages on your own computer avoids this. Claude offers those first.
 
-The plugin itself installs no background scripts and loads nothing on its own when a conversation starts.
-
-Keep `_private/` for anything you never want shared, such as salary details and references.
+</details>
 
 <details>
 <summary><b>If you keep your folder in git</b></summary>
@@ -142,7 +146,10 @@ You do not need git. If you use it, keep the repository private. A GitHub fork o
 
 ## See what it produces, without installing anything
 
-The [`examples/`](examples/) folder holds fictional people and the output for one of them.
+The [`examples/`](examples/) folder holds fictional people and a finished resume for one of them. **All content is fictional.** None of the people or companies are real.
+
+<details>
+<summary>📄 <b>The example files</b></summary>
 
 | File | What it shows |
 |------|----------------|
@@ -153,13 +160,17 @@ The [`examples/`](examples/) folder holds fictional people and the output for on
 | [`EXAMPLE_PROFILE_FINANCE.md`](examples/EXAMPLE_PROFILE_FINANCE.md) | A fictional finance professional in Gurugram, between jobs |
 | [`jane-doe-resume.html`](examples/jane-doe-resume.html) | The same resume as a web page |
 
-**All content is fictional.** None of the people or companies are real.
+</details>
 
-## Upgrading from v2
+<details>
+<summary>⏳ <b>Used version 2? Back up before you update</b></summary>
 
-Version 3 moves your data out of the plugin and into your own folder. **Back up before you update**, because an update replaces the plugin folder, and v2 may have kept your files there. The steps, in order, are in the [CHANGELOG](CHANGELOG.md) under "Upgrading from v2". After that, open your `Job Search` folder and run `/career-cc:onboard-me`. It looks for your v2 files, shows you what it found, and copies them across. It never moves or deletes the originals. It then checks that every row of your tracker arrived. The full list of old and new locations is in [references/workspace-layout.md](references/workspace-layout.md). The [CHANGELOG](CHANGELOG.md) lists everything else that changed.
+Version 3 moved your data out of the plugin and into your own folder. An update replaces the plugin folder, and version 2 may have kept your files there. So back up first, following the steps under "Upgrading from v2" in the [CHANGELOG](CHANGELOG.md). Then open your `Job Search` folder and run `/career-cc:onboard-me`. It finds your version 2 files and copies them across. It never moves or deletes the originals, and it checks that every row of your tracker arrived. Old and new locations are listed in [references/workspace-layout.md](references/workspace-layout.md).
 
-## Troubleshooting
+</details>
+
+<details>
+<summary>🔍 <b>Troubleshooting</b></summary>
 
 - **The skills do not show up.** Type `/` in a Code tab session. You should see entries starting with `career-cc:`. If not, open Customize, then Plugins, and check that career-cc is installed and switched on. Then start a new session.
 - **Claude says it cannot find your profile.** You are probably in a different folder. Open your `Job Search` folder and try again. If you never ran setup, run `/career-cc:onboard-me`.
@@ -168,8 +179,10 @@ Version 3 moves your data out of the plugin and into your own folder. **Back up 
 - **It does not work in Chat.** Use the Code tab. Plain Chat does not work with a folder on your computer.
 - **On Windows, the Code tab says Git is required.** Git is a free program the Code tab needs on Windows. Follow the app's link to install it, then restart the app.
 
+</details>
+
 <details>
-<summary><b>Plugin structure</b></summary>
+<summary>📦 <b>Plugin structure</b></summary>
 
 ```
 career-command-center-template/
@@ -196,8 +209,10 @@ career-command-center-template/
 
 </details>
 
-## Companion repos
+<details>
+<summary>🌉 <b>Credits, companion repos and origin</b></summary>
 
+**Companion repos.** 
 Part of my Claude Code config series:
 
 - [`claude-code-deep-review`](https://github.com/aksheyw/claude-code-deep-review): 14-lens iterative review skill
@@ -205,7 +220,7 @@ Part of my Claude Code config series:
 - [`claude-code-rules`](https://github.com/aksheyw/claude-code-rules): opinionated global rules (honesty / earned-confidence, TDD, branching)
 - [`claude-code-learned-skills`](https://github.com/aksheyw/claude-code-learned-skills): 12 skills auto-extracted from real debugging and research sessions (Docker/SSH/VPS, ML pipelines, prompting guides, quality tooling, a project wiki)
 
-## Credits
+**Credits.**
 
 The `humanizer` skill at `skills/humanizer/SKILL.md` is original text written for this plugin. It draws on Wikipedia's public guide "Signs of AI writing", kept by WikiProject AI Cleanup. The idea of a named list of AI-writing patterns comes from [@blader/humanizer](https://github.com/blader/humanizer) (MIT), which earlier versions of this plugin bundled. Thanks to that project for the idea. For a larger pattern set, see [github.com/blader/humanizer](https://github.com/blader/humanizer).
 
@@ -213,14 +228,14 @@ The cadence and analysis models in the `followup` and `patterns` skills are adap
 
 The rest of the template is original work derived from a real director-PM job search workflow.
 
+**Origin.** This template was extracted from a real director-PM job search workflow. All personal data has been replaced with skeletons; the underlying methodology is preserved.
+
+If you find this useful, share the result, or fork it and make it better.
+
+</details>
+
 ## License
 
 MIT (see [LICENSE](LICENSE)). The cadence and analysis models adapted into the `followup` and `patterns` skills come from [santifer/career-ops](https://github.com/santifer/career-ops), which is MIT. Those parts stay under their original terms, with attribution in Credits above. The `humanizer` skill no longer bundles third-party text. It is original, inspired by [@blader/humanizer](https://github.com/blader/humanizer) (MIT), and credited above. Versions 2.x and earlier bundled the @blader text under its MIT license. This repo's MIT license covers the combined work.
-
-## Origin
-
-This template was extracted from a real director-PM job search workflow. All personal data has been replaced with skeletons; the underlying methodology is preserved.
-
-If you find this useful, share the result, or fork it and make it better.
 
 Built by [Akshey Walia](https://github.com/aksheyw).
