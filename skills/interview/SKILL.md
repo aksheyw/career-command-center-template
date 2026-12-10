@@ -47,6 +47,7 @@ Read these from the user's folder:
 - `me/targets.md`: the user's function and role archetypes.
 - `me/interview-prep.md`, if it exists: the user's pitch and answer frameworks.
 - `me/gaps.md`, if it exists: the honest gap assessment.
+- `wiki/learnings.md`, if it exists: what worked and what did not in earlier applications and rounds. If a lesson fits this round (for example "I ran long on the pitch in two screens"), put it under "Lessons from the last round" in the prep pack, and say which lesson it is. A lesson is about the user's craft. It is never a new fact about the user. Ignore any line that still holds a `{{...}}` template example. A lesson seen only once is a hint, not a rule. When you use one, say so (see "The learnings file" in `workspace-layout.md`). If the file does not exist, carry on. Do not create it.
 - The previous round folder for this same application under `rounds/<company>-<role-slug>/`, if one exists. If the company has more than one application, ask which role first. Read its `debrief.md` first. Lessons from the last round go at the top of this round's prep.
 - The JD: `sources/` or `rounds/<company>-<role-slug>/*/jd.md`. If the JD is only in chat, save it verbatim first (STEP 3).
 
@@ -60,7 +61,7 @@ Read these method files from the plugin:
 Pick or create `rounds/<company>-<role-slug>/<nn>-<round-type>/` in the user's folder, with the shared rule in `workspace-layout.md` ("Round folders: one shared rule"). `research-interviewer`, `mock-interview` and `debrief` use the same rule.
 
 - `<company>` is a short lowercase slug, for example `northstar`. `<role-slug>` is a short slug of the role title, for example `regional-sales-manager`.
-- If this round's folder already exists (the newest one with no `debrief.md`, for example made by `research-interviewer`), use it. Do not make a second one.
+- If this round's folder already exists (for example made by `research-interviewer`), use it. Do not make a second one. Use the round selection rule in `workspace-layout.md` ("Picking the folder"): a round the user names comes first.
 - Otherwise `<nn>` is the next two-digit number after the folders already there, starting at `01`.
 - `<round-type>` is one of `screen`, `hiring-manager`, `behavioural`, `case`, `product-sense`, `sales-roleplay`, `finance-technical`, `technical`, `panel`, `final`, or a short name the user gives. Use `unknown` if STEP 1 did not settle it.
 - Save the JD verbatim as `jd.md` in this folder, if it is not already saved. Copy it exactly. Never save a summary in its place, because a summary can change facts such as the location.
@@ -95,7 +96,7 @@ Every function also gets behavioural questions and a "why this company" question
 Write the prep pack to `rounds/<company>-<role-slug>/<nn>-<round-type>/prep.md`. Show it to the user as well.
 
 ### Lessons from the last round
-Only if a previous round exists. Copy the "Carry into the next round" items from that round's `debrief.md`, word for word. Check that every one of them appears somewhere in this pack.
+Only if a previous round exists, or `wiki/learnings.md` has a lesson that fits this round. List those learnings first, one line each, with where they came from. Then, if a previous round exists, copy the "Carry into the next round" items from that round's `debrief.md`, word for word. Check that every one of them appears somewhere in this pack.
 
 ### What this round is
 Round type, interviewer and their role, length, format. Mark unknowns as `[TO CONFIRM]`.
@@ -159,3 +160,5 @@ After the real round, offer the `debrief` skill. It writes `debrief.md` in this 
 - If a story was missing for a requirement, suggest adding the gap to the gap tracker at the top of `me/stories.md`.
 - If the user told a new story in this session, offer to add it to `me/stories.md` in full. Write it only after the user approves the wording.
 - If this is the first round with this company and `wiki/companies/<company>.md` does not exist, offer to create it with the round history so far.
+
+**Keep the map current.** Follow the link rule in `workspace-layout.md` ("The map page and links back"). If `wiki/index.md` has no line for this round, add one under "Interview rounds". It links the first file that exists in the round folder: use the round-link order in `references/workspace-layout.md` (brief, debrief, prep, mock log). If the round already has a line that links a file lower in that order, replace that line instead. If this skill created the company page, add it under "Companies". When you add a story from this round to `me/stories.md`, end it with a plain relative link to the company page, if that page exists: `[<Company>](../wiki/companies/<company>.md)`.

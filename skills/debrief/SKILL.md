@@ -24,7 +24,8 @@ Read `${CLAUDE_PLUGIN_ROOT}/references/workspace-layout.md` first. It is the dat
 4. **Score the craft, never the odds.** Never say "you will get through" or "this went badly, so expect a no". Practice and round scores do not predict outcomes.
 5. **A friendly close is not a yes.** Say so if the user reads warmth as a signal.
 6. **Never invent facts about the interviewer.** Only what they said or what the user supplied.
-7. Plain English. One idea per sentence. Explain any term in the same sentence. No em dashes.
+7. **Use the user's numbers as given.** Never round a number up, turn a raw number into a percentage, ratio or estimate the user did not state, or combine two numbers into a new one. Keep each number exactly as the user gave it, or mark it `[TO CONFIRM]`.
+8. Plain English. One idea per sentence. Explain any term in the same sentence. No em dashes.
 
 ## Step 1: Consent and privacy
 
@@ -77,10 +78,11 @@ Then pull out, from those lines only:
 
 ## Step 5: The read
 
-Write `rounds/<company>-<role-slug>/<nn>-<round-type>/debrief.md`:
+Write `rounds/<company>-<role-slug>/<nn>-<round-type>/debrief.md`. If `wiki/companies/<company>.md` does not exist yet, create it first with just a heading, so the link below works. Step 7 adds the entry.
 
 ```
 # Debrief: <company>, round <nn>, <round type>, <YYYY-MM-DD>
+Company page: [<company>](../../../wiki/companies/<company>.md)
 Input used: <transcript checked by the user / own notes (paraphrase)>. Quality: <ok / issues found: ...>
 
 ## Every question asked
@@ -130,9 +132,10 @@ The fix must reach the next round, or the debrief was wasted.
 
 ## Step 7: Update the wiki
 
-- `wiki/companies/<company>.md`: add a dated entry. Role, round, type, who (first name and role only), the one worst thing, the fix, and the interviewer's stated priorities (short; quoted only if verbatim, else labelled paraphrase). Create the page if missing.
+- `wiki/companies/<company>.md`: add a dated entry. Role, round, type, who (first name and role only), the one worst thing, the fix, and the interviewer's stated priorities (short; quoted only if verbatim, else labelled paraphrase). End the entry with a plain relative link to the debrief, for example `[Round 02 debrief](../../rounds/<company>-<role-slug>/<nn>-<round-type>/debrief.md)`. Create the page if missing.
+- `wiki/index.md` (the map), if it exists: if the map has no line yet for this company page or this round, add it, as `research-interviewer` Step 5 does. A new round line links this round's `debrief.md` if there is no `brief.md`, not the folder. If the round already has a line that links a file lower in the order in `workspace-layout.md` (brief, debrief, prep, mock log), replace that line instead. Do not add a line that is already there. If the map does not exist, skip this.
 - `wiki/applications.md`: find the row by its key (company + role + date applied), as `track-application` does. If more than one row could match, ask. Update the status only if it changed, and only to what the user told you. Never clear a filled Applied, Responded or Interview date. If Interview is empty, fill it with this round's date.
-- `wiki/learnings.md`: if the same worst thing has shown up in two or more debriefs, add it as a pattern.
+- `wiki/learnings.md`: if the same worst thing has shown up in two or more debriefs, add it as a pattern. If it has shown up in only one, do not write it as a general rule. If the user wants to keep it, save it as a one-round note. Show the entry first and write it only after a yes. End every entry with where it came from and how often it was seen, for example "(seen in 1 round, Northwind, 2026-12-10)". If the file does not exist, create it from `${CLAUDE_PLUGIN_ROOT}/references/CUSTOMIZATION_MEMORY.example.md`, as "The learnings file" in `workspace-layout.md` says: headings and plain text only, never a `{{...}}` line or a note written for the plugin's own copy. Never write to the plugin copy.
 - `wiki/_hot.md`: one line on what is next for this company.
 
 If the user later gets written feedback from the company, especially after a rejection, save it verbatim to `sources/`. It outranks your read. Re-check this debrief against it.

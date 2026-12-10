@@ -16,12 +16,16 @@ All your data lives in your job-search folder, `${CLAUDE_PROJECT_DIR}`. If that 
 - If a file this skill needs is missing but an old v2 copy exists (for example `${CLAUDE_PLUGIN_ROOT}/references/applications.md`), do not use or move it. Tell the user to run `onboard-me`, which copies v2 files across safely.
 - In the tracker, an empty cell is `-`. Older trackers may use a long dash. Treat both as empty.
 
+## Tracker-only requests (decide this first)
+
+Before STEP 1, decide whether this is a tracker-only request. It is one when the user says so (for example "just update the tracker") or when `outreach` sends it as tracker only. A tracker-only request writes only `wiki/applications.md`. Do not create or edit `wiki/learnings.md`, a company page or the map, `wiki/index.md`. In STEP 1, read only the files that already exist. Skip STEP 3 and "Keep the map current" in STEP 4.
+
 ## STEP 1: Read current state
 
 Read these from the user's folder:
 
 - `wiki/applications.md`: the structured tracker. Note the date the file was last changed. If it is more than about two weeks old, say so before answering any status question. The tracker is only as current as its last update.
-- `wiki/learnings.md`: what has worked and what has not. If it does not exist, create it by copying `${CLAUDE_PLUGIN_ROOT}/references/CUSTOMIZATION_MEMORY.example.md` into `wiki/learnings.md`. Never write to the plugin copy.
+- `wiki/learnings.md`: what has worked and what has not. If it does not exist, create it from `${CLAUDE_PLUGIN_ROOT}/references/CUSTOMIZATION_MEMORY.example.md`, as "The learnings file" in `workspace-layout.md` says: headings and plain text only, never a `{{...}}` line or a note written for the plugin's own copy. Never write to the plugin copy.
 - `me/targets.md`: the user's role archetypes. These are the values for the **Type** column.
 
 ## STEP 2: Work out the action
@@ -44,11 +48,13 @@ Read these from the user's folder:
 
 - If exactly one row matches, show it and update it.
 - If no row matches, or more than one does, show the candidates and ask which one. Never guess, and never add a second row for the same application.
+- **Never assume the user applied.** For a new row that starts with a recruiter or headhunter reaching out, or with outreach before any application, ask whether they applied. If they did not, use `responded` (the company side made contact) or `evaluated`, and leave **Applied** empty.
 - On a real reply, fill **Responded**. On an interview, fill **Interview**. Do not just change Status.
 - **Keep milestone dates.** Never clear or overwrite a filled **Applied**, **Responded** or **Interview** date when the status changes. A row that reached interview and was then rejected keeps its Interview date. If a status moves forward and its date cell is empty, ask for the date and fill it.
 - On a rejection, ask for the stated reason. If there is none, write "no reason given". Suggest asking for feedback with the `outreach` skill's post-rejection note.
 - If the user withdraws, set Status to `skip` and put "withdrew: <reason>" in **Outcome reason**. Offer the `outreach` withdrawal note.
-- If the company has replied for the first time and `wiki/companies/<company>.md` does not exist, create it with a heading, the role, the contact, the source, and a dated line for the reply. Later rounds and notes go there.
+- If the company has replied for the first time and `wiki/companies/<company>.md` does not exist, create it with a heading, the role, the contact's first name and role, the source, and a dated line for the reply. If the page exists but lacks the role, the source, a dated reply line or the tracker link, fill in what is missing, whichever skill made the page (for example `research-interviewer`, `debrief` or `outreach`). Add a plain relative link back to the tracker: `[Tracker](../applications.md)`. Later rounds and notes go there.
+- On a tracker-only request (see the top of this skill), skip the company page step above.
 
 **A pending decision is never a loss.** If a round has happened and no decision has arrived, the row stays `interview` (or its current status). Never move it to `rejected` or `discarded` until the company says no, or the user decides it is dead.
 
@@ -56,7 +62,7 @@ Read these from the user's folder:
 
 ## STEP 3: Update the learnings
 
-Propose additions to `wiki/learnings.md` under "Successful Patterns" or "Unsuccessful Patterns". Show them first. Write only after the user agrees. Use this shape:
+Propose additions to `wiki/learnings.md` under "Successful Patterns" or "Unsuccessful Patterns". Show them first. Write only after the user agrees. One application is a hint, not a rule: say how many applications each learning rests on. Use this shape:
 
 ```
 #### [Type] - [Company] - [Outcome]
@@ -65,7 +71,7 @@ Source: [recruiter-outbound / referral-warm / referral-list / career-site / job-
 Resume strategy: [what was emphasised]
 Cover letter hook: [the opener used]
 Result: [screen / reject / offer / pending]
-Learning: [what this means for future applications]
+Learning: [what this means for future applications] (seen in [n] application(s), [companies], [dates])
 ```
 
 ## STEP 4: Keep the structured tracker (required)
@@ -79,7 +85,7 @@ Learning: [what this means for future applications]
 
 | Num | Company | Role | Type | Status | Applied | Responded | Interview | Source | Score | Verdict | Knockouts | Outcome reason | Contact | Follow-ups | Last follow-up |
 |-----|---------|------|------|--------|---------|-----------|-----------|--------|-------|---------|-----------|----------------|---------|-----------|----------------|
-| 1   | Northstar | Regional Sales Manager | Enterprise sales | applied | 2026-06-30 | - | - | referral-warm | 4.2 | GO | passed | - | recruiter@northstar.example | 0 | - |
+| 1   | Northstar | Regional Sales Manager | Enterprise sales | applied | 2026-06-30 | - | - | referral-warm | 4.2 | GO | passed | - | Priya, recruiter | 0 | - |
 ```
 
 (The example row is fictional.)
@@ -99,11 +105,20 @@ Field rules:
 - **Knockouts:** `passed`, or `failed: <which one>` (for example `failed: location`), copied from the report. `-` if not checked.
 - **Older trackers without Verdict and Knockouts.** When you next write to the file, add the two columns after Score and fill `-` in every existing row. Show the change before writing. Never fill them from an old Score.
 - **Outcome reason:** required on `rejected`, `discarded` and `skip`. The stated reason, or "no reason given". Never guess a reason and write it as fact.
-- **Contact:** the recruiter or contact, as the user gives it.
+- **Contact:** the contact's first name and role only, for example "Priya, recruiter". Never an email address or a phone number. If an older row holds one, do not copy it anywhere, and offer once to replace it with a first name and role.
 - **Follow-ups:** how many follow-ups were actually sent (not drafted). Starts at `0`.
 - **Last follow-up:** `YYYY-MM-DD` of the last follow-up sent, else `-`.
 
 On a new application, first check that no row has the same key. If one does, it is an update, not a new row. Otherwise append a row with Responded and Interview `-` and Follow-ups `0`. Fill Score, Verdict and Knockouts from the evaluation report if there is one, else `-`. On an update, replace the one row that matches the key, keeping its Num and every filled date. Show the old and new row before writing. Write the file back.
+
+### Keep the map current
+
+If `wiki/index.md` (the map) exists, add a line for each of these files that exists and has no line in the map yet:
+- The tracker: `- [Application tracker](applications.md)` under "Applications and learnings".
+- The learnings file: `- [What worked and what did not](learnings.md)` under "Applications and learnings".
+- A company page: `- [<Company>](companies/<company>.md)` under "Companies".
+
+Replace a "None yet" line under that heading. Do not add a line that is already there. If the map does not exist, skip this and say once that `onboard-me` can make one.
 
 ## STEP 5: Pipeline summary
 

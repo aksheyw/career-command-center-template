@@ -43,7 +43,7 @@ The letter must include:
 
 - A greeting that fits the version (for example "Dear friends and fellow alumni,").
 - Two or three lines on who the user is and what they are looking for. Use "I am looking for" or "I am ready for". Never "I am exploring".
-- If the user is between jobs, say they are available to join immediately. Use the exit story from `me/profile.md` only if the user wants it in. Never volunteer a disqualifier.
+- If the user is between jobs, say when they can start. Use the start date in `me/profile.md` or this chat. If there is none, write `[TO CONFIRM: when you can start]`. Never assume "immediately". Use the exit story from `me/profile.md` only if the user wants it in. Never volunteer a disqualifier.
 - A short list of target roles. This tells forwarders who to send it to. Use the user's function, not a default.
 - A short list of three or four achievements, with verified numbers only. This helps forwarders make the pitch.
 - The ask: "Please feel free to forward this note."

@@ -127,12 +127,14 @@ Ranked by count. Include "no reason given".
 
 Every number in the report must come from the tracker. Never round a small count into a confident percentage without showing the count beside it.
 
+**Add the report to the map.** Follow the link rule in `workspace-layout.md` ("The map page and links back"). If `wiki/index.md` exists and has no line for this report, add `- [Pattern analysis, {YYYY-MM-DD}](pattern-analysis-{YYYY-MM-DD}.md)` under "Reports".
+
 ## STEP 5: Close the loop into learnings
 
-Propose one to three concrete additions to `wiki/learnings.md` from the findings (for example "Skip roles that require relocation: 3 of 3 self-filtered or rejected"). Show the change. Write it only after the user approves. This is what makes the analysis build up over time.
+Propose one to three concrete additions to `wiki/learnings.md` from the findings (for example "Skip roles that require relocation: 3 of 3 self-filtered or rejected"). End each one with where it came from and how often it was seen, for example "(seen in 3 applications, pattern analysis 2026-12-10)". Show the change. Write it only after the user approves. If `wiki/learnings.md` does not exist, create it from `${CLAUDE_PLUGIN_ROOT}/references/CUSTOMIZATION_MEMORY.example.md`, as "The learnings file" in `workspace-layout.md` says: headings and plain text only, never a `{{...}}` line or a note written for the plugin's own copy. Never write to the plugin copy. This is what makes the analysis build up over time.
 
 If a finding changes what the user should do this week, also offer to update `wiki/_hot.md` with one line, using the `update-memory` skill.
 
 ## Boundaries
 
-This skill reads the tracker and reports. It writes only the dated report, and on approval, the learnings change. It never invents outcomes or reasons.
+This skill reads the tracker and reports. It writes only the dated report, its line in the map, and on approval, the learnings change. It never invents outcomes or reasons.

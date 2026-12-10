@@ -1,6 +1,6 @@
 {
   "name": "career-cc",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "A job-search workflow for mid-career professionals in any function. Sets up a private job-search folder from your old resume, then evaluates job descriptions, tailors resumes and cover letters, researches interviewers, runs mock interviews and debriefs, and tracks every application. Uses only your own facts.",
   "keywords": [
     "resume",

@@ -4,7 +4,7 @@
 
 The two rows below are **fictional**. Northstar and BlueCart are not real companies. Skills never treat these rows as real history.
 
-**Privacy.** A filled tracker holds companies you applied to, recruiter names and contact details. Keep it in your own folder. Never put it in a public repo.
+**Privacy.** A filled tracker holds companies you applied to, and the first names and roles of your contacts. Keep it in your own folder. Never put it in a public repo.
 
 **What reads it.** `wiki/learnings.md` holds the prose lessons. This table holds the structured rows that `followup` (when to chase) and `patterns` (what converts) count.
 
@@ -12,7 +12,7 @@ The two rows below are **fictional**. Northstar and BlueCart are not real compan
 
 | Num | Company | Role | Type | Status | Applied | Responded | Interview | Source | Score | Verdict | Knockouts | Outcome reason | Contact | Follow-ups | Last follow-up |
 |-----|---------|------|------|--------|---------|-----------|-----------|--------|-------|---------|-----------|----------------|---------|-----------|----------------|
-| 1 | Northstar | Regional Sales Manager | Enterprise sales | interview | 2026-06-10 | 2026-06-15 | 2026-06-28 | referral-warm | 4.2 | GO | passed | - | recruiter@northstar.example | 1 | 2026-06-20 |
+| 1 | Northstar | Regional Sales Manager | Enterprise sales | interview | 2026-06-10 | 2026-06-15 | 2026-06-28 | referral-warm | 4.2 | GO | passed | - | Priya, recruiter | 1 | 2026-06-20 |
 | 2 | BlueCart | Finance Controller | Controllership | rejected | 2026-06-05 | - | - | job-board | 3.1 | CAUTION | passed | Level mismatch: role scoped two levels below target | - | 0 | - |
 
 ---
@@ -40,7 +40,7 @@ The two rows below are **fictional**. Northstar and BlueCart are not real compan
 - **Verdict:** `GO`, `CAUTION` or `SKIP`, copied from the evaluation report, after any override. A failed knockout or an anti-match hit can turn a high average into a no, so the verdict is stored, never worked out from the Score. `-` if not evaluated.
 - **Knockouts:** `passed`, or `failed: <which one>`, copied from the evaluation report. `-` if not checked. Older trackers have neither column. Skills add both with `-` in old rows, and `apply` checks the job again rather than guess them from a Score.
 - **Outcome reason:** required on `rejected`, `discarded` and `skip`. The stated reason, or "no reason given". This is what `patterns` counts. Never guess a reason and write it as fact.
-- **Contact:** the recruiter or contact, as you give it.
+- **Contact:** the contact's first name and role only, for example "Priya, recruiter". Never an email address or a phone number.
 - **Follow-ups:** how many follow-ups you actually sent, not drafted. Starts at `0`. `followup` treats 2 or more as COLD and stops drafting.
 - **Last follow-up:** `YYYY-MM-DD` of the last follow-up you sent, else `-`.
 - **Empty cells:** `-` means "not known yet", never a guess. Older trackers may use a long dash. Skills treat both as empty.

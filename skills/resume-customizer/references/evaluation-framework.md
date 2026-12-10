@@ -147,7 +147,7 @@ Map stories from `me/stories.md` to the JD's requirements:
 | JD requirement | Best story | Why | Backup |
 |---|---|---|---|
 
-Open the full story before you rely on it. An index row is not enough. Any requirement with no good story is a **story gap**. Add it to the gap tracker in `me/stories.md`.
+Open the full story before you rely on it. An index row is not enough. Any requirement with no good story is a **story gap**. List it in the report. Never write it into `me/stories.md` from here.
 
 ### Block G: Is the posting real and live?
 

@@ -1,6 +1,6 @@
 # Learnings: what worked and what did not
 
-> **Where this file lives.** This is the starting shape of your learnings file. Your real copy is `wiki/learnings.md` in your own job-search folder. The `update-memory` and `track-application` skills copy this shape there the first time they need it. After that they only add to your copy. The copy inside the plugin is never written to, and is replaced on every plugin update. See `references/workspace-layout.md`.
+> **Where this file lives.** This is the starting shape of your learnings file. Your real copy is `wiki/learnings.md` in your own job-search folder. The skills that write lessons (`update-memory`, `track-application`, `debrief` and `patterns`) make your copy the first time they need it. They copy the headings and plain text only. They leave out this note and every `{{...}}` example. After that they only add to your copy. The copy inside the plugin is never written to, and is replaced on every plugin update. See `references/workspace-layout.md`.
 >
 > In v2 this file was called `CUSTOMIZATION_MEMORY.md`. If you have a filled v2 copy, `onboard-me` copies it to `wiki/learnings.md`. It never moves or deletes the old file.
 
@@ -8,7 +8,7 @@
 
 **Privacy.** Your copy builds up real company names, recruiter replies and what worked for whom. Keep it in your own folder. Never put it in a public repo.
 
-**Honesty.** Write only what happened. If you do not know why something worked, write "reason unknown". One application is a data point, not a rule. Pay figures never go here; they live in `_private/`.
+**Honesty.** Write only what happened. If you do not know why something worked, write "reason unknown". One application is a data point, not a rule. Each lesson ends with where it came from and how often it was seen, for example "(seen in 1 round, Northwind, 2026-12-10)". Pay figures never go here; they live in `_private/`.
 
 Delete the `{{...}}` examples as you add real entries.
 
@@ -115,6 +115,14 @@ For a single round, the `debrief` skill writes the detail into that round's fold
 
 ### Answers to fix
 - {{Question}}: {{what to change next time}}
+
+---
+
+## Interview practice
+
+Weak spots that showed up in two or more practice sessions. `update-memory` saves them from the `mock-interview` logs.
+
+- {{Weak spot, e.g. "Opens with background instead of the answer"}}: {{dates of the sessions}}. Fix: {{what to do instead}}
 
 ---
 

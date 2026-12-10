@@ -32,7 +32,7 @@ Use the table in `${CLAUDE_PLUGIN_ROOT}/references/workspace-layout.md`, section
 | `references/STRATEGIC_GAP_ASSESSMENT.md` | `me/gaps.md` |
 | `references/generic-resume.docx` and `.pdf` | `me/canonical-resume.docx` and `.pdf` |
 | `references/CUSTOMIZATION_MEMORY.md` | `wiki/learnings.md` |
-| `references/applications.md` | `wiki/applications.md` |
+| `references/applications.md` | `wiki/applications.md`, with first name and role only in the Contact column (see step 3) |
 | `references/pattern-analysis-*.md` | `wiki/pattern-analysis-*.md` |
 | `output/*` | `output/` |
 
@@ -46,14 +46,15 @@ These originals prove nothing was lost. Skip this when the file was found in one
 
 1. **Show the list first.** A table: file found, where it was, where it will go, and whether a file already exists at the destination. Ask: "Shall I copy these in? Your old files stay where they are."
 2. **Never overwrite a v3 file. Show a merge.** If a destination text file already exists:
-   - Compare the two. List what the v2 file has that the v3 file does not, as lines to add, section by section.
+   - Compare the two. List what the v2 file has that the v3 file does not, as lines to add, section by section. For the tracker, apply the Contact rule in step 3 to each candidate row before you show it.
    - Show those lines and wait for a yes. Add them. Never replace the v3 file, and never delete a line from it.
    - If the two files disagree on a fact (a date, a title, a number), do not pick one. Ask the person which is right, one conflict at a time.
    - **Word and PDF files are never merged line by line.** If the destination already exists (for example `me/canonical-resume.docx`), keep both. Copy the v2 file next to it with the date in its name, for example `me/canonical-resume-v2-2026-07-01.docx`. Then ask the person which one is their master. Never replace or edit either file.
-   - **Tracker merges: fix duplicate numbers.** Both trackers number rows from 1, so a merged row can carry a **Num** already used by a different row. Two rows are the same application only if their key (company + role + date applied) matches. Keep the existing v3 rows and their numbers. Give each added row with a clashing Num the next unused number, in order. Show the old and new numbers in a table and tell the person: "I renumbered these rows so no two share a number. Nothing else in them changed." Add the Verdict and Knockouts columns with `-` for v2 rows (see `track-application`).
+   - **Tracker merges: fix duplicate numbers.** Both trackers number rows from 1, so a merged row can carry a **Num** already used by a different row. Two rows are the same application only if their key (company + role + date applied) matches. Keep the existing v3 rows and their numbers. Give each added row with a clashing Num the next unused number, in order. Show the old and new numbers in a table and tell the person: "I renumbered these rows so no two share a number. The Contact cells now hold only a first name and role. Nothing else in them changed." Add the Verdict and Knockouts columns with `-` for v2 rows (see `track-application`). Apply the Contact rule in step 3 to every added row before the preview, not after.
 3. **Copy.** Copy Word and PDF files byte for byte, with a file copy, not a rewrite.
    - The only file you combine is `me/stories.md`: the index file goes on top, then the stories file, both unchanged.
    - **Profile:** copy `YOUR_PROFILE.md` into `me/profile.md`, but take out the pay section (compensation, current or target pay) and the references section. Put those, word for word, into `_private/compensation.md` and `_private/references.md`. In `me/profile.md`, leave one line in their place: "Moved to _private/ on <date>."
+   - **Tracker Contact column:** in each copied row, write only the contact's first name and role, for example "Priya, recruiter". Leave out every email address and phone number. If the old cell holds only an email or a phone, write `-` and ask the person for a first name and role. The originals stay untouched.
    - **Partly filled files:** in the copy (never the original), replace each `{{...}}` placeholder with `[TO CONFIRM]`. List every one back to the person. The later onboarding stages ask about them.
 4. **Check the copies.** For each byte-for-byte copy, confirm it matches the original (same size, or a byte comparison).
 5. **Check the tracker rows.** This is required whenever `applications.md` was copied or merged. Check each row by who it is, not by counting:
