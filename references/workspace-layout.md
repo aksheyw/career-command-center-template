@@ -74,7 +74,7 @@ File and folder names match the claude-code-starter-kit (`CLAUDE.md`, `wiki/_hot
    - If the heading is missing, add it.
    - When you add the first line under a heading, remove its "None yet" line.
    - Match by path. Never add a second line for the same file.
-   - A round gets one line, and it links a file, not the folder: the round's `brief.md`, or its `debrief.md` if there is no brief, or else the file the skill just wrote there (`prep.md` or `mock-log.md`). A round already has a line if any line links a file in its folder. Example: `- [Northstar, round 02, hiring manager](../rounds/northstar-regional-sales-manager/02-hiring-manager/brief.md)`.
+   - A round gets exactly one line, and it links a file, not the folder. It links the first of these files that exists in the round folder: `brief.md`, `debrief.md`, `prep.md`, `mock-log.md`. A round already has a line if any line links a file in its folder. When a file higher on that list appears later, replace that round's line. Never add a second line for the round. Example: `- [Northstar, round 02, hiring manager](../rounds/northstar-regional-sales-manager/02-hiring-manager/brief.md)`.
 2. **Link back.** When a skill writes a round file (`brief.md`, `debrief.md`), it links to the company page just under its title, and the company page's dated entry links to that file. When a skill adds a story to `me/stories.md` that came from a round, the story ends with a plain relative link to that round's company page.
 
 Only link a file that exists. Never link a path you have not just written or checked.

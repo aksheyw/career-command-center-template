@@ -31,7 +31,7 @@ Each line links one file. Add a line only for a file that exists. Skills add the
 
 ## Interview rounds
 
-{{ROUND_LINES, one per round, linking its brief.md (or debrief.md if there is no brief), or "None yet."}}
+{{ROUND_LINES, exactly one per round, linking the first file that exists in this order: brief.md, debrief.md, prep.md, mock-log.md. Or "None yet."}}
 
 ## Reports
 

@@ -14,7 +14,7 @@
 
 ---
 
-This is a plugin for Claude, Anthropic's AI assistant. A plugin is an add-on you install once. Then you tell it about yourself. Then you paste a job description. You get a verdict on whether the job is worth your time, a tailored resume, a cover letter, interview prep and a mock interview. Every fact comes from your own files.
+This is a plugin for Claude, Anthropic's AI assistant. A plugin is an add-on you install once. Then you tell it about yourself. Each skill does one job. One tells you whether a job is worth your time. Others make a tailored resume and cover letter, interview prep and a mock interview. Every fact comes from your own files.
 
 It is for mid-career professionals in any function, employed or between jobs. You do not need to be technical.
 
@@ -37,6 +37,9 @@ There are no API keys to set up and nothing to code.
 3. Click **Add marketplace**. A marketplace is a list of plugins someone publishes.
 4. In the box that appears, type `aksheyw/career-command-center-template`. This is the plugin's address on GitHub, the website where it is published. Click the button that adds it (it may say **Add** or **Sync**).
 5. A list of plugins appears. Find **career-cc** (short for Career Command Center) and click **Install**. You should then see it marked as installed, or a switch next to it turned on.
+6. If the app asks where to install the plugin, choose **your user account** (it may say **Install for you**). Then it works in every folder, not only one project.
+
+**Check it worked:** in your `Job Search` folder (see the next section), type `/` and look for entries starting with `career-cc:`.
 
 Menu names in the app change from time to time. If a label above does not match what you see, look for the closest one.
 
@@ -83,10 +86,10 @@ A skill is a set of instructions for one job. You run one by typing its name wit
 | `resume-customizer` | The engine behind every resume and cover letter. Runs on its own when a document is made |
 | `humanizer` | Runs on every finished draft to remove stiff, machine-sounding writing. It is a writing-quality pass, not a way to dodge detection. *(Original text. Inspired by [@blader/humanizer](https://github.com/blader/humanizer) (MIT) and Wikipedia's "Signs of AI writing" guide.)* |
 | `interview` | A prep pack for a named company: your pitch, the stories to use, likely questions, a 90-day plan and salary prep |
-| `research-interviewer` | A brief on the company and on the person interviewing you, built only from public information you supply. Every line says where it came from |
-| `mock-interview` | A practice round. One question at a time, you answer out loud, it scores against a simple rubric and pushes back the way a real interviewer would. It notes your weakest answer, and offers to save a weak spot that keeps coming back |
+| `research-interviewer` | A brief on the company and on the person interviewing you. The company brief uses what you supply plus public company facts it can cite. The person's profile uses only what you supply. Every line says where it came from |
+| `mock-interview` | A practice round. One question at a time, you answer out loud, it scores against a simple rubric and pushes back the way a real interviewer would. It notes the weakest item on its scoring sheet, and offers to save a weak spot that keeps coming back |
 | `debrief` | After a real round: what the interviewer said, the one thing to fix, and that fix moved onto your next round's card |
-| `outreach` | The right message for a contact: a recruiter, an alumnus, a cold connection or a warm referral. It first checks the job is still open, and shows you what it checked |
+| `outreach` | The right message for a contact: a recruiter, an alumnus, a cold connection or a warm referral. For a cold or weak-tie message about a posted job, it first checks the job is still open, and shows you what it checked |
 | `generic-letter` | A short letter friends and alumni can forward on your behalf |
 | `followup` | Flags applications that have gone quiet and drafts the follow-up message most people never send. *(Cadence model adapted from [santifer/career-ops](https://github.com/santifer/career-ops) under MIT.)* |
 | `track-application` | Logs each application and its outcome in your tracker |
@@ -113,13 +116,13 @@ Every skill uses only facts from your own files. When a fact is missing, it leav
 
 Your `Job Search` folder holds the private half of your search: contact details, salary, the companies you are talking to, and every document made for you. The skills draft messages. You send them.
 
-When a skill reads a file, that text goes to Claude, Anthropic's service, the same way anything you type in a chat does. Some skills also search the web for company and job facts. If your search is confidential, use your own computer and your own Claude account, not work ones. Keep `_private/` for anything you never want shared, such as salary details and references. The plugin itself installs no background scripts and loads nothing on its own when a conversation starts.
+When a skill reads a file, that text goes to Claude, Anthropic's service, the same way anything you type in a chat does. Some skills also search the web for company, job and pay facts. If your search is confidential, use your own computer and your own Claude account, not work ones. Keep `_private/` for anything you never want shared, such as salary details and references. The plugin itself installs no background scripts and loads nothing on its own when a conversation starts.
 
 <details>
 <summary>📋 <b>Everything that leaves your computer</b></summary>
 
 - **Claude sees what it reads.** When a skill reads a file in your folder, that text goes to Claude the same way anything you type does.
-- **Some skills search the web.** `evaluate` and `salary-negotiate` may look up pay data. `research-interviewer` and `outreach` may look up a company, and `outreach` may check the company's careers page for the job. The company and role you search for leave your computer as a search query. If your search is confidential, keep that in mind.
+- **Some skills search the web.** `evaluate` may look up pay data for the role, and only if you gave it your target range. `research-interviewer` may look up public facts and recent news about the company. `outreach` may look up public company facts and check the company's careers page for the job. It searches with the company and role only, and never searches for the person. `salary-negotiate` does not search the web. It works from your own notes and the sources you name. What these skills search for leaves your computer as a search query. If your search is confidential, keep that in mind.
 - **Some skills open a link** you give them, for example a job description URL.
 - **Cloud-synced folders.** If your `Job Search` folder sits inside iCloud Drive, Google Drive, OneDrive or Dropbox, that service keeps a copy too.
 - **NotebookLM is Google's service.** Anything you upload there goes to Google. The NotebookLM guide has a privacy check to run first.
@@ -157,11 +160,11 @@ The [`examples/`](examples/) folder holds fictional people and a finished resume
 <details>
 <summary>📋 <b>What is new in 3.1, and how to get it if you set up with 3.0</b></summary>
 
-- **Outreach does its homework.** Before `outreach` drafts a cold message about a job, it checks that the job is still open and shows you the link and the date it checked. If the job has closed, it suggests asking for a 15-minute conversation instead of a referral.
+- **Outreach does its homework.** Before `outreach` drafts a cold or weak-tie message about a posted job, it checks that the job is still open and shows you the link and the date it checked. If the job has closed, it suggests asking for a 15-minute conversation instead of a referral.
 - **A map of your folder.** `onboard-me` makes `wiki/index.md`, one page that links your profile, stories, tracker, company pages and round notes. Type `show me my map` to see it.
-- **Practice that remembers.** `mock-interview` notes your weakest answer each time. When the same weak spot comes back, it offers to save it as a lesson. `evaluate`, `outreach`, `interview` and `research-interviewer` read your saved lessons and say which one they used.
+- **Practice that remembers.** `mock-interview` notes the weakest item on its scoring sheet each time. When the same weak spot comes back, it offers to save it as a lesson. `evaluate`, `outreach`, `interview` and `research-interviewer` read your saved lessons and say which one they used.
 
-Set up with 3.0? Run `/career-cc:onboard-me` once more. It offers to make the map. The full list of changes is in the [CHANGELOG](CHANGELOG.md).
+Set up with 3.0? Update the plugin first, then run `/career-cc:onboard-me` once. It offers to make the map. The full list of changes is in the [CHANGELOG](CHANGELOG.md).
 
 </details>
 

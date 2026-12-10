@@ -145,7 +145,7 @@ Homework (facts to find): <list or none>
 
 If a fix needs a new or corrected story, say which story in `me/stories.md` needs it. Do not edit `me/stories.md` yourself without asking.
 
-**Keep the map current.** Follow the link rule in `workspace-layout.md` ("The map page and links back"). If `wiki/index.md` has no line for this round, add one under "Interview rounds". It links the round's `brief.md` if there is one, else this `mock-log.md`. For general practice, the line is `- [Practice log](../rounds/_practice/mock-log.md)`.
+**Keep the map current.** Follow the link rule in `workspace-layout.md` ("The map page and links back"). If `wiki/index.md` has no line for this round, add one under "Interview rounds". It links the round's `brief.md` if there is one, else this `mock-log.md`. If the round already has a line that links a file lower in the order in `workspace-layout.md` (brief, debrief, prep, mock log), replace that line instead. For general practice, the line is `- [Practice log](../rounds/_practice/mock-log.md)`.
 
 ## Step 8: Spot a repeat weak spot
 

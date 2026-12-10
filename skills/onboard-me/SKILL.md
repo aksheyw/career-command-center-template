@@ -151,9 +151,10 @@ Write `me/stories.md` with the index table on top and the three stories below. S
 4. **If `wiki/_hot.md` already exists:** show a short "Job search" section to add, and wait for a yes.
 5. **The map.** Use one procedure, for a new folder and for a returning one:
    - List the eligible files that exist right now: every file in `me/` and `wiki/`, plus `CLAUDE.md`. Link every one, including files copied from v2 and files other skills made, such as the tracker. Also give each round one line, as "The map page and links back" in `workspace-layout.md` says. Never include anything in `_private/` or outside this folder.
+   - **Check every link before anyone sees the map.** Do this before you preview, save, show or follow it. Check each line you plan to write, and each line already in an existing `wiki/index.md`. Drop any line that points into `_private/` or outside this folder. Drop any line whose file does not exist. Check that by listing the file's folder. Never open the file. Tell the person which lines you dropped, and why.
    - If there is no `wiki/index.md`, write one from `templates/index.template.md`, with one line per eligible file.
-   - If `wiki/index.md` already exists, keep every line in it. Match by path. Show one line for each eligible file that has no line yet, under the right heading, and wait for a yes. Never add a second line for the same path.
-   - Use plain links relative to the `wiki/` folder, such as `[Fact sheet](../me/profile.md)`. A round line links to the round's `brief.md` or `debrief.md`, not to the folder.
+   - If `wiki/index.md` already exists, keep every line in it that passed the check. Match by path. Show one line for each eligible file that has no line yet, under the right heading, and wait for a yes. Never add a second line for the same path.
+   - Use plain links relative to the `wiki/` folder, such as `[Fact sheet](../me/profile.md)`. A round gets exactly one line. It links the first of these files that exists in the round folder: `brief.md`, `debrief.md`, `prep.md`, `mock-log.md`. It never links the folder. If a round's line links a file lower on that list, replace that line. Never add a second line for the round.
    - If `CLAUDE.md` already exists and has no line pointing to `wiki/index.md`, show this one line from `templates/CLAUDE.template.md` and offer to add it: "To find any other file, open `wiki/index.md`, the map of this folder." Add it only after a yes.
 6. Show the person every file you wrote or changed in this stage. Tell them in one line: "Your map lists every file. Ask me 'show me my map' any time."
 
@@ -186,11 +187,11 @@ If the answer is wrong or thin:
 Run each one and show the result.
 - [ ] No `{{`, no `}}`, no `<!--` and no bracketed template prompts in any file you wrote. Search the files to prove it.
 - [ ] Every `[TO CONFIRM]` is listed back to the person so they know what is open.
-- [ ] No existing file was replaced. Any file that existed before was only added to, after a yes.
+- [ ] No existing file was replaced. Any file that existed before was only added to, after a yes. The one exception: map lines dropped by the link check in Stage 8, step 5.
 - [ ] Nothing was written under `${CLAUDE_PLUGIN_ROOT}` or `~/.claude/`.
 - [ ] `CLAUDE.md` is under one page and tells Claude to read `wiki/_hot.md`, `me/profile.md`, `me/targets.md` and `me/stories.md`.
 - [ ] `wiki/_hot.md` is under 40 lines.
-- [ ] `wiki/index.md` exists. Every link in it points to a file that exists. Check each one by listing its folder. Do not open the file. Remove any line that points into `_private/` or outside this folder, and tell the person which line you removed.
+- [ ] `wiki/index.md` exists. Every link in it points to a file that exists. Check each one by listing its folder. Do not open the file. Remove any line that points into `_private/` or outside this folder, and tell the person which line you removed. This repeats the check in Stage 8, step 5. That check runs first, before the map is shown.
 - [ ] Every number in `me/profile.md` and `me/stories.md` came from the person or their files.
 - [ ] If files were copied from v2, every tracker row arrived, matched by company, role and date applied (see the migration guide).
 - [ ] If the person approved a master resume, `me/canonical-resume.<ext>` exists, matches the original byte for byte, and `me/profile.md` names it under "Canonical resume".
@@ -221,5 +222,7 @@ At the top of `me/profile.md`, add the line: "Quick setup done on <date>. Storie
 ## If the person returns later
 
 If `me/profile.md` already exists, do not start again. Read what exists, show a one-line summary of each file, and ask: "What would you like to add or fix?" Then run only the stages needed.
+
+If `wiki/index.md` already exists, run the link check in Stage 8, step 5 on it before you show it, open a link in it or add to it.
 
 If `wiki/index.md` does not exist (for example, the folder was set up with version 3.0), offer once: "Shall I make a map page that links all your files?" On a yes, build it as in Stage 8, step 5. That links every eligible file that exists now, including the tracker, the learnings file, company pages and one line per round. It also offers the one map line for `CLAUDE.md`. Show it before writing.

@@ -10,7 +10,7 @@ Three changes for the alumni workshop. Every existing guardrail stays: `[TO CONF
 - It switches to a 15-minute conversation ask only when the role is closed, or for a cold or weak-tie ask it could not confirm. Otherwise it warns you and still drafts what you asked for.
 - It asks you for what you know about the person. It uses only what you give it. It saves nothing about the person unless you ask, and then only a first name, role and one dated line.
 - The tracker's Contact column now holds a first name and role only, never an email or phone.
-- Company facts in the message need a link. It shows this homework, and any web search it ran, before the draft.
+- A company fact in the message must come from you or from a cited link. It shows this homework, and any web search it ran, before the draft.
 
 ### A map of your folder
 - `onboard-me` now makes `wiki/index.md`: one page that links every file in `me/` and `wiki/`, plus `CLAUDE.md`. It never links `_private/`. If your folder was set up with 3.0, run `onboard-me` once: it makes the map and offers one line for your `CLAUDE.md` that points to it.
@@ -19,7 +19,7 @@ Three changes for the alumni workshop. Every existing guardrail stays: `[TO CONF
 
 ### Learnings now reach more skills
 - `evaluate`, `outreach`, `interview` and `research-interviewer` read `wiki/learnings.md` before they act, and say which lesson they used. A lesson never changes a knockout and is never treated as a fact about you.
-- `mock-interview` logs the weakest rubric item for each session and checks earlier practice logs. When the same weak spot shows up in two or more sessions, it offers to save it, then runs `update-memory`, which records it under "Interview practice" in `wiki/learnings.md`. A saved weak spot is drilled in the next mock.
+- `mock-interview` logs the weakest rubric item for each session and checks earlier practice logs. When the same weak spot shows up in two or more sessions, it offers to save it. Only after you approve does `update-memory` record it under "Interview practice" in `wiki/learnings.md`. A saved weak spot is drilled in the next mock.
 
 ## 3.0.0 (2026-12)
 

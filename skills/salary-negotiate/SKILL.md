@@ -71,7 +71,7 @@ Adapt these from `career-tools.md` to the user's words:
 
 ### Branch A: between jobs (immediate joiner)
 
-- **Lead with availability as an advantage.** "I can start immediately" saves the company weeks. Say it plainly.
+- **Lead with availability as an advantage.** Use the start date in `me/profile.md` or this chat. If there is none, write `[TO CONFIRM: when you can start]`. Never assume "immediately". An early start saves the company weeks. Say it plainly.
 - **Never frame the gap as a weakness.** Use the exit story from `me/profile.md`, word for word, every time. Consistency matters. If there is no exit story, help the user write one honest sentence and mark it `[TO CONFIRM]` until they approve it.
 - **Skip notice-period tactics and counter-offer handling.** They do not apply.
 - **Do not let urgency set the number.** Being available now is not a reason to accept less. Anchor on the role's value and the sourced range.

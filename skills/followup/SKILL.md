@@ -81,6 +81,8 @@ Follow-up cadence, {date}   ({N} active, {M} actionable)
 |---|---------|------|--------|--------|------|-----------|---------|---------|
 ```
 
+The Contact column shows a first name and role only. If an older Contact cell holds an email address or a phone number, never show it, here or in any draft. Show the rest of the cell, or `-`.
+
 Sort URGENT, then OVERDUE, then waiting, then upcoming, then COLD. Only URGENT and OVERDUE rows get drafts. If nothing is actionable, say so and go to STEP 6.
 
 ## STEP 5: Draft follow-ups (URGENT and OVERDUE only)

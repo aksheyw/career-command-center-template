@@ -147,7 +147,7 @@ If the user supplied nothing about a person, still make the file. Fill it only w
 
 Add a short dated entry to `wiki/companies/<company>.md` (create it if missing): round number and type, who is on it, and a link to the brief. Write the link as a plain relative link, for example `[Round 02 brief](../../rounds/<company>-<role-slug>/<nn>-<round-type>/brief.md)`. Do not copy persona details into the wiki. Do not link persona files from the wiki.
 
-Then update the map, `wiki/index.md`, if it exists. If the map has no line for this company page, add `- [<Company>](companies/<company>.md)` under "Companies". If it has no line for this round (even one another skill made), add `- [<Company>, round <nn>, <round type>](../rounds/<company>-<role-slug>/<nn>-<round-type>/brief.md)` under "Interview rounds". It links the brief, not the folder. Do not add a line that is already there. If the map does not exist, skip this and say once that `onboard-me` can make one.
+Then update the map, `wiki/index.md`, if it exists. If the map has no line for this company page, add `- [<Company>](companies/<company>.md)` under "Companies". If it has no line for this round (even one another skill made), add `- [<Company>, round <nn>, <round type>](../rounds/<company>-<role-slug>/<nn>-<round-type>/brief.md)` under "Interview rounds". It links the brief, not the folder. If the round already has a line that links a file lower in the order in `workspace-layout.md` (brief, debrief, prep, mock log), replace that line instead. Do not add a line that is already there. If the map does not exist, skip this and say once that `onboard-me` can make one.
 
 ## Step 6: Report and hand off
 

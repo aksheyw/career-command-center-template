@@ -96,7 +96,7 @@ This adds a row to your tracker in `wiki/applications.md`. After a few applicati
 
 | Type this | What you get |
 |-----------|--------------|
-| `/career-cc:research-interviewer` | A brief on the company and the person interviewing you, from public information you give it |
+| `/career-cc:research-interviewer` | A brief on the company and the person interviewing you. The company brief uses what you give it plus public company facts it can cite. The person's profile uses only what you give it |
 | `/career-cc:interview` | Your pitch, the stories to use, likely questions and a 90-day plan |
 | `/career-cc:mock-interview` | A practice round, one question at a time, answered out loud, with scores and follow-up pushback |
 | `/career-cc:debrief` | After the real round: what to fix before the next one |

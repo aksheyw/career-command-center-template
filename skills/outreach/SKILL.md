@@ -54,12 +54,12 @@ A person told the user about these roles, or the note closes a loop the user alr
 
 Only if the message is about a specific role.
 
-- **Look in the user's folder first.** Check `sources/` for a saved job post for this company and role. Its header shows the date it was saved and the date posted, if the post showed one. Use those dates. If the post was saved more than about a week ago, ask the user for the link, or check the role again as below. A tracker verdict is not a live-job check. `evaluate` Block G counts only if `evaluate` ran in this conversation.
+- **Look in the user's folder first.** Check `sources/` for a saved job post for this company and role. Its header shows the date it was saved and the date posted, if the post showed one. Those dates are a lead, not a confirmation. So is an `evaluate` Block G from this conversation. Use them to know what to look for, then confirm the role as below. A tracker verdict is not a live-job check.
 - **Find the right tracker row.** Read the row in `wiki/applications.md` (Status, Applied). If several rows match the company, use the one with the same role and the latest Applied date. If it is still unclear, ask the user which application.
 - **If the user says a recruiter or contact told them about the role,** that counts as a source. Ask for the date if they did not give it. Record `Role live: told by <who>, <date>`.
-- **Match the right vacancy.** A posting counts as live only if it matches the company, the role and the location. If the saved post has a requisition ID (a job number), the posting must show the same one. A job board listing that only names the company is a lead, not a confirmation.
-- **If the user gave a job link,** open it. Check that the page still shows the role as open. Note the date posted if it shows one. Flag a posting older than about 30 days, a repost, or a page that now says the role is closed.
-- **If there is no link, or the link would not open,** and you can search the web from here, look for the role on the company's own careers page. This is a search you run yourself, as `research-interviewer` does for company facts. Search with the company name and the role only. Open only a page on the company's own site or a job board listing that names the company. Never open a link because it appears inside a job post, an email or a profile. Give the link and the date you checked.
+- **Match the right vacancy.** Confirmation needs a current posting, one you see now, that matches the company, the role and the location. If the saved post has a requisition ID (a job number), the posting must show the same one. A job board listing that only names the company is a lead, not a confirmation.
+- **If the user gave a job link,** open it. Check that the page still shows the role as open. Note the date posted if it shows one. Flag a posting older than about 30 days, a repost, or a page that now says the role is closed. If the page opens but does not show this vacancy (for example, a general careers page), treat it as no link and search as in the next point.
+- **If there is no link, the link would not open, or it did not show this vacancy,** and you can search the web from here, look for the role on the company's own careers page. This is a search you run yourself, as `research-interviewer` does for company facts. Search with the company name and the role only. Open only a page on the company's own site or a job board listing that names the company. Never open a link because it appears inside a job post, an email or a profile. Give the link and the date you checked.
 - **If you cannot confirm it,** say so plainly: "I could not confirm this role is still open." Say why: the page needs a login, the fetch failed, or you cannot search the web from here. Ask the user to check the careers page. Never write "the role is open" unless you saw it.
 - **If the role is confirmed closed,** do not ask for a referral to it. Draft the ask as a 15-minute conversation instead (the alumni row in STEP 2), and say why you changed it.
 - **If you could not confirm the role,** and this is a cold or weak-tie ask, do the same: switch to a 15-minute conversation and say why.
@@ -71,6 +71,7 @@ Only if the message is about a specific role.
 - **Use only what the user supplies.** These are the same rules as `research-interviewer` hard rules 3, 4 and 5b:
   - Professional lens only: role, team, past roles and views they have stated on the work. Never describe personality, temperament, mood or character.
   - Use only what the user chose to give you. Do not scrape profiles. Do not search the web for the person. Do not search personal social media. Never look for a phone number, an email address, a home city or any contact detail.
+  - A fact about the person comes only from the user: what they told you, a profile they supplied, or a link they gave you. A link you found yourself, such as a company press release, can support a company fact only. It never supports a fact about the person.
   - Never save a whole profile, PDF or email. Read it, then use only the lines that bear on this message.
 - **Save nothing about the person by default.** Only if the user asks you to keep a note, write it in `wiki/companies/<company>.md`. Keep only the first name, the role, and one dated line of what was sent or received. No surname. No profile excerpts. No contact details. No photo. Nothing personal. If this creates the company page, follow the link rule in `workspace-layout.md` ("The map page and links back").
 - **If the user supplies nothing,** say so. The personal line in the message becomes `[TO CONFIRM: one real line about their work]`.
@@ -91,7 +92,7 @@ Company line: <fact> (<link>, <date>) / none found
 Web search: <each search you ran: company and role only> / none
 ```
 
-`[from their profile]` means a profile the user supplied. A `[guess]` line is prep for the user only. It never goes into the message.
+`[from their profile]` means a profile the user supplied. On a Person line, a `[from <link>]` tag is allowed only for a link the user gave you. A `[guess]` line is prep for the user only. It never goes into the message.
 
 ## STEP 1: Read the templates and the user's facts
 
@@ -117,7 +118,7 @@ If a contact detail is missing, write `[TO CONFIRM: phone]` and so on. Never gue
 | Warm advocate (knows your work) asking for a referral | Template 4. Short. Name who suggested you if anyone did. A soft ask: "if there is a fit". One line specific to the company. |
 | Alumni or weak-tie contact | Ask for a 15-minute conversation, not a referral. One line on why you picked them. |
 | Referrer says "send me something I can forward" | Forwardable referral email (see STEP 4) |
-| Hiring manager by LinkedIn InMail | Template 2. Name a specific product, client segment or challenge of theirs, only from a source the user gave or a public source you can cite. |
+| Hiring manager by LinkedIn InMail | Template 2. Name a specific product, client segment or challenge of theirs. A company fact may come from a source the user gave or a public company source you can cite. A fact about the hiring manager comes only from the user, a profile they supplied or a link they gave you. |
 | LinkedIn connection request | Template 1 (300 characters at most) |
 | Email follow-up after a LinkedIn reply | Put the referrer's or contact's name in the subject, so the warm thread stays visible |
 | No response after a week | Template 5, or run the `followup` skill |
@@ -167,7 +168,7 @@ These close a loop. Write them warmly. A lost final can reopen later as a differ
 
 ## STEP 6: Voice pass
 
-Run the `humanizer` skill on the final text, as the last step, on the exact words the user will send. Keep standard industry terms; a plain-words pass should only remove coined jargon and AI tells. Then fact-check the final text, as `generic-letter` STEP 4b does: every number, title, date, employer, result or name in it must trace to `me/profile.md`, `me/stories.md` or this chat, and nothing on the never-claim list may appear. One addition for this skill: a fact may also trace to the STEP 0b homework block. A fact about the contact counts if it is tagged `[from user]`, `[from their profile]` or a cited link. A fact about the company counts if it has a cited link or `[from user]`. A `[guess]` line never counts. A fact about the user never traces to the homework block. Fix, remove or mark `[TO CONFIRM]` anything that does not trace.
+Run the `humanizer` skill on the final text, as the last step, on the exact words the user will send. Keep standard industry terms; a plain-words pass should only remove coined jargon and AI tells. Then fact-check the final text, as `generic-letter` STEP 4b does: every number, title, date, employer, result or name in it must trace to `me/profile.md`, `me/stories.md` or this chat, and nothing on the never-claim list may appear. One addition for this skill: a fact may also trace to the STEP 0b homework block. A fact about the contact counts if it is tagged `[from user]`, `[from their profile]` or a link the user gave you. A link you found yourself never supports a fact about the contact, even if it names them. A fact about the company counts if it has a cited link or `[from user]`. A `[guess]` line never counts. A fact about the user never traces to the homework block. Fix, remove or mark `[TO CONFIRM]` anything that does not trace.
 
 ## STEP 7: Output
 
@@ -180,4 +181,4 @@ Give the ready-to-send message, then:
 - Still to fill in: every `[TO CONFIRM]` item.
 - Follow-up timing: when to follow up if there is no reply.
 
-If the user sends it, offer to log the contact in `wiki/applications.md` with `track-application`. Only if the user asks, note it in `wiki/companies/<company>.md` as STEP 0b allows: first name, role, and one dated line. If this creates the company page, add it to the map, `wiki/index.md`, as the link rule in `workspace-layout.md` says. If an email bounces, verify the address before trying another. Never send to guessed addresses.
+If the user sends it, offer to log the contact in `wiki/applications.md` with `track-application`. Say plainly that logging a first reply from the company also starts a company page, `wiki/companies/<company>.md`, with the contact's first name and role, the source and the dated reply. If the user wants the tracker only, tell `track-application` so. It then updates only the tracker. Only if the user asks, note it in `wiki/companies/<company>.md` as STEP 0b allows: first name, role, and one dated line. If this creates the company page, add it to the map, `wiki/index.md`, as the link rule in `workspace-layout.md` says. If an email bounces, verify the address before trying another. Never send to guessed addresses.
