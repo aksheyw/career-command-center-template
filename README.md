@@ -41,7 +41,7 @@ There are no API keys to set up and nothing to code.
 
 **Check it worked:** in your `Job Search` folder (see the next section), type `/` and look for entries starting with `career-cc:`.
 
-Menu names in the app change from time to time. If a label above does not match what you see, look for the closest one.
+Menu names in the app change from time to time. If a label above does not match what you see, look for the closest one. You can also click **+** next to the message box in the Code tab and choose **Add plugins** or **Plugins**.
 
 <details>
 <summary>🔧 <b>Prefer the terminal?</b></summary>
@@ -53,7 +53,7 @@ If you already use Claude Code in a terminal, start it with `claude` and type th
 /plugin install career-cc@aksheyw-cct
 ```
 
-`aksheyw-cct` is the marketplace name and `career-cc` is the plugin name. That is why every skill starts with `/career-cc:`. To start your search from a terminal, go into your `Job Search` folder and run `claude`.
+`aksheyw-cct` is the marketplace name and `career-cc` is the plugin name. That is why every skill starts with `/career-cc:`. To update later, run `claude plugin update career-cc@aksheyw-cct` in your shell. To start your search from a terminal, go into your `Job Search` folder and run `claude`.
 
 </details>
 
@@ -164,7 +164,7 @@ The [`examples/`](examples/) folder holds fictional people and a finished resume
 - **A map of your folder.** `onboard-me` makes `wiki/index.md`, one page that links your profile, stories, tracker, company pages and round notes. Type `show me my map` to see it.
 - **Practice that remembers.** `mock-interview` notes the weakest item on its scoring sheet each time. When the same weak spot comes back, it offers to save it as a lesson. `evaluate`, `outreach`, `interview` and `research-interviewer` read your saved lessons and say which one they used.
 
-Set up with 3.0? Update the plugin first, then run `/career-cc:onboard-me` once. It offers to make the map. The full list of changes is in the [CHANGELOG](CHANGELOG.md).
+Set up with 3.0? Update the plugin first. To update, open **Customize**, then **Plugins**, and look for an update option on career-cc. If there is none, uninstall career-cc and install it again with the steps above. Your `Job Search` folder is not touched. Then run `/career-cc:onboard-me` once. It offers to make the map. The full list of changes is in the [CHANGELOG](CHANGELOG.md).
 
 </details>
 

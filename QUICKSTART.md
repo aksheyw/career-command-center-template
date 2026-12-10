@@ -124,7 +124,7 @@ To practise by listening and speaking away from your desk, see [docs/notebooklm-
 
 ## Set up with version 3.0?
 
-Update the plugin, then run `/career-cc:onboard-me` once to get the map of your folder.
+Update the plugin: open **Customize**, then **Plugins**, and look for an update option on career-cc. If there is none, uninstall career-cc and install it again (Step 1). Your `Job Search` folder is not touched. Then run `/career-cc:onboard-me` once to get the map of your folder.
 
 ## Used version 2 before?
 
