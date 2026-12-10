@@ -52,7 +52,7 @@ A match on domain alone is weak. A match on discipline is what interviews test.
 ## STEP 5: "What I repeatedly do" and the anti-match list
 
 1. Read the user's "what I repeatedly do" statement in `me/targets.md`. It is one or two sentences about the work they have done again and again, across roles.
-2. If it is missing, draft one from `me/profile.md`, mark it [TO CONFIRM], and show it to the user in the report. Do not save it.
+2. If it is missing, draft one from `me/profile.md`, mark it [TO CONFIRM], and show it to the user. Save it to `me/targets.md` only after they agree.
 3. Compare the role's discipline to that statement. Fit means the job asks for what the user has done many times, not something they touched once or an employer's label.
 4. Read the anti-match list in `me/targets.md`: kinds of role the user has decided are not a fit (for example "pure people management with no delivery", "field sales with heavy travel"). If the role hits an item on that list, say so near the top.
 
@@ -95,7 +95,7 @@ If the verdict is CAUTION or SKIP, say exactly what would have to change for it 
 ## Rules
 
 - Use only the user's own facts. Never invent a number, skill or result. Mark unknowns as [TO CONFIRM].
-- This skill never writes to `me/stories.md` or any other file in `me/`. List story gaps in your answer only. You may offer to run `update-memory` or `interview` to work on them.
+- This skill never writes to `me/stories.md`. List story gaps in your answer only. You may offer to run `update-memory` or `interview` to work on them. The only file in `me/` it may change is `me/targets.md`, and only with the user's yes (step 2 above).
 - In anything the user reads, say "role type", never "archetype". The word "archetype" stays only in file names.
 - Follow the never-claim list and the scope rules in `resume-customizer/SKILL.md`.
 - Pay research must cite sources with links and dates.
